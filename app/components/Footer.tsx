@@ -105,6 +105,11 @@ export default function Footer() {
                   Facebook
                 </a>
               </li>
+              <li>
+                <a href="https://www.tiktok.com/@innovasoft.pe" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4">
+                  TikTok
+                </a>
+              </li>
             </ul>
           </div>
         </div>
