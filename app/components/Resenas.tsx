@@ -11,11 +11,11 @@ export default function Resenas() {
     <section id="resenas" className="py-24 md:py-32 px-6 bg-surface dark:bg-surface-dark transition-colors duration-300">
       <div className="max-w-6xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.4, ease: easeOut }}
-          className="max-w-2xl mb-16 text-center mx-auto"
+          transition={{ duration: 0.22, ease: easeOut }}
+          className="max-w-2xl mb-12"
         >
           <span className="eyebrow text-primary">Reseñas en Google</span>
           <h2 className="display-sm text-text dark:text-text-dark mt-3">Lo que dicen nuestros clientes</h2>
@@ -25,11 +25,11 @@ export default function Resenas() {
           {resenas.slice(0, 3).map((r, i) => (
             <motion.figure
               key={r.autor + i}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.4, delay: Math.min(i, 4) * 0.05, ease: easeOut }}
-              className="bg-surface-alt dark:bg-surface-alt-dark rounded-3xl p-8 border border-border dark:border-border-dark card-shadow flex flex-col"
+              transition={{ duration: 0.22, delay: Math.min(i, 4) * 0.04, ease: easeOut }}
+              className="bg-surface-alt dark:bg-surface-alt-dark rounded-2xl p-8 border border-border dark:border-border-dark card-shadow flex flex-col"
             >
               <div className="text-amber-500 mb-4" aria-label={`${r.estrellas} de 5 estrellas`}>
                 {"★".repeat(r.estrellas)}

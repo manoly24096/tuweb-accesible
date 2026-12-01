@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 const easeOut = [0.16, 1, 0.3, 1] as const;
 
@@ -40,13 +41,13 @@ const whatsappUrl =
 export default function Dominios() {
   return (
     <section id="dominios" className="py-24 md:py-32 px-6 bg-surface dark:bg-surface-dark transition-colors duration-300">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.4, ease: easeOut }}
-          className="max-w-2xl mb-16 text-center mx-auto"
+          transition={{ duration: 0.22, ease: easeOut }}
+          className="max-w-2xl mb-12"
         >
           <span className="eyebrow text-primary">Su dirección web</span>
           <h2 className="display-sm text-text dark:text-text-dark mt-3">¿Con qué dirección quiere que lo encuentren?</h2>
@@ -55,34 +56,34 @@ export default function Dominios() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-6 max-w-4xl">
           {plans.map((plan, i) => (
             <motion.div
               key={plan.name}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.4, delay: Math.min(i, 4) * 0.05, ease: easeOut }}
-              className={`relative rounded-3xl p-8 ${
+              transition={{ duration: 0.22, delay: Math.min(i, 4) * 0.04, ease: easeOut }}
+              className={`relative rounded-2xl p-8 ${
                 plan.highlight
-                  ? "bg-primary text-primary-ink shadow-2xl shadow-primary/25"
+                  ? "border-2 border-primary bg-surface dark:bg-surface-dark text-text dark:text-text-dark card-shadow"
                   : "border border-border dark:border-border-dark bg-surface-alt dark:bg-surface-alt-dark text-text dark:text-text-dark card-shadow"
               }`}
             >
               {plan.highlight && (
-                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-text text-primary-ink text-xs font-bold px-4 py-1.5 rounded-full">
+                <span className="absolute -top-3.5 left-7 bg-primary text-primary-ink text-xs font-bold px-3 py-1.5 rounded-full">
                   Recomendado
                 </span>
               )}
-              <p className={`text-sm font-semibold mb-3 ${plan.highlight ? "text-primary-ink" : "text-primary"}`}>
+              <p className={`text-sm font-semibold mb-3 text-primary`}>
                 {plan.name}
               </p>
 
-              <code className={`text-2xl font-bold block mb-5 ${plan.highlight ? "text-primary-ink" : "text-text dark:text-text-dark"}`}>
+              <code className={`text-xl sm:text-2xl font-bold block mb-5 [overflow-wrap:anywhere] text-text dark:text-text-dark`}>
                 sunegocio{plan.domain}
               </code>
 
-              <p className={`text-sm mb-6 leading-relaxed ${plan.highlight ? "text-primary-ink" : "text-text-soft dark:text-text-dark-soft"}`}>
+              <p className={`text-sm mb-6 leading-relaxed text-text-soft dark:text-text-dark-soft`}>
                 {plan.description}
               </p>
 
@@ -90,14 +91,14 @@ export default function Dominios() {
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-center gap-3 text-sm">
                     <svg
-                      className={`w-5 h-5 flex-shrink-0 ${plan.highlight ? "text-primary-ink" : "text-primary"}`}
+                      className={`w-5 h-5 flex-shrink-0 text-green-700 dark:text-green-400`}
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
                     >
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span className={plan.highlight ? "text-primary-ink" : "text-text-soft dark:text-text-dark-soft"}>
+                    <span className="text-text-soft dark:text-text-dark-soft">
                       {feature}
                     </span>
                   </li>
@@ -108,12 +109,13 @@ export default function Dominios() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`press block text-center font-semibold py-3.5 px-6 rounded-full ${
+                className={`press flex items-center justify-center gap-2.5 min-h-12 font-bold px-6 rounded-2xl ${
                   plan.highlight
-                    ? "bg-surface text-primary hover:bg-surface-alt"
-                    : "bg-text dark:bg-text-dark text-surface dark:text-surface-dark hover:bg-primary dark:hover:bg-primary dark:hover:text-primary-ink"
+                    ? "bg-wa text-wa-ink hover:bg-wa-hi"
+                    : "border border-border dark:border-border-dark text-text dark:text-text-dark hover:bg-surface dark:hover:bg-surface-dark"
                 }`}
               >
+                {plan.highlight && <WhatsAppIcon />}
                 {plan.cta}
               </a>
             </motion.div>
@@ -124,8 +126,8 @@ export default function Dominios() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.4, delay: 0.1 }}
-          className="text-center text-text-faint dark:text-text-dark-faint text-sm mt-8"
+          transition={{ duration: 0.22, delay: 0.1 }}
+          className="text-text-faint dark:text-text-dark-faint text-sm mt-8"
         >
           ¿No sabe cuál le conviene? Escríbanos y le ayudamos a decidir según la etapa de su negocio.
         </motion.p>

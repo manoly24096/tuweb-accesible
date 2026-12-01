@@ -23,7 +23,7 @@ export default function ChatWidget() {
         onClick={toggle}
         onPointerEnter={loadPanel}
         onFocus={loadPanel}
-        aria-label={open ? "Cerrar chat" : "Abrir chat"}
+        aria-label={open ? "Cerrar chat" : "Abrir chat con nuestro asistente"}
         aria-expanded={open}
         aria-controls="chat-panel"
         className="chat-launcher fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-primary text-primary-ink flex items-center justify-center shadow-lg shadow-primary/30 transition-transform hover:scale-105 active:scale-95"

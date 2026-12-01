@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { socialMeta } from "../lib/seo";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
+import WhatsAppIcon from "../components/WhatsAppIcon";
 import Footer from "../components/Footer";
 
 const TITLE = "Agencia de Desarrollo Web en Lima, Perú | Tu Web Accesible";
@@ -108,7 +109,7 @@ const proceso = [
   {
     step: "Diagnóstico",
     detail:
-      "Una consultoría técnica por WhatsApp o videollamada para entender cómo opera su negocio, qué le quita más tiempo y qué necesita resolver primero. Si una web sencilla basta, se lo decimos.",
+      "Una conversación por WhatsApp o videollamada para entender cómo opera su negocio, qué le quita más tiempo y qué necesita resolver primero. Si una web sencilla basta, se lo decimos.",
   },
   {
     step: "Propuesta y cronograma",
@@ -141,7 +142,7 @@ const sectores = [
 const preguntas = [
   {
     q: "¿Trabajan solo con negocios de Lima?",
-    a: "No. Estamos en Lima, pero trabajamos con negocios de todo el Perú: la consultoría, los avances y la entrega se hacen por WhatsApp y videollamada.",
+    a: "No. Estamos en Lima, pero trabajamos con negocios de todo el Perú: la primera conversación, los avances y la entrega se hacen por WhatsApp y videollamada.",
   },
   {
     q: "¿Qué tecnología usan?",
@@ -184,16 +185,15 @@ export default function ServiciosPage() {
       />
       <Navbar />
       <main className="bg-surface dark:bg-surface-dark transition-colors duration-300">
-        <section className="relative pt-40 pb-20 md:pt-48 md:pb-28 px-6 overflow-hidden">
-          <div aria-hidden className="pointer-events-none absolute top-[-14rem] left-1/2 -translate-x-1/2 w-[46rem] h-[46rem] rounded-full gradient-orb" />
-          <div className="max-w-3xl mx-auto relative text-center">
-            <span className="inline-block text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full mb-6">
+        <section className="pt-28 pb-14 md:pt-36 md:pb-20 px-6">
+          <div className="max-w-5xl mx-auto">
+            <span className="block eyebrow text-primary mb-4">
               Agencia de desarrollo web · Lima, Perú
             </span>
-            <h1 className="display-sm text-text dark:text-text-dark mb-6">
+            <h1 className="display-sm text-text dark:text-text-dark mb-6 max-w-3xl">
               Desarrollo web y software a medida para negocios peruanos
             </h1>
-            <p className="text-lg md:text-xl text-text-soft dark:text-text-dark-soft leading-relaxed">
+            <p className="text-lg md:text-xl text-text-soft dark:text-text-dark-soft leading-relaxed max-w-2xl">
               Construimos sobre la misma infraestructura que usan las empresas más grandes del mundo, y entregamos propiedad total del código al finalizar cada proyecto.
             </p>
             <div className="mt-10">
@@ -201,9 +201,10 @@ export default function ServiciosPage() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="press inline-flex items-center gap-2 bg-primary text-primary-ink font-semibold px-7 py-4 rounded-full hover:bg-primary-hi shadow-lg shadow-primary/25"
+                className="press inline-flex items-center justify-center gap-2.5 min-h-12 px-6 rounded-2xl bg-wa text-wa-ink font-bold hover:bg-wa-hi shadow-lg shadow-wa/25"
               >
-                Agendar consultoría técnica
+                <WhatsAppIcon />
+                Escribirnos por WhatsApp
               </a>
             </div>
           </div>
@@ -265,7 +266,7 @@ export default function ServiciosPage() {
         </section>
 
         <section className="py-20 px-6 bg-surface-alt dark:bg-surface-alt-dark">
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-5xl mx-auto [&>*]:max-w-3xl">
             <span className="eyebrow text-primary">Por qué nosotros</span>
             <h2 className="text-2xl font-bold text-text dark:text-text-dark mt-3 mb-6">
               Una agencia de desarrollo web que construye su propio software
@@ -316,7 +317,7 @@ export default function ServiciosPage() {
         </section>
 
         <section className="py-20 px-6 bg-surface-alt dark:bg-surface-alt-dark">
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-5xl mx-auto [&>*]:max-w-3xl">
             <span className="eyebrow text-primary">Preguntas frecuentes</span>
             <h2 className="text-2xl font-bold text-text dark:text-text-dark mt-3 mb-8">
               Lo que más nos preguntan antes de empezar
@@ -339,20 +340,21 @@ export default function ServiciosPage() {
         </section>
 
         <section className="py-20 px-6">
-          <div className="max-w-3xl mx-auto text-center">
+          <div className="max-w-5xl mx-auto">
             <h2 className="text-2xl font-bold text-text dark:text-text-dark mb-4">
               ¿Ya sabe qué necesita, o prefiere que lo conversemos primero?
             </h2>
             <p className="text-text-soft dark:text-text-dark-soft text-lg mb-8">
-              Cualquiera de los dos caminos empieza igual: una consultoría técnica por WhatsApp.
+              Cualquiera de los dos caminos empieza igual: una conversación por WhatsApp.
             </p>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="press inline-flex items-center gap-2 bg-primary text-primary-ink font-semibold px-7 py-4 rounded-full hover:bg-primary-hi shadow-lg shadow-primary/25"
+              className="press inline-flex items-center justify-center gap-2.5 min-h-12 px-6 rounded-2xl bg-wa text-wa-ink font-bold hover:bg-wa-hi shadow-lg shadow-wa/25"
             >
-              Escribir por WhatsApp
+              <WhatsAppIcon />
+              Escribirnos por WhatsApp
             </a>
           </div>
         </section>

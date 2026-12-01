@@ -5,6 +5,8 @@ import "./globals.css";
 import { ThemeProvider } from "./components/ThemeProvider";
 import StructuredData from "./components/StructuredData";
 import ChatWidget from "./components/ChatWidget";
+import WhatsAppDock from "./components/WhatsAppDock";
+import WhatsAppTracker from "./components/WhatsAppTracker";
 import { Analytics } from "@vercel/analytics/next";
 
 const dmSans = DM_Sans({
@@ -73,6 +75,8 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-surface dark:bg-surface-dark text-text dark:text-text-dark transition-colors duration-300">
         <ThemeProvider>
           {children}
+          <WhatsAppDock />
+          <WhatsAppTracker />
           <ChatWidget />
         </ThemeProvider>
         {/* Vercel Web Analytics (sin cookies). Se activa en Vercel → proyecto → Analytics. */}

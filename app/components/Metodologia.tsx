@@ -10,13 +10,13 @@ const steps = [
     title: "Diagnóstico",
     subtitle: "Entendemos su negocio",
     description:
-      "Nuestro equipo analiza su industria, competencia y objetivos. Definimos juntos las funcionalidades clave que impactarán directamente en sus ventas.",
+      "Conversamos sobre su negocio, sus clientes y lo que quiere lograr. Definimos juntos lo que de verdad le ayudará a vender más.",
     duration: "1–2 días",
   },
   {
     number: "02",
     title: "Desarrollo",
-    subtitle: "Construimos su activo",
+    subtitle: "Construimos su web o sistema",
     description:
       "Diseñamos y construimos su web o sistema sobre una dirección de prueba que usted revisa desde el primer avance, para ajustar sobre lo real.",
     duration: "De 5 días hábiles a 4 semanas",
@@ -36,18 +36,18 @@ export default function Metodologia() {
     <section id="metodologia" className="py-24 md:py-32 px-6 bg-surface-alt dark:bg-surface-alt-dark transition-colors duration-300">
       <div className="max-w-6xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.4, ease: easeOut }}
-          className="max-w-2xl mb-16 text-center mx-auto"
+          transition={{ duration: 0.22, ease: easeOut }}
+          className="max-w-2xl mb-12"
         >
-          <span className="eyebrow text-primary">Nuestra metodología</span>
+          <span className="eyebrow text-primary">Cómo trabajamos</span>
           <h2 className="display-sm text-text dark:text-text-dark mt-3">
-            Tres pasos hacia su transformación digital
+            Así trabajamos, en tres pasos
           </h2>
           <p className="text-text-soft dark:text-text-dark-soft text-lg mt-5 leading-relaxed">
-            Un proceso claro, transparente y orientado a resultados para su negocio.
+            Un proceso claro, en el que usted revisa cada avance.
           </p>
         </motion.div>
 
@@ -55,16 +55,16 @@ export default function Metodologia() {
           {steps.map((step, i) => (
             <motion.div
               key={step.number}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.4, delay: Math.min(i, 4) * 0.05, ease: easeOut }}
-              className="bg-surface dark:bg-surface-dark rounded-3xl p-8 border border-border dark:border-border-dark card-shadow"
+              transition={{ duration: 0.22, delay: Math.min(i, 4) * 0.04, ease: easeOut }}
+              className="bg-surface dark:bg-surface-dark rounded-2xl p-8 border border-border dark:border-border-dark card-shadow"
             >
-              <div className="w-11 h-11 bg-primary text-primary-ink rounded-2xl flex items-center justify-center font-bold text-sm mb-6">
-                {step.number}
+              <div aria-hidden className="w-11 h-11 bg-text dark:bg-text-dark text-surface dark:text-surface-dark rounded-full flex items-center justify-center font-bold mb-6">
+                {i + 1}
               </div>
-              <span className="text-xs font-semibold text-primary uppercase tracking-wider">
+              <span className="text-sm font-semibold text-primary">
                 {step.subtitle}
               </span>
               <h3 className="text-2xl font-bold text-text dark:text-text-dark mt-2 mb-3 tracking-tight">{step.title}</h3>
@@ -80,21 +80,20 @@ export default function Metodologia() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.4, delay: 0.1, ease: easeOut }}
-          className="mt-8 bg-primary rounded-3xl p-8 text-center text-primary-ink"
+          transition={{ duration: 0.22, delay: 0.06, ease: easeOut }}
+          className="mt-6 bg-navy rounded-2xl p-8 text-white"
         >
-          <p className="text-primary-ink text-sm font-semibold uppercase tracking-widest mb-2">Garantía de propiedad</p>
-          <p className="text-2xl font-bold">
-            Al finalizar el proyecto, todas las &ldquo;llaves&rdquo; son suyas.
-            <span className="text-primary-ink"> GitHub · Vercel · Supabase</span>
+          <p className="text-navy-ink text-sm font-semibold mb-2">Garantía de propiedad</p>
+          <p className="text-2xl font-bold tracking-tight max-w-[40ch]">
+            Al terminar el proyecto, todas las &ldquo;llaves&rdquo; son suyas: código, alojamiento y base de datos a su nombre.
           </p>
         </motion.div>
 
-        <div className="text-center mt-12">
-          <CtaWhatsApp label="Empezar el diagnóstico" />
+        <div className="mt-10">
+          <CtaWhatsApp label="Contarnos sobre su negocio" />
         </div>
       </div>
     </section>

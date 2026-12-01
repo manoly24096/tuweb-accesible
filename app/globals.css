@@ -25,6 +25,17 @@
   --color-primary-dim: oklch(0.22 0.06 262);
   --color-primary-ink: oklch(0.99 0.004 262);
 
+  /* Azul noche del logo: pie, garantía, fondos de marca. */
+  --color-navy: #0b1d4f;
+  --color-navy-hi: #13285f;
+  --color-navy-ink: #c9d4f2; /* texto suave sobre navy (10,9:1) */
+  --color-navy-link: #7aa7ff; /* azul legible sobre navy (6,7:1) */
+
+  /* WhatsApp: solo para el botón principal. Texto oscuro encima (9,6:1). */
+  --color-wa: #25d366;
+  --color-wa-hi: #1fbf5b;
+  --color-wa-ink: #0b1020;
+
   /* decorative gradient accents (used sparingly, never as text) */
   --color-grad-a: oklch(0.75 0.15 40);
   --color-grad-b: oklch(0.68 0.21 358);
@@ -50,13 +61,17 @@ body {
 }
 
 .display {
-  font-size: clamp(2.75rem, 3.2vw + 2.1rem, 5.75rem);
+  hyphens: auto;
+  overflow-wrap: break-word;
+  font-size: clamp(2.5rem, 2.6vw + 1.75rem, 4.25rem);
   line-height: 1.03;
   letter-spacing: -0.03em;
   font-weight: 700;
 }
 
 .display-sm {
+  hyphens: auto;
+  overflow-wrap: break-word;
   font-size: clamp(2.15rem, 2vw + 1.6rem, 3.25rem);
   line-height: 1.08;
   letter-spacing: -0.025em;
@@ -110,7 +125,40 @@ body {
   transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
 .press:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
+}
+
+/* Foco visible al navegar con teclado (WCAG 2.2). */
+:where(a, button, summary, input, textarea, select):focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.dark :where(a, button, summary, input, textarea, select):focus-visible {
+  outline-color: var(--color-primary-hi);
+}
+
+/* Barra fija de WhatsApp en celular (WhatsAppDock). Cuando se ve, el botón del
+   chat sube para no taparla. */
+.wa-dock {
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), visibility 220ms;
+}
+.chat-launcher {
+  transition: bottom 220ms cubic-bezier(0.23, 1, 0.32, 1), transform 150ms, scale 150ms;
+}
+@media (max-width: 767px) {
+  html[data-dock="on"] .chat-launcher {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press:active {
+    transform: none;
+  }
+  .wa-dock,
+  .chat-launcher {
+    transition: none;
+  }
 }
 
 /* Quien pide menos transparencia ve la barra de navegación sólida. */
@@ -121,5 +169,38 @@ body {
   }
   .dark .glass {
     background-color: var(--color-surface-dark) !important;
+  }
+}
+
+/* Check de la página /whatsapp: el círculo aparece y el trazo se dibuja. */
+.wa-check circle {
+  transform-origin: center;
+  animation: wa-pop 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.wa-check path {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: wa-draw 280ms cubic-bezier(0.23, 1, 0.32, 1) 120ms forwards;
+}
+@keyframes wa-pop {
+  from { transform: scale(0.6); opacity: 0; }
+}
+@keyframes wa-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Con la barra de WhatsApp visible, el panel del chat también sube. */
+@media (max-width: 767px) {
+  html[data-dock="on"] #chat-panel {
+    bottom: calc(10rem + env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - 12rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-check circle,
+  .wa-check path {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }

@@ -12,7 +12,7 @@ function FAQItem({ q, a }: { q: string; a: string }) {
       <button
         onClick={() => setOpen(!open)}
         aria-expanded={open}
-        className="w-full flex items-center justify-between py-5 text-left gap-4"
+        className="w-full flex items-center justify-between min-h-14 py-4 text-left gap-4 rounded-lg"
       >
         <span className="font-semibold text-text dark:text-text-dark">{q}</span>
         <span
@@ -42,27 +42,27 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 export default function FAQ() {
   return (
     <section id="faq" className="py-24 md:py-32 px-6 bg-surface dark:bg-surface-dark transition-colors duration-300">
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-[0.8fr_1.2fr] gap-x-16">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.4, ease: easeOut }}
-          className="text-center mb-16"
+          transition={{ duration: 0.22, ease: easeOut }}
+          className="mb-12"
         >
           <span className="eyebrow text-primary">Preguntas frecuentes</span>
           <h2 className="display-sm text-text dark:text-text-dark mt-3">Resolvemos sus dudas</h2>
           <p className="text-text-soft dark:text-text-dark-soft text-lg mt-5">
-            Transparencia total: si tiene más preguntas, nuestro equipo está a un mensaje de WhatsApp.
+            ¿Le queda alguna duda? Escríbanos por WhatsApp y le respondemos.
           </p>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.4, delay: 0.1, ease: easeOut }}
-          className="bg-surface-alt dark:bg-surface-alt-dark rounded-3xl px-8 py-2 border border-border dark:border-border-dark"
+          transition={{ duration: 0.22, delay: 0.06, ease: easeOut }}
+          className="self-start bg-surface-alt dark:bg-surface-alt-dark rounded-2xl px-5 md:px-8 py-2 border border-border dark:border-border-dark"
         >
           {faqs.map((item) => (
             <FAQItem key={item.q} q={item.q} a={item.a} />

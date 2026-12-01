@@ -42,11 +42,11 @@ export default function Expertise() {
     <section id="expertise" className="py-24 md:py-32 px-6 bg-surface-alt dark:bg-surface-alt-dark transition-colors duration-300">
       <div className="max-w-6xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.4, ease: easeOut }}
-          className="max-w-2xl mb-16 text-center mx-auto"
+          transition={{ duration: 0.22, ease: easeOut }}
+          className="max-w-2xl mb-12"
         >
           <span className="eyebrow text-primary">Nuestros servicios</span>
           <h2 className="display-sm text-text dark:text-text-dark mt-3">
@@ -61,11 +61,11 @@ export default function Expertise() {
           {services.map((service, i) => (
             <motion.div
               key={service.title}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.4, delay: Math.min(i, 4) * 0.05, ease: easeOut }}
-              className="bg-surface dark:bg-surface-dark rounded-3xl p-8 border border-border dark:border-border-dark card-shadow"
+              transition={{ duration: 0.22, delay: Math.min(i, 4) * 0.04, ease: easeOut }}
+              className="bg-surface dark:bg-surface-dark rounded-2xl p-8 border border-border dark:border-border-dark card-shadow"
             >
               <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6">
                 {service.icon}
@@ -76,8 +76,8 @@ export default function Expertise() {
           ))}
         </div>
 
-        <div className="text-center mt-12">
-          <CtaWhatsApp label="Cotizar mi web" />
+        <div className="mt-10">
+          <CtaWhatsApp label="Consultar por WhatsApp" />
         </div>
       </div>
     </section>

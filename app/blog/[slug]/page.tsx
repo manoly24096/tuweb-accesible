@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "../../components/Navbar";
+import WhatsAppIcon from "../../components/WhatsAppIcon";
 import Footer from "../../components/Footer";
 import { posts, getPostBySlug, getRelatedPosts } from "../../lib/posts";
 import { products } from "../../lib/products";
@@ -84,8 +85,12 @@ export async function generateMetadata({
   };
 }
 
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "set", "oct", "nov", "dic"];
+
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric" });
+  // Formato del sitio: "18 nov 2026". Se arma a mano para que sea igual en el servidor y el navegador.
+  const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
+  return `${d} ${MESES[m - 1]} ${y}`;
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -123,14 +128,14 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         dangerouslySetInnerHTML={{ __html: JSON.stringify([articleSchema, breadcrumbs]) }}
       />
       <Navbar />
-      <main className="pt-40 pb-28 md:pt-48 md:pb-36 px-6 bg-surface dark:bg-surface-dark transition-colors duration-300 min-h-screen">
+      <main className="pt-28 pb-24 md:pt-36 md:pb-32 px-6 bg-surface dark:bg-surface-dark transition-colors duration-300 min-h-screen">
         <article className="max-w-2xl mx-auto">
           <Link href="/blog" className="text-sm font-medium text-text-faint dark:text-text-dark-faint hover:text-primary transition-colors">
             ← Volver al blog
           </Link>
 
           <div className="flex items-center justify-between mt-8 mb-6">
-            <span className="inline-block text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
+            <span className="text-sm font-semibold text-primary">
               {post.category}
             </span>
             <span className="text-xs text-text-faint dark:text-text-dark-faint">
@@ -166,15 +171,16 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             .
           </p>
 
-          <div className="bg-surface-alt dark:bg-surface-alt-dark rounded-3xl border border-border dark:border-border-dark mt-16 p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="bg-surface-alt dark:bg-surface-alt-dark rounded-2xl border border-border dark:border-border-dark mt-16 p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <p className="font-bold text-xl text-text dark:text-text-dark">¿Conversamos sobre su proyecto?</p>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="press inline-flex items-center gap-2 bg-primary text-primary-ink font-semibold px-6 py-3 rounded-full hover:bg-primary-hi whitespace-nowrap"
+              className="press inline-flex items-center justify-center gap-2.5 min-h-12 px-6 rounded-2xl bg-wa text-wa-ink font-bold hover:bg-wa-hi shadow-lg shadow-wa/25"
             >
-              Escribir por WhatsApp
+              <WhatsAppIcon />
+              Escribirnos por WhatsApp
             </a>
           </div>
 

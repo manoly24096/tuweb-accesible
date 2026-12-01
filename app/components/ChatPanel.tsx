@@ -2,6 +2,7 @@
 import { useState, useRef, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEveAgent } from "eve/react";
+import { LogoMark } from "./Logo";
 
 // Panel del chat. Se carga bajo demanda desde ChatWidget (next/dynamic) la primera
 // vez que alguien abre el chat, para no enviar `eve/react` en la carga inicial.
@@ -10,6 +11,13 @@ import { useEveAgent } from "eve/react";
 
 const AGENT_HOST = "https://tuweb-agente.vercel.app";
 const easeOut = [0.16, 1, 0.3, 1] as const;
+
+// Preguntas sugeridas para que el chat no abra vacío. Al tocarlas se envían tal cual.
+const SUGERIDAS = [
+  "¿Qué sistema le sirve a mi negocio?",
+  "¿En cuánto tiempo está lista mi web?",
+  "Quiero hablar con una persona",
+];
 
 // Turns "[label](url)" and bare "https://…" occurrences into clickable links.
 function linkify(text: string): React.ReactNode[] {
@@ -55,6 +63,11 @@ export default function ChatPanel({ open }: { open: boolean }) {
     if (open) inputRef.current?.focus();
   }, [open]);
 
+  function sendSuggested(text: string) {
+    if (isBusy) return;
+    void agent.send(text);
+  }
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const text = input.trim();
@@ -69,31 +82,47 @@ export default function ChatPanel({ open }: { open: boolean }) {
         <motion.div
           id="chat-panel"
           role="dialog"
-          aria-label="Chat con Tu Web Accesible"
+          aria-label="Chat con el asistente de Tu Web Accesible"
           initial={{ opacity: 0, y: 20, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.96, transition: { duration: 0.18, ease: easeOut } }}
-          transition={{ duration: 0.25, ease: easeOut }}
-          className="origin-bottom-right fixed bottom-24 right-6 z-50 w-[min(24rem,calc(100vw-3rem))] h-[min(32rem,calc(100vh-9rem))] bg-surface dark:bg-surface-dark border border-border dark:border-border-dark rounded-3xl card-shadow flex flex-col overflow-hidden"
+          transition={{ duration: 0.22, ease: easeOut }}
+          className="origin-bottom-right fixed bottom-24 right-6 z-50 w-[min(24rem,calc(100vw-3rem))] h-[min(32rem,calc(100vh-9rem))] bg-surface dark:bg-surface-dark border border-border dark:border-border-dark rounded-2xl card-shadow flex flex-col overflow-hidden"
         >
-          <div className="px-5 py-4 border-b border-border dark:border-border-dark flex items-center gap-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-primary flex-shrink-0" />
+          <div className="px-4 py-3 border-b border-border dark:border-border-dark flex items-center gap-3">
+            <span aria-hidden className="w-10 h-10 rounded-full bg-navy text-white flex items-center justify-center flex-shrink-0">
+              <LogoMark className="w-6 h-6" />
+            </span>
             <div>
-              <p className="font-bold text-text dark:text-text-dark text-sm">Tu Web Accesible</p>
-              <p className="text-xs text-text-faint dark:text-text-dark-faint">Responde en segundos</p>
+              <p className="font-bold text-text dark:text-text-dark text-[0.9375rem]">Asistente de Tu Web Accesible</p>
+              <p className="text-[0.8125rem] text-text-faint dark:text-text-dark-faint">Responde al instante</p>
             </div>
           </div>
 
           <div ref={scrollRef} className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
             {agent.data.messages.length === 0 && (
-              <p className="text-sm text-text-soft dark:text-text-dark-soft">
-                Hola 👋 Pregúntame sobre nuestros servicios, productos o cómo trabajamos.
-              </p>
+              <div className="space-y-3">
+                <p className="max-w-[88%] rounded-2xl rounded-bl-md bg-surface-alt dark:bg-surface-alt-dark px-4 py-2.5 text-[0.9375rem] leading-relaxed text-text dark:text-text-dark">
+                  Hola, soy el asistente de Tu Web Accesible. ¿En qué podemos ayudarle?
+                </p>
+                <div className="grid gap-2">
+                  {SUGERIDAS.map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      onClick={() => sendSuggested(q)}
+                      className="press text-left min-h-11 px-4 py-2.5 rounded-xl border border-border dark:border-border-dark text-sm font-semibold text-text dark:text-text-dark hover:bg-surface-alt dark:hover:bg-surface-alt-dark"
+                    >
+                      {q}
+                    </button>
+                  ))}
+                </div>
+              </div>
             )}
             {agent.data.messages.map((message) => (
               <div key={message.id} className={message.role === "user" ? "flex justify-end" : "flex justify-start"}>
                 <div
-                  className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${
+                  className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-[0.9375rem] leading-relaxed whitespace-pre-wrap ${
                     message.role === "user"
                       ? "bg-primary text-primary-ink"
                       : "bg-surface-alt dark:bg-surface-alt-dark text-text dark:text-text-dark"
@@ -107,15 +136,32 @@ export default function ChatPanel({ open }: { open: boolean }) {
             ))}
             {isBusy && (
               <div className="flex justify-start">
-                <div className="bg-surface-alt dark:bg-surface-alt-dark rounded-2xl px-4 py-2.5 text-sm text-text-faint dark:text-text-dark-faint">
-                  Escribiendo…
+                <div role="status" aria-label="El asistente está escribiendo" className="bg-surface-alt dark:bg-surface-alt-dark rounded-2xl px-4 py-3.5 flex gap-1.5">
+                  {[0, 150, 300].map((d) => (
+                    <span
+                      key={d}
+                      aria-hidden
+                      className="w-2 h-2 rounded-full bg-text-faint dark:bg-text-dark-faint animate-pulse motion-reduce:animate-none"
+                      style={{ animationDelay: `${d}ms` }}
+                    />
+                  ))}
                 </div>
               </div>
             )}
             {agent.status === "error" && (
-              <p className="text-sm text-red-500">
-                Algo falló. Intenta de nuevo o escríbenos por WhatsApp.
-              </p>
+              <div role="alert" className="flex gap-2.5 items-start rounded-xl border border-red-700/30 bg-red-50 dark:bg-red-950/40 dark:border-red-400/30 px-3.5 py-3 text-sm text-text dark:text-text-dark">
+                <svg aria-hidden className="w-5 h-5 flex-shrink-0 text-red-700 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" strokeWidth={2} />
+                  <path strokeLinecap="round" strokeWidth={2.4} d="M12 7.5v5.5M12 16.5v.01" />
+                </svg>
+                <p>
+                  No pudimos enviar su mensaje. Revise su conexión e intente de nuevo, o{" "}
+                  <a href="/whatsapp" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-2">
+                    escríbanos por WhatsApp
+                  </a>
+                  .
+                </p>
+              </div>
             )}
           </div>
 
@@ -125,18 +171,18 @@ export default function ChatPanel({ open }: { open: boolean }) {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               disabled={isBusy}
-              placeholder="Escribe tu pregunta…"
-              aria-label="Tu pregunta"
-              className="flex-1 bg-surface-alt dark:bg-surface-alt-dark rounded-full px-4 py-2.5 text-sm text-text dark:text-text-dark placeholder:text-text-faint dark:placeholder:text-text-dark-faint outline-none focus:ring-2 focus:ring-primary/40"
+              placeholder="Escriba su pregunta…"
+              aria-label="Su pregunta"
+              className="flex-1 min-h-12 bg-surface-alt dark:bg-surface-alt-dark rounded-xl px-4 text-base text-text dark:text-text-dark placeholder:text-text-faint dark:placeholder:text-text-dark-faint outline-none focus:ring-2 focus:ring-primary/40"
             />
             <button
               type="submit"
               disabled={isBusy || !input.trim()}
               aria-label="Enviar"
-              className="w-10 h-10 flex-shrink-0 rounded-full bg-primary text-primary-ink flex items-center justify-center disabled:opacity-40 transition-opacity"
+              className="press w-12 h-12 flex-shrink-0 rounded-xl bg-text dark:bg-text-dark text-surface dark:text-surface-dark flex items-center justify-center disabled:opacity-40"
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14M13 6l6 6-6 6" />
+              <svg aria-hidden className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </button>
           </form>

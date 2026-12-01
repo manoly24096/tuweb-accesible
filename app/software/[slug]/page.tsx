@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "../../components/Navbar";
+import WhatsAppIcon from "../../components/WhatsAppIcon";
 import Footer from "../../components/Footer";
 import { products, getProductBySlug } from "../../lib/products";
 import { getPostBySlug } from "../../lib/posts";
@@ -79,41 +80,42 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       />
       <Navbar />
       <main className="bg-surface dark:bg-surface-dark transition-colors duration-300">
-        <section className="relative pt-40 pb-20 md:pt-48 md:pb-28 px-6 overflow-hidden">
-          <div aria-hidden className="pointer-events-none absolute top-[-14rem] left-1/2 -translate-x-1/2 w-[46rem] h-[46rem] rounded-full gradient-orb" />
-          <div className="max-w-3xl mx-auto relative text-center">
-            <span className="inline-block text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full mb-6">
+        <section className="pt-28 pb-14 md:pt-36 md:pb-20 px-6">
+          <div className="max-w-5xl mx-auto">
+            <span className="block eyebrow text-primary mb-4">
               {product.tag}
             </span>
-            <h1 className="display-sm text-text dark:text-text-dark mb-6">{product.name}</h1>
-            <p className="text-lg md:text-xl text-text-soft dark:text-text-dark-soft leading-relaxed">
+            <h1 className="display-sm text-text dark:text-text-dark mb-6 max-w-3xl">{product.name}</h1>
+            <p className="text-lg md:text-xl text-text-soft dark:text-text-dark-soft leading-relaxed max-w-2xl">
               {product.description}
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-10">
+            {/* Un solo botón fuerte (WhatsApp); la demo en vivo queda como secundaria. */}
+            <div className="flex flex-col sm:flex-row gap-3 mt-10">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="press inline-flex items-center justify-center gap-2.5 min-h-12 px-6 rounded-2xl bg-wa text-wa-ink font-bold hover:bg-wa-hi shadow-lg shadow-wa/25"
+              >
+                <WhatsAppIcon />
+                Pedir una demo por WhatsApp
+              </a>
               {product.demoUrl && (
               <a
                 href={product.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="press inline-flex items-center gap-2 bg-primary text-primary-ink font-semibold px-7 py-4 rounded-full hover:bg-primary-hi shadow-lg shadow-primary/25"
+                className="press inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-2xl font-semibold text-text dark:text-text-dark border border-border dark:border-border-dark hover:bg-surface-alt dark:hover:bg-surface-alt-dark"
               >
-                Ver demo en vivo
+                Ver la demo en vivo <span aria-hidden>↗</span>
               </a>
               )}
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="press inline-flex items-center gap-2 text-text dark:text-text-dark font-medium px-7 py-4 rounded-full border border-border dark:border-border-dark hover:bg-surface-alt dark:hover:bg-surface-alt-dark"
-              >
-                Pedir una demo por WhatsApp
-              </a>
             </div>
           </div>
         </section>
 
         <section className="py-20 px-6 bg-surface-alt dark:bg-surface-alt-dark">
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-5xl mx-auto [&>*]:max-w-3xl">
             <span className="eyebrow text-primary">Origen</span>
             <h2 className="text-2xl font-bold text-text dark:text-text-dark mt-3 mb-6">
               De un negocio real a un producto
@@ -150,7 +152,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
         {(product.faqs?.length || guide) && (
           <section className="py-20 px-6 bg-surface-alt dark:bg-surface-alt-dark">
-            <div className="max-w-3xl mx-auto">
+            <div className="max-w-5xl mx-auto [&>*]:max-w-3xl">
               {product.faqs && product.faqs.length > 0 && (
                 <>
                   <span className="eyebrow text-primary">Preguntas frecuentes</span>

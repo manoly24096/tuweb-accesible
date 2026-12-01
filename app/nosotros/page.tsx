@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { socialMeta } from "../lib/seo";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
+import WhatsAppIcon from "../components/WhatsAppIcon";
 import Footer from "../components/Footer";
 import { products } from "../lib/products";
 
@@ -24,21 +25,20 @@ export default function NosotrosPage() {
     <>
       <Navbar />
       <main className="bg-surface dark:bg-surface-dark transition-colors duration-300">
-        <section className="relative pt-40 pb-20 md:pt-48 md:pb-28 px-6 overflow-hidden">
-          <div aria-hidden className="pointer-events-none absolute top-[-14rem] left-1/2 -translate-x-1/2 w-[46rem] h-[46rem] rounded-full gradient-orb" />
-          <div className="max-w-3xl mx-auto relative text-center">
-            <span className="inline-block text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full mb-6">
+        <section className="pt-28 pb-14 md:pt-36 md:pb-20 px-6">
+          <div className="max-w-5xl mx-auto">
+            <span className="block eyebrow text-primary mb-4">
               Agencia boutique · Lima, Perú
             </span>
-            <h1 className="display-sm text-text dark:text-text-dark mb-6">Sobre nosotros</h1>
-            <p className="text-lg md:text-xl text-text-soft dark:text-text-dark-soft leading-relaxed">
+            <h1 className="display-sm text-text dark:text-text-dark mb-6 max-w-3xl">Sobre nosotros</h1>
+            <p className="text-lg md:text-xl text-text-soft dark:text-text-dark-soft leading-relaxed max-w-2xl">
               Somos un equipo de ingeniería con base en Perú que construye tecnología real para negocios reales, no plantillas genéricas.
             </p>
           </div>
         </section>
 
         <section className="py-20 px-6 bg-surface-alt dark:bg-surface-alt-dark">
-          <div className="max-w-3xl mx-auto space-y-6">
+          <div className="max-w-5xl mx-auto [&>*]:max-w-3xl space-y-6">
             <span className="eyebrow text-primary">Nuestra historia</span>
             <h2 className="text-2xl font-bold text-text dark:text-text-dark mt-3 mb-2">
               De proyectos a medida a productos propios
@@ -76,20 +76,21 @@ export default function NosotrosPage() {
         </section>
 
         <section className="py-20 px-6 bg-surface-alt dark:bg-surface-alt-dark">
-          <div className="max-w-3xl mx-auto text-center">
+          <div className="max-w-5xl mx-auto">
             <h2 className="text-2xl font-bold text-text dark:text-text-dark mb-4">
-              ¿Conversamos sobre su negocio?
+              ¿Tiene un proyecto en mente?
             </h2>
             <p className="text-text-soft dark:text-text-dark-soft text-lg mb-8">
-              Una consultoría técnica de 30 minutos con nuestro equipo, sin compromiso.
+              Cuéntenos qué necesita y le proponemos una solución a su medida, sin compromiso.
             </p>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="press inline-flex items-center gap-2 bg-primary text-primary-ink font-semibold px-7 py-4 rounded-full hover:bg-primary-hi shadow-lg shadow-primary/25"
+              className="press inline-flex items-center justify-center gap-2.5 min-h-12 px-6 rounded-2xl bg-wa text-wa-ink font-bold hover:bg-wa-hi shadow-lg shadow-wa/25"
             >
-              Escribir por WhatsApp
+              <WhatsAppIcon />
+              Escribirnos por WhatsApp
             </a>
           </div>
         </section>
