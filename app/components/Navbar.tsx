@@ -28,7 +28,7 @@ export default function Navbar() {
 
   return (
     <nav className="fixed top-0 inset-x-0 z-50 glass bg-surface/90 dark:bg-surface-dark/90 backdrop-blur-xl border-b border-border dark:border-border-dark">
-      <div className="max-w-6xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-6xl mx-auto px-4 md:px-6 min-h-16 py-2 flex items-center justify-between gap-4">
         <Link href="/" aria-label="Tu Web Accesible, ir al inicio" className="min-w-0 flex hover:opacity-80 transition-opacity rounded-lg">
           <Logo />
         </Link>

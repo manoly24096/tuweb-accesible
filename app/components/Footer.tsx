@@ -39,7 +39,7 @@ export default function Footer() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="press flex sm:inline-flex items-center justify-center gap-3 min-h-14 px-5 sm:px-7 rounded-2xl bg-wa text-wa-ink text-base sm:text-lg font-bold whitespace-nowrap hover:bg-wa-hi"
+            className="press flex sm:inline-flex items-center justify-center gap-3 min-h-14 px-5 sm:px-7 rounded-2xl bg-wa text-wa-ink text-base sm:text-lg font-bold text-center hover:bg-wa-hi"
           >
             <WhatsAppIcon />
             Escribirnos por WhatsApp

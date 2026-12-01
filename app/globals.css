@@ -3,6 +3,10 @@
 @variant dark (&:is(.dark *));
 
 @theme {
+  /* Espacios en px (= 0.25rem a tamaño normal): si el usuario agranda la letra,
+     crece el texto pero no los márgenes, y nada se sale de la pantalla. */
+  --spacing: 4px;
+
   /* light mode surfaces */
   --color-surface: oklch(0.995 0.002 250);
   --color-surface-alt: oklch(0.965 0.008 250);
@@ -44,6 +48,7 @@
 }
 
 body {
+  overflow-wrap: break-word;
   font-family: var(--font-sans), "DM Sans", Arial, sans-serif;
 }
 
@@ -61,7 +66,6 @@ body {
 }
 
 .display {
-  hyphens: auto;
   overflow-wrap: break-word;
   font-size: clamp(2.5rem, 2.6vw + 1.75rem, 4.25rem);
   line-height: 1.03;
@@ -70,7 +74,6 @@ body {
 }
 
 .display-sm {
-  hyphens: auto;
   overflow-wrap: break-word;
   font-size: clamp(2.15rem, 2vw + 1.6rem, 3.25rem);
   line-height: 1.08;
@@ -203,4 +206,10 @@ body {
     animation: none;
     stroke-dashoffset: 0;
   }
+}
+
+/* Las columnas de una grilla pueden encogerse por debajo de su contenido
+   (si no, con letra grande empujan la página hacia los lados). */
+.grid > * {
+  min-width: 0;
 }
