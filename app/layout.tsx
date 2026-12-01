@@ -18,16 +18,16 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: "Tu Web Accesible | Diseño y Desarrollo Web en Perú",
   description:
-    "Agencia boutique de desarrollo web y software a medida en Perú. Tecnología enterprise, propiedad total del código. Consultoría técnica por WhatsApp.",
+    "Webs y sistemas para negocios en Perú. Cuéntenos qué necesita por WhatsApp y le proponemos una solución a su medida. El código queda a su nombre.",
   authors: [{ name: "Tu Web Accesible" }],
   metadataBase: new URL("https://www.tuweb-accesible.com"),
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   verification: { google: "KfZGF6FcBtawWi94gtHRKUhftgd1EBt4JfzAobqgmZM" },
   openGraph: {
-    title: "Tu Web Accesible | Diseño Web Profesional en Perú",
+    title: "Tu Web Accesible: webs y sistemas para negocios en Perú",
     description:
-      "Creamos tu página web con tecnología de alto rendimiento y propiedad total para el cliente. Agenda tu consultoría técnica por WhatsApp.",
+      "Cuéntenos qué necesita y le proponemos una solución a su medida. Al final, la web, el sistema y el código quedan a su nombre.",
     url: "https://www.tuweb-accesible.com",
     siteName: "Tu Web Accesible",
     type: "website",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tu Web Accesible | Diseño Web Profesional en Perú",
+    title: "Tu Web Accesible: webs y sistemas para negocios en Perú",
     description: "Tecnología real para negocios de verdad.",
   },
   icons: {
