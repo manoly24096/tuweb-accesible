@@ -31,12 +31,12 @@ const servicios: Servicio[] = [
   {
     name: "Diseño y desarrollo web",
     detail:
-      "Webs de presentación, landing pages y sitios corporativos construidos sobre Next.js y desplegados en infraestructura de nivel enterprise. Rápidas, responsivas y fáciles de mantener.",
+      "Webs de presentación, páginas de venta y sitios corporativos. Rápidas en cualquier celular, seguras y fáciles de mantener.",
     incluye: [
       "Diseño a medida, adaptado a celular, tablet y computadora",
-      "SEO técnico desde el primer día: títulos, sitemap y datos estructurados",
+      "Preparada desde el primer día para que Google la encuentre",
       "Botones de contacto directo a WhatsApp",
-      "Dominio, SSL y despliegue en Vercel configurados",
+      "Dominio, conexión segura (HTTPS) y publicación listos",
     ],
     ideal: "Negocios que necesitan una web propia que cargue rápido y se encuentre en Google.",
     link: { label: "Qué debe tener la página web de su negocio", href: "/blog/pagina-web-para-su-negocio" },
@@ -46,12 +46,12 @@ const servicios: Servicio[] = [
     detail:
       "Apps para iOS y Android que comparten lógica y diseño con la versión web, sin duplicar el trabajo de desarrollo cada vez que se agrega una funcionalidad.",
     incluye: [
-      "Una sola base de código para web, Android y iOS",
-      "Apps web instalables (PWA) cuando no hace falta pasar por una tienda",
+      "Un solo sistema que funciona en la web, Android y iPhone",
+      "Apps que se instalan desde la web, sin pasar por una tienda de aplicaciones",
       "Funcionamiento sin conexión cuando la operación lo necesita",
     ],
     ideal: "Negocios cuyo equipo o clientes trabajan desde el celular todo el día.",
-    link: { label: "Una base de código, tres plataformas", href: "/blog/una-base-de-codigo-tres-plataformas" },
+    link: { label: "Un solo sistema en web, Android y iPhone", href: "/blog/una-base-de-codigo-tres-plataformas" },
   },
   {
     name: "Software a medida",
@@ -83,10 +83,10 @@ const servicios: Servicio[] = [
     detail:
       "Optimizamos su web para que aparezca en los primeros resultados de Google: estructura técnica, contenido orientado a las búsquedas reales de sus clientes y seguimiento continuo del progreso.",
     incluye: [
-      "Auditoría técnica: velocidad, indexación, sitemap y datos estructurados",
+      "Revisión de la velocidad de su web y de cómo la lee Google",
       "Investigación de las búsquedas reales de sus clientes",
       "Contenido y páginas pensadas para esas búsquedas",
-      "Perfil de Empresa en Google y seguimiento en Search Console",
+      "Perfil de Empresa en Google y seguimiento de cómo le encuentran sus clientes",
     ],
     ideal: "Negocios que ya tienen web pero no reciben consultas desde Google.",
     link: { label: "Guía de posicionamiento web para pymes", href: "/blog/posicionamiento-seo-para-su-negocio" },
@@ -94,9 +94,9 @@ const servicios: Servicio[] = [
   {
     name: "Facturación electrónica",
     detail:
-      "Conectamos sus ventas directo a SUNAT: factura y boleta electrónica UBL 2.1, firmadas digitalmente y enviadas sin depender de un facturador externo ni pagar comisión por comprobante.",
+      "Conectamos sus ventas directo a SUNAT: factura y boleta electrónica en el formato oficial de SUNAT, firmadas digitalmente y enviadas sin depender de un facturador externo ni pagar comisión por comprobante.",
     incluye: [
-      "Facturas y boletas electrónicas UBL 2.1 con firma digital",
+      "Facturas y boletas electrónicas con firma digital",
       "Envío directo a SUNAT desde su propio sistema de ventas",
       "Integración con su web, punto de venta o sistema de pedidos",
     ],
@@ -124,7 +124,7 @@ const proceso = [
   {
     step: "Entrega total",
     detail:
-      "Le entregamos acceso de administrador al código en GitHub, al proyecto en Vercel y a la base de datos si aplica. El activo digital queda a su nombre.",
+      "Le entregamos acceso de administrador al código, al alojamiento y a la base de datos si aplica. Todo queda a su nombre.",
   },
 ];
 
@@ -146,11 +146,11 @@ const preguntas = [
   },
   {
     q: "¿Qué tecnología usan?",
-    a: "Next.js para el desarrollo y Vercel para el despliegue, la misma infraestructura que usan empresas de nivel global, con SSL automático y red distribuida. Cuando el proyecto necesita base de datos, usamos Supabase.",
+    a: "La misma que usan empresas grandes en todo el mundo: Next.js para construir la web y Vercel para publicarla, con conexión segura y rápida desde cualquier lugar. Si el proyecto necesita base de datos, usamos Supabase. Para usted significa una web que carga rápido, no se cae y queda a su nombre.",
   },
   {
     q: "¿El código es mío al terminar el proyecto?",
-    a: "Sí. Le entregamos acceso de administrador al repositorio en GitHub, al proyecto en Vercel con su propio correo y a la base de datos si aplica. Puede seguir con nosotros o con quien usted elija.",
+    a: "Sí. Le entregamos acceso de administrador al código, al alojamiento (con su propio correo) y a la base de datos si aplica. Puede seguir con nosotros o con quien usted elija.",
   },
   {
     q: "¿Pueden mejorar una web que ya tengo?",
@@ -194,7 +194,7 @@ export default function ServiciosPage() {
               Desarrollo web y software a medida para negocios peruanos
             </h1>
             <p className="text-lg md:text-xl text-text-soft dark:text-text-dark-soft leading-relaxed max-w-2xl">
-              Construimos sobre la misma infraestructura que usan las empresas más grandes del mundo, y entregamos propiedad total del código al finalizar cada proyecto.
+              Webs y sistemas rápidos y seguros, hechos a la medida de su negocio. Al terminar, la web, el sistema y el código quedan a su nombre.
             </p>
             <div className="mt-10">
               <a
@@ -276,16 +276,16 @@ export default function ServiciosPage() {
                 No solo hacemos webs para terceros: varios de los sistemas que construimos a medida para negocios reales hoy son productos propios que usan restaurantes, talleres, car wash y bodegas en el Perú. Eso significa que cuando le proponemos una solución, ya la probamos en operación real.
               </p>
               <p>
-                Trabajamos con la misma infraestructura que usan empresas de nivel global, y no con plantillas que se vuelven lentas con el tiempo. Lo explicamos en{" "}
+                Usamos la misma tecnología que empresas grandes de todo el mundo, no plantillas que se vuelven lentas con el tiempo. Lo explicamos en{" "}
                 <Link href="/blog/por-que-vercel-para-su-negocio" className="text-primary font-semibold hover:underline">
-                  por qué Vercel para su negocio
+                  por qué elegimos esta tecnología
                 </Link>
                 .
               </p>
               <p>
-                Y al terminar, todo queda a su nombre: código, despliegue y datos. Nadie le cobra por &quot;liberar&quot; su propia web. Más detalle en{" "}
+                Y al terminar, todo queda a su nombre: código, alojamiento y datos. Nadie le cobra por &quot;liberar&quot; su propia web. Más detalle en{" "}
                 <Link href="/blog/propiedad-total-del-activo-digital" className="text-primary font-semibold hover:underline">
-                  propiedad total del activo digital
+                  qué significa que todo quede a su nombre
                 </Link>
                 .
               </p>

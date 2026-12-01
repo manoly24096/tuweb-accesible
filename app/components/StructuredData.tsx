@@ -12,7 +12,7 @@ export default function StructuredData() {
     ],
     hasMap: "https://maps.app.goo.gl/fieSiEPkiWCWK9Wj9",
     description:
-      "Agencia boutique de diseño web profesional en Perú. Creamos páginas web, apps y software con tecnología de alto rendimiento, sobre infraestructura de nivel enterprise.",
+      "Agencia de diseño y desarrollo web en Perú. Creamos páginas web, apps y sistemas rápidos y seguros para pequeños negocios, y el código queda a nombre del cliente.",
     url: "https://www.tuweb-accesible.com",
     telephone: "+51921773497",
     address: {
