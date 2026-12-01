@@ -23,6 +23,9 @@ tarjeta/
     ├── logo.png            Copia del logo oficial (/logo-dark.png). La cabecera usa /logo-dark.png directo
     ├── qr.svg              Código QR vectorial
     ├── qr.png              Código QR en PNG (740 px, corrección de errores H)
+    ├── qr-resena.svg       QR del enlace para dejar reseña en Google
+    ├── qr-resena.png       Lo mismo en PNG (740 px)
+    ├── resena-imprimible.png  Tarjetita para imprimir con el QR de reseñas
     ├── og-tarjeta-v2.png   Imagen 1200×630 al compartir en redes
     └── favicon.ico
 ```
@@ -91,6 +94,14 @@ Y desde el móvil: pulsar los seis botones y escanear el QR con la cámara.
 - Deja siempre un margen blanco alrededor (ya viene incluido en el archivo).
 
 Si algún día cambia la URL, hay que **regenerar** ambos archivos; un QR no se puede editar.
+
+### QR de reseñas
+
+`assets/qr-resena.png` y `assets/qr-resena.svg` codifican el enlace directo para dejar una
+reseña en el Perfil de Empresa de Google: `https://g.page/r/CYXvdT3Kz8xhEAE/review`
+(mismas reglas: corrección H, negro sobre blanco). La tarjeta también tiene el botón
+**"Dejar una reseña en Google"** con ese enlace. `assets/resena-imprimible.png` es una
+tarjetita lista para imprimir y entregar en persona.
 
 ## 5. Tarjeta NFC
 
