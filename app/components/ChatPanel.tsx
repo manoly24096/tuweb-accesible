@@ -19,9 +19,10 @@ const SUGERIDAS = [
   "Quiero hablar con una persona",
 ];
 
-// Turns "[label](url)" and bare "https://…" occurrences into clickable links.
+// Turns "[label](url)" and bare "https://…" occurrences into clickable links, and
+// "**texto**" into bold (the agent sometimes answers with markdown bold).
 function linkify(text: string): React.ReactNode[] {
-  const pattern = /\[([^\]]+)\]\(([^)]+)\)|(https?:\/\/[^\s)]+)/g;
+  const pattern = /\*\*([^*\n]+)\*\*|\[([^\]]+)\]\(([^)]+)\)|(https?:\/\/[^\s)]+)/g;
   const nodes: React.ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -29,7 +30,12 @@ function linkify(text: string): React.ReactNode[] {
 
   while ((match = pattern.exec(text)) !== null) {
     if (match.index > lastIndex) nodes.push(text.slice(lastIndex, match.index));
-    const [full, label, mdUrl, bareUrl] = match;
+    const [full, bold, label, mdUrl, bareUrl] = match;
+    if (bold !== undefined) {
+      nodes.push(<strong key={key++} className="font-semibold">{bold}</strong>);
+      lastIndex = match.index + full.length;
+      continue;
+    }
     const url = mdUrl ?? bareUrl;
     nodes.push(
       <a
