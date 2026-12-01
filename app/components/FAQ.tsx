@@ -1,96 +1,68 @@
 "use client";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useState } from "react";
+import { faqs } from "../lib/faqs";
 
-const faqs = [
-  {
-    q: "¿Por qué el hosting realmente es gratis?",
-    a: "Vercel, la empresa detrás de Next.js, ofrece un plan gratuito para proyectos personales y pequeños negocios. Su negocio se despliega en infraestructura global de primer nivel sin costo mensual. Este modelo existe porque Vercel monetiza con empresas grandes; nosotros aprovechamos este beneficio para nuestros clientes.",
-  },
-  {
-    q: "¿Qué pasa si Vercel cambia su política y deja de ser gratis?",
-    a: "En ese caso, migraremos su proyecto a otra plataforma equivalente (Netlify, Railway, Cloudflare Pages) sin costo adicional para usted. Dado que usted es el dueño del código en GitHub, tiene la libertad total de moverse. Nuestro equipo le acompañará en ese proceso.",
-  },
-  {
-    q: "¿Mis datos y los de mis clientes están seguros?",
-    a: "Sí. Todas las webs incluyen SSL/HTTPS activado automáticamente. Si usamos Supabase como base de datos, sus datos están encriptados y respaldados en infraestructura de AWS. Además, usted tiene acceso directo y completo a su base de datos, sin intermediarios.",
-  },
-  {
-    q: "¿Qué incluye exactamente la 'Entrega de Propiedad Total'?",
-    a: "Le entregamos: (1) acceso de administrador al repositorio en GitHub, (2) acceso al proyecto en Vercel conectado a su propio correo, (3) acceso a la base de datos en Supabase si aplica, (4) las credenciales del dominio en Namecheap si contrata el plan profesional. Nuestro equipo hace una sesión de capacitación para que usted o alguien de su equipo entienda cómo funciona todo.",
-  },
-  {
-    q: "¿Cuánto tiempo tarda el desarrollo de mi web?",
-    a: "Una landing page o web de presentación toma entre 5 y 10 días hábiles. Un sistema con pedidos por WhatsApp o funcionalidades avanzadas puede tomar 2 a 4 semanas. Siempre establecemos un cronograma claro desde el inicio del diagnóstico.",
-  },
-  {
-    q: "¿Puedo solicitar cambios después de la entrega?",
-    a: "Sí. Ofrecemos un período de ajustes post-entrega sin costo adicional. Para cambios mayores o nuevas funcionalidades, nuestro equipo le proporcionará una cotización transparente. Al tener el código, también puede contratar a cualquier desarrollador de Next.js para hacer cambios.",
-  },
-];
+const easeOut = [0.16, 1, 0.3, 1] as const;
 
 function FAQItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-slate-100 last:border-0">
+    <div className="border-b border-border dark:border-border-dark last:border-0">
       <button
         onClick={() => setOpen(!open)}
+        aria-expanded={open}
         className="w-full flex items-center justify-between py-5 text-left gap-4"
       >
-        <span className="font-semibold text-slate-900">{q}</span>
+        <span className="font-semibold text-text dark:text-text-dark">{q}</span>
         <span
-          className={`flex-shrink-0 w-8 h-8 bg-slate-100 rounded-full flex items-center justify-center transition-transform ${open ? "rotate-45 bg-blue-600 text-white" : "text-slate-500"}`}
+          className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center [transition-property:transform,background-color,color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+            open ? "rotate-45 bg-primary text-primary-ink" : "bg-surface-alt dark:bg-surface-alt-dark text-text-soft dark:text-text-dark-soft"
+          }`}
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
           </svg>
         </span>
       </button>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="overflow-hidden"
-          >
-            <p className="text-slate-500 leading-relaxed pb-5">{a}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* grid-rows 0fr → 1fr: abre a la altura real sin animar height en JS. */}
+      <div
+        className={`grid [transition-property:grid-template-rows,opacity] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <p className="text-text-soft dark:text-text-dark-soft leading-relaxed pb-5">{a}</p>
+        </div>
+      </div>
     </div>
   );
 }
 
 export default function FAQ() {
   return (
-    <section id="faq" className="py-28 px-6 bg-white">
+    <section id="faq" className="py-24 md:py-32 px-6 bg-surface dark:bg-surface-dark transition-colors duration-300">
       <div className="max-w-3xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.4, ease: easeOut }}
           className="text-center mb-16"
         >
-          <span className="text-blue-600 text-xs font-semibold tracking-widest uppercase">
-            Preguntas Frecuentes
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mt-3 mb-4">
-            Resolvemos sus dudas
-          </h2>
-          <p className="text-slate-500 text-lg">
+          <span className="eyebrow text-primary">Preguntas frecuentes</span>
+          <h2 className="display-sm text-text dark:text-text-dark mt-3">Resolvemos sus dudas</h2>
+          <p className="text-text-soft dark:text-text-dark-soft text-lg mt-5">
             Transparencia total: si tiene más preguntas, nuestro equipo está a un mensaje de WhatsApp.
           </p>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="bg-slate-50 rounded-2xl px-8 py-2"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.4, delay: 0.1, ease: easeOut }}
+          className="bg-surface-alt dark:bg-surface-alt-dark rounded-3xl px-8 py-2 border border-border dark:border-border-dark"
         >
           {faqs.map((item) => (
             <FAQItem key={item.q} q={item.q} a={item.a} />

@@ -1,101 +1,88 @@
 "use client";
 import { motion } from "framer-motion";
 
+const easeOut = [0.16, 1, 0.3, 1] as const;
+
+// No son planes de precio: es la elección de la dirección web. Nada de "cortesía"
+// ni "gratis" (los costos se conversan solo por WhatsApp).
 const plans = [
   {
-    name: "Plan Cortesía",
+    name: "Para empezar hoy",
     domain: ".vercel.app",
-    price: "S/ 0",
-    period: "/ año",
-    description: "Perfecto para lanzar su negocio digital sin ningún costo inicial.",
+    description: "Publicamos su web de inmediato con una dirección segura, y pasa a su propio dominio cuando quiera, sin rehacer nada.",
     features: [
-      "Dominio gratuito (.vercel.app)",
-      "Hosting en Vercel incluido",
-      "SSL/HTTPS automático",
-      "Despliegue en minutos",
-      "Actualizaciones sin costo",
+      "Publicación inmediata",
+      "Conexión segura (HTTPS)",
+      "La misma velocidad e infraestructura",
+      "Cambio a su dominio sin rehacer la web",
     ],
-    cta: "Empezar gratis",
+    cta: "Consultar por WhatsApp",
     highlight: false,
   },
   {
-    name: "Plan Profesional",
+    name: "Dominio propio",
     domain: ".com",
-    price: "~S/ 55",
-    period: "/ año",
-    description: "La imagen profesional que su negocio merece con dominio propio.",
+    description: "Su propia dirección web, registrada a su nombre. Es lo que recomendamos para un negocio en marcha.",
     features: [
-      "Dominio .com propio (Namecheap)",
-      "Hosting en Vercel incluido",
-      "SSL/HTTPS automático",
-      "Email profesional opcional",
-      "Mayor credibilidad y SEO",
+      "Dominio .com o .pe a su nombre",
+      "Conexión segura (HTTPS) automática",
+      "Correo con su dominio (opcional)",
+      "Más confianza para sus clientes y en Google",
     ],
-    cta: "Agendar consultoría",
+    cta: "Consultar por WhatsApp",
     highlight: true,
   },
 ];
 
 const whatsappUrl =
-  "https://wa.me/51921773497?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20consultor%C3%ADa%20t%C3%A9cnica%20con%20el%20equipo%20de%20webaccesible.com";
+  "/whatsapp";
 
 export default function Dominios() {
   return (
-    <section id="dominios" className="py-28 px-6 bg-white">
+    <section id="dominios" className="py-24 md:py-32 px-6 bg-surface dark:bg-surface-dark transition-colors duration-300">
       <div className="max-w-5xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.4, ease: easeOut }}
+          className="max-w-2xl mb-16 text-center mx-auto"
         >
-          <span className="text-blue-600 text-xs font-semibold tracking-widest uppercase">
-            Planes de Dominio
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mt-3 mb-4">
-            Elige tu presencia digital
-          </h2>
-          <p className="text-slate-500 text-lg max-w-xl mx-auto">
-            En ambos planes el hosting es completamente gratuito. La diferencia está en la dirección web.
+          <span className="eyebrow text-primary">Su dirección web</span>
+          <h2 className="display-sm text-text dark:text-text-dark mt-3">¿Con qué dirección quiere que lo encuentren?</h2>
+          <p className="text-text-soft dark:text-text-dark-soft text-lg mt-5 leading-relaxed">
+            Su web es la misma en los dos casos: misma velocidad, misma seguridad y el código a su nombre. Solo cambia la dirección que escriben sus clientes.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
           {plans.map((plan, i) => (
             <motion.div
               key={plan.name}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.15 }}
-              className={`relative rounded-2xl p-8 border-2 transition-all ${
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.4, delay: Math.min(i, 4) * 0.05, ease: easeOut }}
+              className={`relative rounded-3xl p-8 ${
                 plan.highlight
-                  ? "border-blue-600 bg-blue-600 text-white shadow-2xl shadow-blue-600/25"
-                  : "border-slate-200 bg-white text-slate-900 hover:border-slate-300 hover:shadow-lg"
+                  ? "bg-primary text-primary-ink shadow-2xl shadow-primary/25"
+                  : "border border-border dark:border-border-dark bg-surface-alt dark:bg-surface-alt-dark text-text dark:text-text-dark card-shadow"
               }`}
             >
               {plan.highlight && (
-                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-bold px-4 py-1.5 rounded-full">
+                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-text text-primary-ink text-xs font-bold px-4 py-1.5 rounded-full">
                   Recomendado
                 </span>
               )}
-              <div className="mb-6">
-                <p className={`text-sm font-semibold mb-1 ${plan.highlight ? "text-blue-200" : "text-blue-600"}`}>
-                  {plan.name}
-                </p>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-5xl font-bold">{plan.price}</span>
-                  <span className={`text-lg ${plan.highlight ? "text-blue-200" : "text-slate-400"}`}>
-                    {plan.period}
-                  </span>
-                </div>
-                <code className={`text-2xl font-bold mt-1 block ${plan.highlight ? "text-blue-100" : "text-slate-400"}`}>
-                  sunegocio{plan.domain}
-                </code>
-              </div>
+              <p className={`text-sm font-semibold mb-3 ${plan.highlight ? "text-primary-ink" : "text-primary"}`}>
+                {plan.name}
+              </p>
 
-              <p className={`text-sm mb-6 ${plan.highlight ? "text-blue-100" : "text-slate-500"}`}>
+              <code className={`text-2xl font-bold block mb-5 ${plan.highlight ? "text-primary-ink" : "text-text dark:text-text-dark"}`}>
+                sunegocio{plan.domain}
+              </code>
+
+              <p className={`text-sm mb-6 leading-relaxed ${plan.highlight ? "text-primary-ink" : "text-text-soft dark:text-text-dark-soft"}`}>
                 {plan.description}
               </p>
 
@@ -103,14 +90,16 @@ export default function Dominios() {
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-center gap-3 text-sm">
                     <svg
-                      className={`w-5 h-5 flex-shrink-0 ${plan.highlight ? "text-blue-200" : "text-blue-600"}`}
+                      className={`w-5 h-5 flex-shrink-0 ${plan.highlight ? "text-primary-ink" : "text-primary"}`}
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
                     >
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span className={plan.highlight ? "text-blue-50" : "text-slate-600"}>{feature}</span>
+                    <span className={plan.highlight ? "text-primary-ink" : "text-text-soft dark:text-text-dark-soft"}>
+                      {feature}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -119,10 +108,10 @@ export default function Dominios() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`block text-center font-semibold py-3 px-6 rounded-full transition-all ${
+                className={`press block text-center font-semibold py-3.5 px-6 rounded-full ${
                   plan.highlight
-                    ? "bg-white text-blue-600 hover:bg-blue-50"
-                    : "bg-slate-900 text-white hover:bg-slate-800"
+                    ? "bg-surface text-primary hover:bg-surface-alt"
+                    : "bg-text dark:bg-text-dark text-surface dark:text-surface-dark hover:bg-primary dark:hover:bg-primary dark:hover:text-primary-ink"
                 }`}
               >
                 {plan.cta}
@@ -134,12 +123,11 @@ export default function Dominios() {
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-center text-slate-400 text-sm mt-8"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.4, delay: 0.1 }}
+          className="text-center text-text-faint dark:text-text-dark-faint text-sm mt-8"
         >
-          El único costo del plan profesional es el registro del dominio .com en Namecheap (~S/ 55/año).
-          Nuestro equipo le guía en cada paso.
+          ¿No sabe cuál le conviene? Escríbanos y le ayudamos a decidir según la etapa de su negocio.
         </motion.p>
       </div>
     </section>

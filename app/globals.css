@@ -1,26 +1,125 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  /* light mode surfaces */
+  --color-surface: oklch(0.995 0.002 250);
+  --color-surface-alt: oklch(0.965 0.008 250);
+  --color-text: oklch(0.205 0.02 260);
+  --color-text-soft: oklch(0.46 0.016 260);
+  --color-text-faint: oklch(0.53 0.012 260); /* ≥4.5:1 sobre surface y surface-alt */
+  --color-border: oklch(0.9 0.007 250);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* dark mode surfaces */
+  --color-surface-dark: oklch(0.175 0.02 260);
+  --color-surface-alt-dark: oklch(0.135 0.018 260);
+  --color-text-dark: oklch(0.96 0.006 250);
+  --color-text-dark-soft: oklch(0.78 0.014 255);
+  --color-text-dark-faint: oklch(0.62 0.014 255); /* ≥4.5:1 sobre surface-dark y surface-alt-dark */
+  --color-border-dark: oklch(0.3 0.02 260);
+
+  /* primary brand blue */
+  --color-primary: oklch(0.55 0.205 262); /* texto blanco encima ≥4.5:1; texto azul sobre fondo claro ≥4.5:1 */
+  --color-primary-hi: oklch(0.665 0.19 262);
+  --color-primary-dim: oklch(0.22 0.06 262);
+  --color-primary-ink: oklch(0.99 0.004 262);
+
+  /* decorative gradient accents (used sparingly, never as text) */
+  --color-grad-a: oklch(0.75 0.15 40);
+  --color-grad-b: oklch(0.68 0.21 358);
+  --color-grad-c: oklch(0.62 0.23 305);
+  --color-grad-d: oklch(0.72 0.16 220);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), "DM Sans", Arial, sans-serif;
+}
+
+:root {
+  --logo-filter: invert(0);
+}
+
+.dark {
+  --logo-filter: invert(1);
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-primary-ink);
+}
+
+.display {
+  font-size: clamp(2.75rem, 3.2vw + 2.1rem, 5.75rem);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.display-sm {
+  font-size: clamp(2.15rem, 2vw + 1.6rem, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+/* soft multicolor glow used as a decorative backdrop, never on text */
+/* Mancha decorativa. Antes era un conic-gradient con filter: blur(90px) sobre ~736 px,
+   muy caro de pintar en celulares lentos (Speed Index de PageSpeed). Ahora es la misma
+   mancha ya desenfocada en public/orb.webp (7 KB), generada con los colores grad-a..d.
+   El ::before se extiende un 36.7 % por lado porque el desenfoque sale del círculo. */
+.gradient-orb {
+  opacity: 0.28;
+}
+
+.gradient-orb::before {
+  content: "";
+  position: absolute;
+  inset: -36.7%;
+  background: url("/orb.webp") center / 100% 100% no-repeat;
+}
+
+.dark .gradient-orb {
+  opacity: 0.22;
+}
+
+.card-shadow {
+  box-shadow: 0 1px 2px oklch(0.2 0.02 260 / 0.04), 0 12px 32px -12px oklch(0.2 0.02 260 / 0.12);
+}
+
+.dark .card-shadow {
+  box-shadow: 0 1px 2px oklch(0 0 0 / 0.3), 0 16px 40px -16px oklch(0 0 0 / 0.5);
+}
+
+/* En modo oscuro el azul base no llega a 4.5:1 como texto sobre fondo oscuro:
+   el texto azul usa el tono claro. Los fondos bg-primary no cambian. */
+.dark .text-primary {
+  color: var(--color-primary-hi);
+}
+
+/* Respuesta al presionar: se aplica a todo botón de acción. */
+.press {
+  transition-property: transform, background-color, box-shadow, color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Quien pide menos transparencia ve la barra de navegación sólida. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background-color: var(--color-surface) !important;
+    backdrop-filter: none !important;
+  }
+  .dark .glass {
+    background-color: var(--color-surface-dark) !important;
+  }
 }

@@ -1,0 +1,48 @@
+import type { MetadataRoute } from "next";
+import { posts } from "./lib/posts";
+import { products } from "./lib/products";
+
+// Bump this when the homepage or blog index content actually changes —
+// `new Date()` on every build made lastmod meaningless for crawlers.
+const SITE_LAST_UPDATED = new Date("2026-11-27");
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    {
+      url: "https://www.tuweb-accesible.com",
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 1,
+    },
+    {
+      url: "https://www.tuweb-accesible.com/servicios",
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: "https://www.tuweb-accesible.com/nosotros",
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: "https://www.tuweb-accesible.com/blog",
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    ...posts.map((post) => ({
+      url: `https://www.tuweb-accesible.com/blog/${post.slug}`,
+      lastModified: new Date(post.updated ?? post.date),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+    ...products.map((product) => ({
+      url: `https://www.tuweb-accesible.com/software/${product.slug}`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+  ];
+}

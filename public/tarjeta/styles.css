@@ -1,0 +1,497 @@
+/* ==========================================================================
+   Tu Web Accesible — Tarjeta digital
+   Paleta: la misma de tuweb-accesible.com (app/globals.css, modo oscuro):
+   azul marino (base) · azul de marca (acento) · blanco (texto)
+   ========================================================================== */
+
+:root {
+  --black:      #05080F;   /* fondo base      (surface-alt-dark) */
+  --black-soft: #0B1119;   /* superficies     (surface-dark) */
+  --black-card: #131A24;   /* tarjetas / botones */
+  --blue:       #2667E7;   /* azul de marca para fondos (primary): blanco encima 4.9:1 */
+  --blue-hi:    #4F8EFF;   /* azul para texto e íconos (primary-hi): 5.5:1 sobre --black-card */
+  --white:      #FFFFFF;
+  --grey:       #B2B8C0;   /* text-dark-soft: 10:1 sobre --black */
+  --border:     rgba(255, 255, 255, .10);
+  --radius:     14px;
+  --radius-lg:  20px;
+  --shadow:     0 18px 40px rgba(0, 0, 0, .55);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 24px 16px 40px;              /* 16px de margen lateral en móvil */
+  min-height: 100vh;
+  background:
+    radial-gradient(1000px 520px at 50% -8%, rgba(79, 142, 255, .09), transparent 70%),
+    var(--black);
+  color: var(--white);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Enlace de salto para lectores de pantalla / teclado */
+.skip-link {
+  position: absolute; left: -9999px;
+  background: var(--blue); color: var(--white);
+  padding: 10px 16px; border-radius: 8px; font-weight: 600; z-index: 10;
+}
+.skip-link:focus { left: 16px; top: 16px; }
+
+/* Foco visible y consistente en todo (accesibilidad de teclado) */
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--blue-hi);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   Contenedor principal
+   -------------------------------------------------------------------------- */
+.card {
+  max-width: 460px;
+  margin: 0 auto;
+  background: var(--black-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Encabezado
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  padding: 34px 24px 28px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--black) 0%, var(--black-soft) 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Halo azul discreto detrás del logo */
+.hero__glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(260px 150px at 50% 0%, rgba(79, 142, 255, .16), transparent 72%);
+  pointer-events: none;
+}
+
+.hero > * { position: relative; }
+
+.hero__logo {
+  display: block;
+  width: min(300px, 100%);
+  margin-left: auto; margin-right: auto;
+  height: auto;
+  margin-bottom: 14px;
+  animation: rise .6s ease both;
+}
+
+.hero__name {
+  margin: 0;
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: clamp(1.5rem, 7vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+}
+.hero__name small {
+  display: block;
+  margin-top: 2px;
+  font-size: .5em;
+  font-weight: 500;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.accent { color: var(--blue-hi); }
+
+.hero__slogan {
+  margin: 14px auto 0;
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid rgba(79, 142, 255, .35);
+  border-radius: 999px;
+  background: rgba(79, 142, 255, .07);
+  color: var(--blue-hi);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.hero__quote {
+  margin: 12px 0 0;
+  color: var(--grey);
+  font-size: .9rem;
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   Información personal
+   -------------------------------------------------------------------------- */
+.person {
+  padding: 26px 24px 4px;
+  text-align: center;
+}
+
+.person__avatar {
+  width: 68px; height: 68px;
+  margin: 0 auto 14px;
+  display: grid; place-items: center;
+  border-radius: 18px;
+  background: var(--blue);
+  color: var(--white);
+  font-family: "Space Grotesk", monospace;
+  font-size: 1.35rem;
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(79, 142, 255, .22);
+}
+
+.person__name {
+  margin: 0;
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: clamp(1.25rem, 5.6vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.person__role {
+  margin: 6px 0 0;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--blue-hi);
+}
+.person__role--sub {
+  margin-top: 2px;
+  font-weight: 400;
+  color: var(--grey);
+}
+
+/* Lista de datos de contacto */
+.details {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  text-align: left;
+  display: grid;
+  gap: 10px;
+}
+.details li {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  background: var(--black-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.details__ico {
+  flex: 0 0 38px;
+  height: 38px;
+  display: grid; place-items: center;
+  border-radius: 11px;
+  background: rgba(79, 142, 255, .11);
+  color: var(--blue-hi);
+}
+.details__ico svg { width: 19px; height: 19px; }
+
+.details__txt { min-width: 0; }      /* permite el recorte del correo largo */
+.details__label {
+  display: block;
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+.details__txt a {
+  display: block;
+  color: var(--white);
+  font-weight: 500;
+  font-size: .94rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;             /* el correo nunca desborda */
+}
+.details__txt a:hover { color: var(--blue-hi); }
+
+/* --------------------------------------------------------------------------
+   Botones de acción
+   -------------------------------------------------------------------------- */
+.actions {
+  padding: 22px 24px 26px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn {
+  /* Área táctil mínima de 48px y centrado del icono + texto */
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 8px;          /* ajustado para que "Enviar correo" quepa en una línea */
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--black-card);
+  color: var(--white);
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+.btn svg { width: 19px; height: 19px; flex: 0 0 auto; }
+
+.btn:hover {
+  background: #1B222D;
+  border-color: rgba(79, 142, 255, .45);
+  transform: translateY(-2px);
+}
+.btn:active { transform: translateY(0) scale(.985); }
+
+.btn--primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--white);
+}
+.btn--primary:hover {
+  background: #3A78F0;
+  border-color: #3A78F0;
+}
+
+.btn--wide { grid-column: 1 / -1; }
+
+/* Estado del botón de WhatsApp cuando no hay número confirmado */
+.btn[hidden] { display: none; }
+
+/* --------------------------------------------------------------------------
+   Redes sociales
+   -------------------------------------------------------------------------- */
+.social {
+  padding: 4px 24px 26px;
+}
+.social__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+/* Con una sola red, el botón ocupa todo el ancho */
+.social__row--uno { grid-template-columns: 1fr; }
+.social__row--uno .social__btn { justify-content: center; }
+.social__btn {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--black-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--white);
+  text-decoration: none;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.social__btn:hover {
+  background: #1B222D;
+  border-color: rgba(79, 142, 255, .45);
+  transform: translateY(-2px);
+}
+.social__btn svg {
+  width: 22px; height: 22px;
+  flex: 0 0 auto;
+  color: var(--blue-hi);
+}
+.social__btn > span { min-width: 0; }      /* permite recortar el nombre largo */
+.social__red {
+  display: block;
+  font-size: .86rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.social__user {
+  display: block;
+  font-size: .72rem;
+  color: var(--grey);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Servicios
+   -------------------------------------------------------------------------- */
+.section-title {
+  margin: 0 0 16px;
+  text-align: center;
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: .76rem;
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.services {
+  padding: 26px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--black);
+}
+.services__grid {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.service {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+  background: var(--black-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue-hi);
+  border-radius: var(--radius);
+}
+.service__ico {
+  flex: 0 0 34px; height: 34px;
+  display: grid; place-items: center;
+  color: var(--blue-hi);
+}
+.service__ico svg { width: 22px; height: 22px; }
+.service h3 {
+  margin: 0;
+  font-size: .94rem;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Código QR
+   -------------------------------------------------------------------------- */
+.qr {
+  padding: 26px 24px 28px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+.qr__frame {
+  display: inline-block;
+  padding: 14px;
+  background: var(--white);            /* alto contraste para el escaneo */
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+}
+.qr__frame img {
+  display: block;
+  width: min(230px, 56vw);
+  height: auto;
+}
+.qr__url {
+  margin: 14px 0 0;
+  font-size: .82rem;
+  letter-spacing: .03em;
+  color: var(--grey);
+}
+.qr__dl {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.chip {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 15px;
+  border: 1px solid rgba(79, 142, 255, .4);
+  border-radius: 999px;
+  color: var(--blue-hi);
+  font-size: .8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .18s ease;
+}
+.chip:hover { background: rgba(79, 142, 255, .12); }
+
+/* --------------------------------------------------------------------------
+   Pie
+   -------------------------------------------------------------------------- */
+.foot {
+  padding: 18px 24px 22px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  background: var(--black);
+}
+.foot p {
+  margin: 0;
+  font-size: .76rem;
+  color: var(--grey);
+}
+.foot span:first-child { color: var(--white); font-weight: 600; }
+.foot .foot__legal { margin-top: 6px; font-size: .66rem; }
+
+/* --------------------------------------------------------------------------
+   Aviso flotante (toast)
+   -------------------------------------------------------------------------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 140%);
+  max-width: calc(100% - 32px);
+  padding: 12px 18px;
+  background: var(--blue);
+  color: var(--white);
+  border-radius: 999px;
+  font-size: .86rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .5);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .3s ease, opacity .3s ease;
+  z-index: 20;
+}
+.toast.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Animaciones y respeto por las preferencias del usuario
+   -------------------------------------------------------------------------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+  .btn:hover { transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Pantallas anchas (tablet / escritorio): la tarjeta se centra, no se estira
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  body { padding: 48px 16px 64px; }
+  .card { max-width: 480px; }
+}
+
+/* Teléfonos muy estrechos (≤340px): los botones pasan a una columna */
+@media (max-width: 360px) {
+  .actions,
+  .social__row { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Tarjeta de presentación — Manuel Prado · Tu Web Accesible",
+  "short_name": "Tarjeta Manuel",
+  "description": "Tarjeta digital de Tu Web Accesible. Desarrollo de Software a Medida.",
+  "start_url": "/tarjeta/",
+  "scope": "/tarjeta/",
+  "display": "standalone",
+  "background_color": "#05080F",
+  "theme_color": "#05080F",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

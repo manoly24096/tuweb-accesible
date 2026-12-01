@@ -1,0 +1,18 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Prado Contreras;Manuel;;;
+FN:Manuel Prado Contreras
+ORG:Tu Web Accesible
+TITLE:Fundador & CEO | Desarrollador de Software
+ROLE:Desarrollador de Software
+TEL;TYPE=CELL,VOICE:+51921773497
+TEL;TYPE=WORK,VOICE:+51 921 773 497
+EMAIL;TYPE=INTERNET,WORK:manuelprado@tuweb-accesible.com
+URL:https://tuweb-accesible.com
+URL;TYPE=Tarjeta digital:https://www.tuweb-accesible.com/tarjeta
+X-SOCIALPROFILE;TYPE=tiktok:https://www.tiktok.com/@innovasoft.pe
+URL;TYPE=TikTok:https://www.tiktok.com/@innovasoft.pe
+X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/tuwebaccesible.pe
+URL;TYPE=Facebook:https://www.facebook.com/tuwebaccesible.pe
+NOTE:Desarrollo de Software a Medida. Innovamos tus ideas en soluciones digitales.
+END:VCARD

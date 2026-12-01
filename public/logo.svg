@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" fill="none">
+  <!-- Arc -->
+  <path d="M100 62 A46 46 0 0 1 220 62" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <!-- Person head -->
+  <circle cx="160" cy="22" r="9" fill="currentColor"/>
+  <!-- Person arms / body -->
+  <path d="M130 50 Q145 38 160 42 Q175 38 190 50" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <!-- W shape -->
+  <path d="M100 62 L118 90 L140 70 L160 90 L180 70 L202 90 L220 62" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Text: TU WEB ACCESIBLE -->
+  <text x="160" y="108" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" letter-spacing="3" fill="currentColor">TU WEB ACCESIBLE</text>
+</svg>

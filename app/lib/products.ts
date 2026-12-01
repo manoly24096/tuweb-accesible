@@ -1,0 +1,358 @@
+export type Product = {
+  slug: string;
+  name: string;
+  tag: string;
+  audience: string;
+  metaTitle: string;
+  metaDescription: string;
+  description: string;
+  origin: string[];
+  features: { name: string; detail: string }[];
+  // Opcional: sin landing pública, la ficha se muestra sin el botón de demo.
+  demoUrl?: string;
+  // Opcional: preguntas frecuentes visibles en /software/[slug].
+  faqs?: { q: string; a: string }[];
+  // Opcional: slug de un artículo del blog que amplía el tema.
+  guide?: string;
+};
+
+export const products: Product[] = [
+  {
+    slug: "restaurantsmart",
+    name: "RestaurantSmart",
+    tag: "Producto para restaurantes",
+    audience: "Restaurantes",
+    metaTitle: "Sistema de Pedidos para Restaurantes | RestaurantSmart",
+    metaDescription:
+      "Sistema de pedidos para restaurantes en Perú: salón, delivery con bot de WhatsApp, comanda a cocina, caja y reportes en un solo panel.",
+    description:
+      "El sistema operativo de su restaurante: salón, delivery con bot de WhatsApp, caja, crédito corporativo, reportes y motorizados, todo integrado en un solo panel.",
+    origin: [
+      "RestaurantSmart nació como el sistema a medida de un restaurante que manejaba pedidos, mesas y caja con cuadernos y grupos de WhatsApp. Hoy es un producto propio, disponible para cualquier restaurante que quiera dejar de operar así.",
+      "Un bot de WhatsApp atiende los pedidos de delivery de forma autónoma, calcula montos y genera la comanda de cocina sin que el dueño tenga que estar pendiente de cada mensaje.",
+    ],
+    features: [
+      { name: "Salón", detail: "Gestión de mesas con cálculos automáticos e integración con impresora térmica." },
+      { name: "Delivery + Bot WhatsApp", detail: "Atención autónoma de pedidos, cálculo de montos y comanda de cocina." },
+      { name: "Caja", detail: "Control por método de pago y cuadre de turno." },
+      { name: "Crédito corporativo", detail: "Líneas de crédito y facturación para clientes corporativos." },
+      { name: "Reportes", detail: "Ventas y rentabilidad con paneles visuales." },
+      { name: "Motorizados", detail: "Optimización de rutas de delivery y seguimiento en tiempo real." },
+    ],
+    demoUrl: "https://restaurantsmart-six.vercel.app/",
+    faqs: [
+      { q: "¿Qué es RestaurantSmart?", a: "Es un sistema de pedidos y gestión para restaurantes en Perú: salón con mesas y sub-cuentas, delivery atendido por un bot de WhatsApp, caja por turno, crédito para clientes corporativos, reportes de ventas y seguimiento de motorizados, todo en un mismo panel." },
+      { q: "¿Cómo reciben los pedidos mis clientes?", a: "Por WhatsApp, el canal que ya usan. El bot conversa con el cliente, le muestra el menú del día, arma el pedido con los combos y descuentos correctos, confirma la dirección y el método de pago, y manda la comanda a cocina sin que nadie del equipo tenga que escribir." },
+      { q: "¿Los pedidos de salón llegan solos a cocina?", a: "Sí. Desde la mesa se envía el pedido a cocina y la comanda se imprime directo en la impresora térmica, sin transcribir a mano." },
+      { q: "¿Cómo se cuadra la caja al final del turno?", a: "Cada cobro de salón, delivery o cobranza corporativa entra solo al turno correcto con su método de pago: efectivo, Yape o tarjeta. La apertura, el cierre y el arqueo salen del sistema, no de una calculadora." },
+      { q: "¿Sirve para un restaurante que solo hace delivery?", a: "Sí. Puede trabajar solo con salón, solo con delivery o con ambos; los módulos se configuran según cómo opera su restaurante." },
+      { q: "¿Cuánto demora empezar a usarlo?", a: "No son meses de implementación: nos escribe, cargamos su carta, sus combos y su flujo de cocina, y su equipo puede empezar a usarlo." },
+      { q: "¿Puedo verlo funcionando antes de decidir?", a: "Sí. Arriba en esta página está el enlace a la demo en vivo, y por WhatsApp le mostramos cómo se vería con la carta y la operación de su restaurante." },
+    ],
+    guide: "sistema-para-restaurantes-en-peru",
+  },
+  {
+    slug: "tallersmart",
+    name: "TallerSmart",
+    tag: "Producto para talleres",
+    audience: "Talleres mecánicos y de autogas",
+    metaTitle: "TallerSmart | Software para Talleres Mecánicos y de Autogas",
+    metaDescription:
+      "Recepción, órdenes de trabajo, caja, inventario y reportes para talleres mecánicos y de autogas en Perú.",
+    description:
+      "Su taller, bajo control total: recepción, órdenes de trabajo, caja, inventario, rendimiento de mecánicos y reportes en un solo sistema, accesible desde cualquier dispositivo.",
+    origin: [
+      "TallerSmart nació como el ERP a medida de Autogas HyM, un taller de conversión y servicio de autogas vehicular. Hoy es un producto propio, listo para cualquier taller mecánico o de autogas que quiera dejar atrás el cuaderno y el Excel.",
+      "El mismo sistema funciona en la recepción del taller y en el celular del mecánico que actualiza el estado de una reparación mientras trabaja, sin duplicar información entre ambos.",
+    ],
+    features: [
+      { name: "Recepción", detail: "Checklist digital de ingreso del vehículo desde tablet." },
+      { name: "Órdenes de trabajo", detail: "Diagnóstico y seguimiento de servicio en tiempo real." },
+      { name: "Caja", detail: "Múltiples métodos de pago con comprobantes fotográficos." },
+      { name: "Inventario", detail: "Alertas de stock y trazabilidad de uso de repuestos." },
+      { name: "Rendimiento de mecánicos", detail: "Métricas de productividad por trabajador." },
+      { name: "Reportes", detail: "Ingresos, gastos y metas diarias con visualizaciones." },
+    ],
+    demoUrl: "https://tallersmart-landing.vercel.app",
+    faqs: [
+      { q: "¿Qué es TallerSmart?", a: "Es un software para talleres mecánicos y de autogas en Perú que junta en un solo sistema la recepción del vehículo, las órdenes de trabajo, la caja, el inventario de repuestos, el rendimiento de cada mecánico y los reportes del día." },
+      { q: "¿Cómo se registra un vehículo al ingresar?", a: "Con un checklist digital desde una tablet o el celular, en el mismo patio: kilometraje, nivel de combustible, daños previos y la firma del cliente. Así queda constancia del estado en que llegó el vehículo y se evitan discusiones al entregarlo." },
+      { q: "¿Puedo ver el historial de un vehículo por su placa?", a: "Sí. Cada placa guarda su historial de órdenes de trabajo, diagnósticos y repuestos usados, para saber qué se le hizo antes y cuándo." },
+      { q: "¿Qué métodos de pago registra la caja?", a: "Efectivo, Yape, Plin, transferencia y tarjeta Visa con recargo automático. Cada cobro puede llevar la foto del comprobante, y el cierre de caja sale del sistema." },
+      { q: "¿Cada trabajador ve toda la información del taller?", a: "No. Hay roles y permisos para administrador, recepción, caja y mecánico, así cada persona ve y hace solo lo que le corresponde." },
+      { q: "¿Necesito instalar algo?", a: "No. Funciona en el celular, la tablet o la PC del taller desde el navegador; es el mismo sistema en todos los dispositivos." },
+      { q: "¿Puedo cargar mi inventario actual?", a: "Sí. El inventario de repuestos se puede importar de forma masiva desde Excel, y desde ahí el sistema lleva las alertas de stock y el uso de cada repuesto por orden de trabajo." },
+    ],
+    guide: "sistema-para-taller-mecanico",
+  },
+  {
+    slug: "copilotosmart",
+    name: "CopilotoSmart",
+    tag: "Producto para conductores",
+    audience: "Conductores independientes",
+    metaTitle: "CopilotoSmart | Ganancias Reales para Conductores",
+    metaDescription:
+      "Junta las ganancias de Uber, Cabify, InDriver y DiDi, descuenta gastos reales y muestra la utilidad neta del día.",
+    description:
+      "Controle sus ganancias reales como conductor: junta lo que gana en Uber, Cabify, InDriver y DiDi, descuenta gastos reales de combustible y mantenimiento, y muestra su utilidad neta del día, no solo lo bruto.",
+    origin: [
+      "CopilotoSmart nació como Copiloto, una app pensada para taxistas independientes que necesitaban entender cuánto ganaban realmente después de gastos. Hoy es un producto propio, agnóstico a la plataforma de transporte que use.",
+      "Está diseñado específicamente para el ecosistema de conductores en Perú, que suelen operar en más de una plataforma a la vez y pierden de vista su rentabilidad real entre viajes.",
+    ],
+    features: [
+      { name: "Ganancias multiplataforma", detail: "Registro diario de ingresos, gastos y kilómetros por plataforma." },
+      { name: "Gastos de combustible", detail: "Seguimiento de costos con alertas." },
+      { name: "Mantenimiento del vehículo", detail: "Historial de mantenimiento del vehículo." },
+      { name: "Alertas de documentos", detail: "Notificaciones de vencimiento de SOAT, revisión técnica y brevete." },
+      { name: "Asistente con IA", detail: "Recomendaciones sobre el negocio a partir de sus propios datos." },
+    ],
+    demoUrl: "https://copilotosmart.vercel.app/",
+    faqs: [
+      { q: "¿Qué es CopilotoSmart?", a: "Es una app para conductores independientes en Perú que junta lo que gana en Uber, Cabify, InDriver y DiDi, descuenta los gastos reales del auto y muestra la ganancia neta del día, la semana o el mes." },
+      { q: "¿Funciona si manejo en varias plataformas a la vez?", a: "Sí. Registra por separado el ingreso de cada plataforma y luego lo suma todo, para ver cuánto le deja cada una y cuánto gana en total." },
+      { q: "¿Qué gastos descuenta?", a: "Combustible, la cuota del auto y otros gastos que usted registre. También calcula el costo por kilómetro, que es el dato que más se pierde de vista entre viaje y viaje." },
+      { q: "¿Me avisa del mantenimiento y los documentos?", a: "Sí. Avisa antes del cambio de aceite o de llantas, y antes de que venzan el SOAT, la revisión técnica, el brevete o la certificación de gas." },
+      { q: "¿Cuánto tiempo toma registrar la jornada?", a: "Menos de un minuto: ingresos por plataforma, gastos y kilometraje. Con eso la app arma su ganancia real sin hojas de cálculo." },
+      { q: "¿Qué hace el asistente con IA?", a: "Responde preguntas sobre sus propios números, por ejemplo cómo le fue esta semana o en qué horario le resulta más rentable manejar." },
+    ],
+    guide: "app-para-conductores-transporte",
+  },
+  {
+    slug: "barberiasmart",
+    name: "BarberiaSmart",
+    tag: "Producto para barberías",
+    audience: "Barberías",
+    metaTitle: "BarberiaSmart | Software para Administrar una Barbería",
+    metaDescription:
+      "Software para administrar una barbería en Perú: agenda en tiempo real, comisiones automáticas por barbero, clientes sin cita y liquidaciones claras.",
+    description:
+      "Su barbería, bajo control total: agenda en tiempo real, comisiones automáticas por barbero, registro de clientes sin cita y ranking de desempeño, reemplazando hojas de cálculo y grupos de chat.",
+    origin: [
+      "BarberiaSmart nació como el panel de gestión interno de una barbería que coordinaba citas y comisiones manualmente. Hoy es un producto propio, disponible para cualquier barbería con uno o varios barberos trabajando a la vez.",
+      "Cada barbero ve solo su propia información dentro del sistema, mientras el dueño mantiene visibilidad completa de la operación y las liquidaciones de todo el equipo.",
+    ],
+    features: [
+      { name: "Agenda en tiempo real", detail: "Sincronización instantánea entre dispositivos." },
+      { name: "Comisiones automáticas", detail: "Cálculo según porcentajes configurables por barbero." },
+      { name: "Clientes sin cita", detail: "Registro rápido de clientes walk-in." },
+      { name: "Ranking de barberos", detail: "Desempeño por ingresos y retención de clientes." },
+      { name: "Liquidaciones claras", detail: "Historial completo de comisiones por periodo." },
+    ],
+    demoUrl: "https://barberiasmart.vercel.app/",
+    faqs: [
+      { q: "¿Qué hace exactamente BarberiaSmart?", a: "Es un software para administrar una barbería: agenda en tiempo real por barbero, cálculo automático de comisiones, registro rápido de clientes sin cita, ranking de desempeño del equipo e historial de liquidaciones por periodo." },
+      { q: "¿Sirve si mi barbería tiene un solo barbero?", a: "Sí. Está pensado para barberías con uno o varios barberos trabajando a la vez. Con un solo barbero ordena la agenda y el registro de clientes; con varios, además resuelve las comisiones y las liquidaciones." },
+      { q: "¿Cómo se calculan las comisiones?", a: "Cada barbero tiene su porcentaje configurado y el sistema calcula su comisión según lo que realmente atendió. Las liquidaciones quedan registradas por periodo, sin sumar a mano al final de la semana." },
+      { q: "¿Cada barbero ve la información de los demás?", a: "No. Cada barbero ve solo su propia agenda y sus comisiones, mientras el dueño tiene visibilidad completa de la operación y de las liquidaciones de todo el equipo." },
+      { q: "¿Qué pasa con los clientes que llegan sin cita?", a: "Se registran en segundos y quedan en el mismo sistema que las reservas, así la atención y la comisión de ese corte también cuentan." },
+      { q: "¿Puedo verlo funcionando antes de decidir?", a: "Sí. Arriba en esta página está el enlace a la demo en vivo, y por WhatsApp le mostramos cómo se vería con los barberos y servicios de su barbería." },
+    ],
+    guide: "sistema-para-barberia",
+  },
+  {
+    slug: "controlwash",
+    name: "ControlWash",
+    tag: "Producto para car wash",
+    audience: "Car wash y lavaderos de autos",
+    metaTitle: "ControlWash | Software de Gestión para Car Wash en Perú",
+    metaDescription:
+      "Ingreso de vehículos, comisiones del personal, ventas de mostrador, inventario y cierre de caja por turno en un solo sistema para car wash en Perú.",
+    description:
+      "El sistema operativo de su car wash: ingreso y monitor de vehículos, comisiones del personal, ventas de mostrador, inventario, mantenimiento de equipos y cierre de caja por turno, todo en un solo tablero.",
+    origin: [
+      "ControlWash nació como el sistema a medida de un car wash que llevaba comisiones, ventas y cierre de caja en un cuaderno y una calculadora. Hoy es un producto propio, disponible para cualquier car wash que quiera dejar de operar así.",
+      "Está pensado para el patio, no para la oficina: pantalla legible bajo sol directo, modo oscuro real para turnos nocturnos y acciones al alcance de una sola mano entre auto y auto.",
+    ],
+    features: [
+      { name: "Ingreso y monitor", detail: "Registro de vehículos por placa y tablero de estado en proceso / entregado." },
+      { name: "Comisiones del personal", detail: "Cálculo automático por esquema de pago, con liquidaciones parciales durante el turno." },
+      { name: "Ventas de mostrador (POS)", detail: "Catálogo de productos vinculado a la orden de lavado activa." },
+      { name: "Inventario y mantenimiento", detail: "Control de insumos y bitácora de mantenimiento de equipos." },
+      { name: "Cierre de caja por turno", detail: "Efectivo esperado vs. contado, calculado desde el turno anterior." },
+      { name: "Programa de fidelidad", detail: "Sexta lavada del mes gratis, calculada automáticamente." },
+    ],
+    demoUrl: "https://car-wash-landing.vercel.app/",
+    faqs: [
+      { q: "¿Qué es ControlWash?", a: "Es un software de gestión para car wash y lavaderos de autos en Perú: ingreso de vehículos, monitor del patio, comisiones del personal, ventas de mostrador, inventario de insumos, cierre de caja por turno y programa de fidelidad." },
+      { q: "¿Cómo se registra un auto que llega?", a: "En segundos: placa, servicio y colaborador asignado. La placa se puede escanear con la cámara del celular, y el auto aparece en el monitor del patio como en proceso o entregado." },
+      { q: "¿Cómo calcula las comisiones del personal?", a: "Puede configurarlas fijas, por servicio o mixtas. El sistema lleva el historial de cada colaborador y permite liquidaciones parciales durante el turno, sin hojas de cálculo." },
+      { q: "¿Cómo funciona el cierre de caja?", a: "Por turno: compara el efectivo esperado con el contado, y solo los gastos pagados en efectivo afectan la caja, para que el cuadre no dependa de memoria." },
+      { q: "¿Puedo premiar a los clientes frecuentes?", a: "Sí. Trae un programa de fidelidad que se activa con un interruptor, por ejemplo la sexta lavada del mes gratis." },
+      { q: "¿Necesito instalar algo?", a: "No hace falta una tienda de apps: se instala como app desde el navegador del celular. También avisa al cliente con un ticket de entrega que se comparte por WhatsApp." },
+    ],
+    guide: "sistema-para-car-wash",
+  },
+  {
+    slug: "facturacionsmart",
+    name: "FacturacionSmart",
+    tag: "Producto para facturación electrónica",
+    audience: "Negocios que emiten facturas y boletas electrónicas",
+    metaTitle: "FacturacionSmart | Facturación Electrónica Directa a SUNAT",
+    metaDescription:
+      "Facturación electrónica directa a SUNAT: factura y boleta UBL 2.1 firmadas y enviadas al webservice oficial, con CDR, PDF y QR, sin facturador externo.",
+    description:
+      "Su motor propio de facturación electrónica: cada venta se convierte en factura o boleta UBL 2.1, firmada digitalmente y enviada directo a SUNAT, sin pasar por un facturador externo ni pagar comisión por comprobante.",
+    origin: [
+      "FacturacionSmart nació como el motor de facturación electrónica que construimos para conectar directamente con SUNAT las ventas que ya se generaban en sistemas como RestaurantSmart, sin depender de un facturador externo como Nubefact. Hoy es un producto propio, disponible para cualquier negocio que necesite emitir comprobantes electrónicos.",
+      "Cada venta (de salón, delivery o corporativa) se convierte en el comprobante correspondiente sin digitar nada de nuevo en otro sistema, con el mismo cálculo reflejado tanto en el XML como en el PDF y el QR que recibe el cliente.",
+    ],
+    features: [
+      { name: "Factura y boleta electrónica", detail: "Los dos comprobantes que exige SUNAT, con validación de RUC antes de emitir la factura." },
+      { name: "Firma digital", detail: "Cada comprobante se firma con certificado digital (XML-DSig) antes de salir." },
+      { name: "Envío directo a SUNAT", detail: "Conexión propia al webservice oficial (SOAP, SEE-SOL), sin pasar por un facturador externo." },
+      { name: "Respuesta CDR", detail: "Lectura automática de la Constancia de Recepción: aceptado, con observaciones o rechazado." },
+      { name: "PDF y QR normativo", detail: "Comprobante disponible al instante, listo para imprimir o enviar al cliente." },
+      { name: "Diccionario de errores SUNAT", detail: "Cada rechazo se clasifica automáticamente para resolverlo sin perder la venta." },
+    ],
+    demoUrl: "https://facturacionsmart.vercel.app/",
+    faqs: [
+      { q: "¿Necesito contratar un facturador externo?", a: "No. FacturacionSmart se conecta directamente al webservice oficial de SUNAT: genera el comprobante, lo firma con el certificado digital de su empresa y lo envía sin intermediarios." },
+      { q: "¿Qué comprobantes puedo emitir?", a: "Factura electrónica para clientes con RUC, con validación del RUC antes de emitir, y boleta electrónica para el consumidor final." },
+      { q: "¿Qué necesito para empezar a facturar?", a: "El certificado digital de su empresa para firmar los comprobantes y su acceso SOL de SUNAT. Le acompañamos en la configuración inicial para que la primera factura salga correctamente." },
+      { q: "¿Qué pasa si SUNAT rechaza un comprobante?", a: "El sistema lee la Constancia de Recepción (CDR) y clasifica el error automáticamente, para saber qué dato corregir y volver a emitir sin perder la venta." },
+      { q: "¿El cliente recibe un PDF de su comprobante?", a: "Sí. Cada comprobante se genera al instante en PDF con el código QR normativo, con los mismos datos que el XML enviado a SUNAT, listo para imprimir o enviar." },
+      { q: "¿Se puede conectar con el sistema de ventas que ya uso?", a: "Nació conectado a RestaurantSmart, para que cada venta genere su comprobante sin digitar nada de nuevo. Para otros sistemas lo revisamos caso por caso según cómo registra hoy sus ventas." },
+    ],
+    guide: "facturacion-electronica-directo-a-sunat",
+  },
+  {
+    slug: "avisapago",
+    name: "AvisaPago",
+    tag: "Producto para bodegas y comercios",
+    audience: "Bodegas, puestos de mercado y negocios que cobran con Yape o Plin",
+    metaTitle: "AvisaPago | App que Avisa en Voz Alta cada Yape y Plin",
+    metaDescription:
+      "App Android que dice en voz alta cada pago de Yape o Plin y lo reenvía cifrado a los celulares de la caja. Adiós a los Yapes falsos con capturas trucadas.",
+    description:
+      "Si no habla, no te pagaron: una app Android que anuncia en voz alta cada Yape o Plin recibido, con nombre y monto, y lo reenvía cifrado a los celulares de la caja para que nadie le pase un pago falso.",
+    origin: [
+      "AvisaPago nació para resolver un problema diario de bodegas y puestos de mercado en Perú: clientes que muestran una captura trucada o un \"pago exitoso\" de una app clonada y se van con la mercadería. Hoy es un producto propio, disponible para cualquier negocio que cobre con Yape o Plin.",
+      "Está pensada para quien atiende con las manos ocupadas y mira el celular de reojo: texto grande, alto contraste para el sol directo y una voz que confirma el pago sin tener que abrir la app del banco.",
+    ],
+    features: [
+      { name: "Aviso por voz", detail: "Dice en voz alta quién pagó y cuánto, al instante y sin internet." },
+      { name: "Yape y Plin", detail: "Detecta los pagos de ambas billeteras desde sus notificaciones." },
+      { name: "Celulares de caja", detail: "El pago que llega al dueño se reenvía cifrado a quienes cobran en el mostrador." },
+      { name: "Historial y cierre del día", detail: "Cuánto entró por cada medio, guardado en el propio celular." },
+      { name: "Semáforo de estado", detail: "Verde si todo funciona; si algo falla, la app dice qué arreglar." },
+      { name: "Privacidad", detail: "No toca su dinero ni pide claves: los pagos no salen del celular salvo cifrados a sus cajas." },
+    ],
+    demoUrl: "https://manoly24096.github.io/yapevoz-descargas/",
+    faqs: [
+      { q: "¿Qué hace AvisaPago?", a: "Dice en voz alta cada pago de Yape o Plin que llega a su negocio, con el nombre de quien pagó y el monto, y lo reenvía cifrado a los celulares de quienes cobran en la caja." },
+      { q: "¿Sirve para detectar Yapes falsos?", a: "Sí, ese es su objetivo: si el celular no anuncia el pago, el pago no llegó. Así no depende de una captura de pantalla que el cliente le muestra." },
+      { q: "¿Puede mover mi dinero o pide mis claves?", a: "No. AvisaPago no pide claves ni puede mover su dinero: solo lee los avisos de pago, y el historial se guarda en su propio celular." },
+      { q: "¿En qué celulares funciona?", a: "En celulares Android 8 o más nuevos. Se descarga desde su página oficial y, al abrirla, una guía con voz le acompaña paso a paso." },
+      { q: "¿Qué pasa si cobra otra persona del negocio?", a: "El pago que llega al celular del dueño se reenvía cifrado a los celulares de la caja, así su hijo, su esposa o su trabajador escuchan el pago también." },
+      { q: "¿Cómo sé que la app está funcionando?", a: "Tiene un semáforo: en verde, todo está en orden; si cambia de color, la app le dice qué arreglar." },
+      { q: "¿Está afiliada a Yape, Plin o algún banco?", a: "No. AvisaPago es un producto independiente de Tu Web Accesible y no está afiliado a Yape, a Plin ni al BCP." },
+    ],
+  },
+  {
+    slug: "bodegasmart",
+    name: "BodegaSmart",
+    tag: "Producto para bodegas",
+    audience: "Bodegas y tiendas de barrio",
+    metaTitle: "BodegaSmart | Punto de Venta e Inventario para Bodegas",
+    metaDescription:
+      "Cobra en 2 o 3 toques escaneando con la cámara del celular. Inventario, vencimientos, compras, cierre de turno y ganancia neta real para bodegas en Perú.",
+    description:
+      "El punto de venta de su bodega en el celular de cada vendedora: cobro en 2 o 3 toques usando la cámara como escáner, inventario de sala y almacén, vencimientos, compras, cierre de turno y la ganancia neta real para la dueña.",
+    origin: [
+      "BodegaSmart nació como el sistema a medida de una bodega de barrio que ya tenía un POS con lectora USB y PC, pero no lo usaba: en hora punta registrar la venta tomaba más tiempo que cobrar al ojo. Hoy es un producto propio, disponible para cualquier bodega o tienda pequeña.",
+      "Cada vendedora cobra desde su propio celular, sin hacer cola en un único lector, y funciona aunque se caiga el internet: las ventas se guardan y se sincronizan solas sin duplicarse.",
+    ],
+    features: [
+      { name: "Cobro en 2 o 3 toques", detail: "La cámara del celular funciona como escáner de código de barras." },
+      { name: "Sala y almacén", detail: "Stock separado por ubicación, con semáforo y traspaso en 2 toques." },
+      { name: "Vencimientos y merma", detail: "Lotes por vencer en los próximos 7 días y registro de pérdidas." },
+      { name: "Compras", detail: "Factura del proveedor con el margen resultante en vivo." },
+      { name: "Cierre de turno", detail: "Arqueo por vendedora, sin tocar los turnos de las demás." },
+      { name: "Panel de la dueña", detail: "Ganancia neta, rentabilidad y qué reponer, oculto para las vendedoras." },
+      { name: "Boleta y modo sin internet", detail: "Boleta por WhatsApp, PDF o impresora térmica; ventas guardadas sin conexión." },
+    ],
+    faqs: [
+      { q: "¿Qué es BodegaSmart?", a: "Es un punto de venta e inventario para bodegas y tiendas de barrio en Perú que funciona en el celular de cada vendedora: cobro con la cámara como escáner, stock de sala y almacén, vencimientos, compras, cierre de turno y la ganancia neta para la dueña." },
+      { q: "¿Necesito una lectora de códigos de barras?", a: "No. La cámara del celular funciona como escáner, y cada vendedora cobra desde su propio celular en 2 o 3 toques, sin hacer cola en un solo lector." },
+      { q: "¿Qué pasa si se cae el internet?", a: "Puede seguir vendiendo: las ventas se guardan en el celular y se sincronizan solas cuando vuelve la conexión, sin duplicarse." },
+      { q: "¿Me avisa de los productos por vencer?", a: "Sí. Muestra los lotes que vencen en los próximos 7 días y permite registrar la merma, para que las pérdidas no pasen desapercibidas." },
+      { q: "¿Las vendedoras ven las ganancias del negocio?", a: "No. El panel de la dueña, con ganancia neta, rentabilidad y qué reponer, está oculto para las vendedoras. Cada una ve y cierra solo su propio turno." },
+      { q: "¿Cómo entrego el comprobante al cliente?", a: "Puede enviar la boleta por WhatsApp, descargarla en PDF o imprimirla en una impresora térmica." },
+    ],
+  },
+  {
+    slug: "tienda-online",
+    name: "Tienda Online",
+    tag: "Producto para tiendas online",
+    audience: "Negocios que venden por TikTok, Instagram y WhatsApp",
+    metaTitle: "Tienda Online | Tienda Virtual con Pago por Yape y Plin",
+    metaDescription:
+      "Tienda virtual con catálogo por código, carrito, pedidos con pago por Yape o Plin conciliado automáticamente y panel de pedidos y envíos para negocios en Perú.",
+    description:
+      "Su tienda virtual lista para vender desde TikTok y WhatsApp: catálogo con búsqueda por código, carrito, pedidos con pago por Yape o Plin confirmado automáticamente y un panel para empacar y enviar cada pedido.",
+    origin: [
+      "Tienda Online nació como la tienda virtual a medida de Adaris Joyería, un negocio de charms y pulseras que vendía por videos y lives de TikTok y recibía los pedidos uno por uno por WhatsApp. Hoy es un producto propio, disponible para cualquier negocio que venda por redes sociales.",
+      "La clienta busca el código que vio en el video, arma su pedido y paga con Yape o Plin; la tienda reconoce el pago y la dueña solo confirma, empaca y envía.",
+    ],
+    features: [
+      { name: "Catálogo por código", detail: "La clienta escribe el código que vio en el video y encuentra el producto al instante." },
+      { name: "Carrito persistente", detail: "El carrito se conserva aunque cierre TikTok y vuelva a abrir el link." },
+      { name: "Pago con Yape o Plin", detail: "Conciliación automática del pago con el pedido, integrada con AvisaPago." },
+      { name: "Reserva de stock", detail: "Si nadie paga en 4 horas, el pedido vence y las piezas vuelven a estar disponibles." },
+      { name: "Panel de pedidos", detail: "Estados de pago, empacado y envío, con zonas de envío a Lima y provincias." },
+      { name: "Origen de cada venta", detail: "Sabe si el pedido vino de TikTok, un live, Instagram o WhatsApp." },
+      { name: "Importación de productos", detail: "Carga del catálogo desde CSV o Excel." },
+    ],
+    demoUrl: "https://adaris-joyeria.vercel.app/",
+    faqs: [
+      { q: "¿Qué es Tienda Online?", a: "Es una tienda virtual para negocios en Perú que venden por TikTok, Instagram y WhatsApp: catálogo con búsqueda por código, carrito, pago con Yape o Plin confirmado automáticamente y un panel para empacar y enviar cada pedido." },
+      { q: "¿Cómo encuentra la clienta el producto que vio en un video?", a: "Escribe el código que vio en el video o en el live y la tienda le muestra el producto al instante, sin recorrer todo el catálogo." },
+      { q: "¿Cómo se confirma el pago por Yape o Plin?", a: "La tienda concilia el pago con el pedido de forma automática, integrada con AvisaPago. Usted no tiene que revisar captura por captura." },
+      { q: "¿Qué pasa si alguien hace un pedido y no paga?", a: "Las piezas quedan reservadas por 4 horas; si nadie paga en ese tiempo, el pedido vence y el stock vuelve a estar disponible." },
+      { q: "¿Puedo enviar a provincias?", a: "Sí. El panel maneja zonas de envío a Lima y provincias, con los estados de pago, empacado y envío de cada pedido." },
+      { q: "¿Puedo saber de dónde viene cada venta?", a: "Sí. Cada pedido registra si vino de TikTok, un live, Instagram o WhatsApp, para saber qué canal le está vendiendo más." },
+      { q: "¿Tengo que cargar los productos uno por uno?", a: "No. El catálogo se puede importar desde un archivo CSV o Excel." },
+    ],
+    guide: "tienda-online-o-whatsapp",
+  },
+  {
+    slug: "qolque",
+    name: "Qolque",
+    tag: "Producto para finanzas personales",
+    audience: "Personas y familias que quieren ordenar su dinero",
+    metaTitle: "Qolque | App de Finanzas Personales con IA",
+    metaDescription:
+      "Cuentas, gastos, pagos fijos, deudas, presupuestos y metas en una sola app, con escaneo de boletas y un asistente con IA que conoce sus números.",
+    description:
+      "Cuentas claras para su día a día: saldos, gastos, pagos fijos, deudas, presupuestos y metas en una sola app, con escaneo de boletas por foto, proyección del mes y un asistente con IA que responde con sus propios números.",
+    origin: [
+      "Qolque, \"dinero\" en quechua, nació como una app propia para resolver una pregunta simple que casi nadie puede responder a mitad de mes: cuánto dinero tengo realmente libre después de los pagos que ya están comprometidos. Hoy está disponible como app web instalable en el celular.",
+      "Pensada primero para el celular: registrar un gasto toma segundos, o basta con tomarle una foto a la boleta, y la app avisa antes de que venza cada pago.",
+    ],
+    features: [
+      { name: "Cuentas y movimientos", detail: "Saldo de todas sus cuentas y registro de ingresos y gastos por categoría." },
+      { name: "Escaneo de boletas", detail: "Toma una foto y la IA extrae monto, descripción, categoría y fecha." },
+      { name: "Pagos y deudas", detail: "Compromisos fijos y cuotas mensuales, con avisos antes del vencimiento." },
+      { name: "Presupuestos y metas", detail: "Límites por categoría y metas de ahorro con su avance." },
+      { name: "Proyección del mes", detail: "Flujo de caja día a día hasta fin de mes." },
+      { name: "Gastos compartidos", detail: "Reparto por porcentaje entre participantes y quién ya pagó." },
+      { name: "Asistente con IA", detail: "Recomendación semanal y respuestas a partir de sus propios datos." },
+      { name: "Resumen y PDF", detail: "Comparativa entre meses, gastos recurrentes detectados y reporte mensual en PDF." },
+    ],
+    demoUrl: "https://qolque-landing.vercel.app/",
+    faqs: [
+      { q: "¿Qué es Qolque?", a: "Es una app de finanzas personales para controlar gastos, pagos fijos, deudas, presupuestos y metas en soles, con escaneo de boletas y un asistente con IA." },
+      { q: "¿Qolque se conecta a mi banco?", a: "No. Qolque no se conecta a su banco ni le pide claves bancarias o datos de tarjetas. Nada entra a la app sin que usted lo registre o lo escanee." },
+      { q: "¿Cómo registro un gasto?", a: "Anotándolo con su monto y categoría, o tomándole una foto a la boleta: la IA completa el monto, la descripción, la categoría y la fecha." },
+      { q: "¿Me avisa cuando vence un pago o una cuota?", a: "Sí. Le avisa el día antes y el mismo día del vencimiento." },
+      { q: "¿Funciona con soles y dólares?", a: "Sí. Puede llevar cuentas en ambas monedas, con tipo de cambio actualizado." },
+      { q: "¿Tengo que instalar algo?", a: "No hace falta descargarla de una tienda de apps: funciona desde el navegador del celular o la computadora, y se puede agregar a la pantalla de inicio." },
+      { q: "¿Cómo empiezo a usar Qolque?", a: "Escríbanos por WhatsApp: le damos acceso y le ayudamos a cargar sus cuentas y pagos fijos, que se registran una sola vez." },
+    ],
+    guide: "presupuesto-mensual-en-soles",
+  },
+];
+
+export function getProductBySlug(slug: string) {
+  return products.find((p) => p.slug === slug);
+}
