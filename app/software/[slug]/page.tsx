@@ -8,6 +8,20 @@ import { products, getProductBySlug } from "../../lib/products";
 import { getPostBySlug } from "../../lib/posts";
 import { socialMeta, breadcrumbSchema, ORGANIZATION } from "../../lib/seo";
 
+// Complemento del H1 de cada ficha: la búsqueda del rubro, en palabras del cliente.
+const H1_RUBRO: Record<string, string> = {
+  restaurantsmart: "Sistema de pedidos para restaurantes",
+  tallersmart: "Software para talleres mecánicos y de autogas",
+  copilotosmart: "App para conductores de Uber, InDriver y DiDi",
+  barberiasmart: "Software para administrar una barbería",
+  controlwash: "Sistema de gestión para car wash",
+  facturacionsmart: "Facturación electrónica directa a SUNAT",
+  avisapago: "App que avisa en voz alta cada Yape y Plin",
+  bodegasmart: "Punto de venta e inventario para bodegas",
+  "tienda-online": "Tienda virtual con pago por Yape y Plin",
+  qolque: "App de finanzas personales con IA",
+};
+
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
@@ -85,7 +99,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <span className="block eyebrow text-primary mb-4">
               {product.tag}
             </span>
-            <h1 className="display-sm text-text dark:text-text-dark mb-6 max-w-3xl">{product.name}</h1>
+            <h1 className="display-sm text-text dark:text-text-dark mb-6 max-w-3xl">
+              {product.name}
+              {/* La búsqueda que la ficha quiere ganar va dentro del H1, en tamaño secundario. */}
+              <span className="block text-2xl md:text-3xl font-semibold tracking-tight text-text-soft dark:text-text-dark-soft mt-3">
+                {H1_RUBRO[product.slug] ?? product.tag}
+              </span>
+            </h1>
             <p className="text-lg md:text-xl text-text-soft dark:text-text-dark-soft leading-relaxed max-w-2xl">
               {product.description}
             </p>

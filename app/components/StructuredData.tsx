@@ -14,11 +14,14 @@ export default function StructuredData() {
     description:
       "Agencia de diseño y desarrollo web en Perú. Creamos páginas web, apps y sistemas rápidos y seguros para pequeños negocios, y el código queda a nombre del cliente.",
     url: "https://www.tuweb-accesible.com",
+    logo: "https://www.tuweb-accesible.com/icon-512.png",
+    image: "https://www.tuweb-accesible.com/og-image.png",
     telephone: "+51921773497",
     address: {
       "@type": "PostalAddress",
       addressCountry: "PE",
       addressRegion: "Lima",
+      addressLocality: "Lima",
     },
     areaServed: "PE",
     priceRange: "S/",

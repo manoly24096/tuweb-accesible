@@ -7,7 +7,7 @@ import { posts } from "../lib/posts";
 
 const TITLE = "Blog | Tu Web Accesible — Tecnología para negocios en Perú";
 const DESCRIPTION =
-  "Notas sobre infraestructura, propiedad del código y estrategias digitales para negocios peruanos, escritas por el equipo de tuweb-accesible.com.";
+  "Guías prácticas para negocios en Perú: páginas web, ventas por WhatsApp, facturación electrónica y sistemas para restaurantes, talleres, bodegas y más.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -33,7 +33,7 @@ export default function BlogPage() {
           <div className="max-w-2xl mb-12">
             <span className="eyebrow text-primary">Blog</span>
             <h1 className="display-sm text-text dark:text-text-dark mt-3">
-              Notas del equipo
+              Guías para vender más con su negocio
             </h1>
             <p className="text-text-soft dark:text-text-dark-soft text-lg mt-5 leading-relaxed">
               Ideas sobre infraestructura, propiedad del código y estrategia digital, escritas para dueños de negocio, no para programadores.

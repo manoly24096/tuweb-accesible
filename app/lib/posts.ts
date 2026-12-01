@@ -758,6 +758,30 @@ export function getPostBySlug(slug: string) {
   return posts.find((p) => p.slug === slug);
 }
 
+// Temas que agrupan las categorías, para recomendar artículos afines.
+const TEMAS: Record<string, string> = {
+  "Finanzas personales": "finanzas",
+  Guía: "web", "Modelo de trabajo": "web", Conversión: "web", SEO: "web",
+  Accesibilidad: "web", Infraestructura: "web", Arquitectura: "web",
+  Facturación: "sistemas", "Car wash": "sistemas", Automatización: "sistemas", Barberías: "sistemas",
+  Transporte: "sistemas", "Software a medida": "sistemas", Talleres: "sistemas", Restaurantes: "sistemas",
+};
+
+// Relacionados: los artículos del mismo tema que siguen en la lista, en círculo. Así cada
+// artículo recibe enlaces de otros dos y ninguno queda solo con el enlace del índice.
 export function getRelatedPosts(slug: string, limit = 2) {
-  return posts.filter((p) => p.slug !== slug).slice(0, limit);
+  const i = posts.findIndex((p) => p.slug === slug);
+  if (i === -1) return posts.slice(0, limit);
+  const base = posts[i];
+  const tema = (p: Post) => TEMAS[p.category] ?? p.category;
+  return posts
+    .map((p, j) => ({
+      p,
+      score: tema(p) === tema(base) ? 1 : 0,
+      dist: (j - i + posts.length) % posts.length,
+    }))
+    .filter(({ p }) => p.slug !== slug)
+    .sort((a, b) => b.score - a.score || a.dist - b.dist)
+    .slice(0, limit)
+    .map(({ p }) => p);
 }

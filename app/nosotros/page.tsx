@@ -6,9 +6,9 @@ import WhatsAppIcon from "../components/WhatsAppIcon";
 import Footer from "../components/Footer";
 import { products } from "../lib/products";
 
-const TITLE = "Nosotros | Tu Web Accesible, ingeniería digital en Perú";
+const TITLE = "Nosotros | Tu Web Accesible, webs y sistemas en Perú";
 const DESCRIPTION =
-  "Somos una agencia boutique peruana que construye software real: de proyectos a medida a productos como RestaurantSmart y TallerSmart.";
+  "Somos una agencia peruana de webs y sistemas para negocios: de proyectos a medida a productos propios como RestaurantSmart y TallerSmart.";
 
 export const metadata: Metadata = {
   title: TITLE,
