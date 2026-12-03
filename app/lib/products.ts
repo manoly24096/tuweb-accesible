@@ -22,7 +22,7 @@ export const products: Product[] = [
     name: "RestaurantSmart",
     tag: "Producto para restaurantes",
     audience: "Restaurantes",
-    metaTitle: "Sistema de Pedidos para Restaurantes | RestaurantSmart",
+    metaTitle: "Sistema de pedidos para restaurantes | RestaurantSmart",
     metaDescription:
       "Sistema de pedidos para restaurantes en Perú: salón, delivery con bot de WhatsApp, comanda a cocina, caja y reportes en un solo panel.",
     description:
@@ -56,7 +56,7 @@ export const products: Product[] = [
     name: "TallerSmart",
     tag: "Producto para talleres",
     audience: "Talleres mecánicos y de autogas",
-    metaTitle: "TallerSmart | Software para Talleres Mecánicos y de Autogas",
+    metaTitle: "TallerSmart | Software para talleres mecánicos y de autogas",
     metaDescription:
       "Recepción, órdenes de trabajo, caja, inventario y reportes para talleres mecánicos y de autogas en Perú.",
     description:
@@ -90,7 +90,7 @@ export const products: Product[] = [
     name: "CopilotoSmart",
     tag: "Producto para conductores",
     audience: "Conductores independientes",
-    metaTitle: "CopilotoSmart | Ganancias Reales para Conductores",
+    metaTitle: "CopilotoSmart | Ganancias reales para conductores",
     metaDescription:
       "Junta las ganancias de Uber, Cabify, InDriver y DiDi, descuenta gastos reales y muestra la utilidad neta del día.",
     description:
@@ -122,7 +122,7 @@ export const products: Product[] = [
     name: "BarberiaSmart",
     tag: "Producto para barberías",
     audience: "Barberías",
-    metaTitle: "BarberiaSmart | Software para Administrar una Barbería",
+    metaTitle: "BarberiaSmart | Software para administrar una barbería",
     metaDescription:
       "Software para administrar una barbería en Perú: agenda en tiempo real, comisiones automáticas por barbero, clientes sin cita y liquidaciones claras.",
     description:
@@ -154,7 +154,7 @@ export const products: Product[] = [
     name: "ControlWash",
     tag: "Producto para car wash",
     audience: "Car wash y lavaderos de autos",
-    metaTitle: "ControlWash | Software de Gestión para Car Wash en Perú",
+    metaTitle: "ControlWash | Software de gestión para car wash en Perú",
     metaDescription:
       "Ingreso de vehículos, comisiones del personal, ventas de mostrador, inventario y cierre de caja por turno en un solo sistema para car wash en Perú.",
     description:
@@ -187,7 +187,7 @@ export const products: Product[] = [
     name: "FacturacionSmart",
     tag: "Producto para facturación electrónica",
     audience: "Negocios que emiten facturas y boletas electrónicas",
-    metaTitle: "FacturacionSmart | Facturación Electrónica Directa a SUNAT",
+    metaTitle: "FacturacionSmart | Facturación electrónica directa a SUNAT",
     metaDescription:
       "Facturación electrónica directa a SUNAT: factura y boleta UBL 2.1 firmadas y enviadas al webservice oficial, con CDR, PDF y QR, sin facturador externo.",
     description:
@@ -220,7 +220,7 @@ export const products: Product[] = [
     name: "AvisaPago",
     tag: "Producto para bodegas y comercios",
     audience: "Bodegas, puestos de mercado y negocios que cobran con Yape o Plin",
-    metaTitle: "AvisaPago | App que Avisa en Voz Alta cada Yape y Plin",
+    metaTitle: "AvisaPago | App que avisa en voz alta cada Yape y Plin",
     metaDescription:
       "App Android que dice en voz alta cada pago de Yape o Plin y lo reenvía cifrado a los celulares de la caja. Adiós a los Yapes falsos con capturas trucadas.",
     description:
@@ -253,7 +253,7 @@ export const products: Product[] = [
     name: "BodegaSmart",
     tag: "Producto para bodegas",
     audience: "Bodegas y tiendas de barrio",
-    metaTitle: "BodegaSmart | Punto de Venta e Inventario para Bodegas",
+    metaTitle: "BodegaSmart | Punto de venta e inventario para bodegas",
     metaDescription:
       "Cobra en 2 o 3 toques escaneando con la cámara del celular. Inventario, vencimientos, compras, cierre de turno y ganancia neta real para bodegas en Perú.",
     description:
@@ -286,7 +286,7 @@ export const products: Product[] = [
     name: "Tienda Online",
     tag: "Producto para tiendas online",
     audience: "Negocios que venden por TikTok, Instagram y WhatsApp",
-    metaTitle: "Tienda Online | Tienda Virtual con Pago por Yape y Plin",
+    metaTitle: "Tienda Online | Tienda virtual con pago por Yape y Plin",
     metaDescription:
       "Tienda virtual con catálogo por código, carrito, pedidos con pago por Yape o Plin conciliado automáticamente y panel de pedidos y envíos para negocios en Perú.",
     description:
@@ -321,7 +321,7 @@ export const products: Product[] = [
     name: "Qolque",
     tag: "Producto para finanzas personales",
     audience: "Personas y familias que quieren ordenar su dinero",
-    metaTitle: "Qolque | App de Finanzas Personales con IA",
+    metaTitle: "Qolque | App de finanzas personales con IA",
     metaDescription:
       "Cuentas, gastos, pagos fijos, deudas, presupuestos y metas en una sola app, con escaneo de boletas y un asistente con IA que conoce sus números.",
     description:
