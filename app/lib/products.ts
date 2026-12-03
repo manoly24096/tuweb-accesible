@@ -279,6 +279,7 @@ export const products: Product[] = [
       { q: "¿Las vendedoras ven las ganancias del negocio?", a: "No. El panel de la dueña, con ganancia neta, rentabilidad y qué reponer, está oculto para las vendedoras. Cada una ve y cierra solo su propio turno." },
       { q: "¿Cómo entrego el comprobante al cliente?", a: "Puede enviar la boleta por WhatsApp, descargarla en PDF o imprimirla en una impresora térmica." },
     ],
+    guide: "cuaderno-excel-o-sistema-para-bodega",
   },
   {
     slug: "tienda-online",

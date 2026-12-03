@@ -54,6 +54,71 @@ function renderParagraph(text: string): React.ReactNode[] {
   return nodes;
 }
 
+// Tabla escrita en el contenido como markdown: "| A | B |\n|---|---|\n| a | b |".
+// La primera fila es el encabezado y la primera columna, el criterio. En celular la
+// tabla se desliza de lado dentro de su caja, sin mover la página.
+function BlogTable({ source }: { source: string }) {
+  const rows = source
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith("|") && !/^\|[\s:|-]+\|$/.test(line))
+    .map((line) => line.replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim()));
+  const [head, ...body] = rows;
+  if (!head) return null;
+  return (
+    <>
+    {/* Celular: una ficha por criterio, con las opciones una debajo de otra. */}
+    <div className="sm:hidden space-y-3">
+      {body.map((row, r) => (
+        <div key={r} className="rounded-2xl border border-border dark:border-border-dark p-4">
+          <p className="font-semibold text-text dark:text-text-dark mb-2">{row[0]}</p>
+          <dl className="space-y-1.5 text-[0.9375rem] leading-snug">
+            {row.slice(1).map((cell, c) => (
+              <div key={c} className="grid grid-cols-[7.5rem_1fr] gap-3">
+                <dt className="text-text-faint dark:text-text-dark-faint">{head[c + 1]}</dt>
+                <dd className={c === row.length - 2 ? "font-semibold text-text dark:text-text-dark" : "text-text-soft dark:text-text-dark-soft"}>
+                  {renderParagraph(cell)}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+    <div className="hidden sm:block overflow-x-auto rounded-2xl border border-border dark:border-border-dark">
+      <table className="w-full min-w-[34rem] text-left text-[0.9375rem] leading-snug">
+        <thead className="bg-surface-alt dark:bg-surface-alt-dark">
+          <tr>
+            {head.map((cell, c) => (
+              <th key={c} scope="col" className="px-4 py-3 font-semibold text-text dark:text-text-dark">
+                {cell}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {body.map((row, r) => (
+            <tr key={r} className="border-t border-border dark:border-border-dark">
+              {row.map((cell, c) =>
+                c === 0 ? (
+                  <th key={c} scope="row" className="px-4 py-3 font-semibold text-text dark:text-text-dark align-top">
+                    {cell}
+                  </th>
+                ) : (
+                  <td key={c} className="px-4 py-3 text-text-soft dark:text-text-dark-soft align-top">
+                    {renderParagraph(cell)}
+                  </td>
+                )
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    </>
+  );
+}
+
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }
@@ -147,7 +212,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
           <div className="space-y-6">
             {post.content.map((paragraph, i) =>
-              paragraph.startsWith("### ") ? (
+              paragraph.startsWith("|") ? (
+                <BlogTable key={i} source={paragraph} />
+              ) : paragraph.startsWith("### ") ? (
                 <h3 key={i} className="font-bold text-lg md:text-xl text-text dark:text-text-dark pt-2">
                   {paragraph.slice(4)}
                 </h3>
