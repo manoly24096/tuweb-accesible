@@ -5,10 +5,11 @@ export default function StructuredData() {
     // Mismo nombre que el Perfil de Empresa de Google y la página de Facebook.
     name: "Tu Web Accesible",
     alternateName: "tuweb-accesible.com",
-    // Perfiles oficiales (Perfil de Empresa de Google + Facebook).
+    // Perfiles oficiales (Perfil de Empresa de Google, Facebook y TikTok).
     sameAs: [
       "https://maps.app.goo.gl/fieSiEPkiWCWK9Wj9",
       "https://www.facebook.com/tuwebaccesible.pe",
+      "https://www.tiktok.com/@tuwebaccesible",
     ],
     hasMap: "https://maps.app.goo.gl/fieSiEPkiWCWK9Wj9",
     description:
