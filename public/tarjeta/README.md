@@ -26,7 +26,7 @@ tarjeta/
     ├── qr-resena.svg       QR del enlace para dejar reseña en Google
     ├── qr-resena.png       Lo mismo en PNG (740 px)
     ├── resena-imprimible.png  Tarjetita para imprimir con el QR de reseñas
-    ├── og-tarjeta-v2.png   Imagen 1200×630 al compartir en redes
+    ├── og-tarjeta-v3.png   Imagen 1200×630 al compartir en redes (logo en vectores)
     └── favicon.ico
 ```
 
