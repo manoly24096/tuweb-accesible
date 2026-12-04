@@ -20,13 +20,13 @@ tarjeta/
 ├── manifest.webmanifest    Permite "Añadir a pantalla de inicio"
 ├── README.md               Este archivo
 └── assets/
-    ├── logo.png            Copia del logo oficial (/logo-dark.png). La cabecera usa /logo-dark.png directo
+    ├── logo.png            Logo antiguo en PNG (ya no se usa; la cabecera usa /logo-horizontal-oscuro.svg)
     ├── qr.svg              Código QR vectorial
     ├── qr.png              Código QR en PNG (740 px, corrección de errores H)
     ├── qr-resena.svg       QR del enlace para dejar reseña en Google
     ├── qr-resena.png       Lo mismo en PNG (740 px)
     ├── resena-imprimible.png  Tarjetita para imprimir con el QR de reseñas
-    ├── og-tarjeta-v3.png   Imagen 1200×630 al compartir en redes (logo en vectores)
+    ├── og-tarjeta-v4.png   Imagen 1200×630 al compartir en redes (logo igual al de la web)
     └── favicon.ico
 ```
 

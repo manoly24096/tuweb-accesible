@@ -18,7 +18,7 @@ export default function Logo({ className = "", inverted = false }: { className?:
       <LogoMark className="w-8 h-8 shrink-0" />
       <span className="min-w-0 text-[1.0625rem] leading-tight tracking-tight">
         <span className="font-normal whitespace-nowrap">Tu Web</span>{" "}
-        <span className={`font-bold whitespace-nowrap ${inverted ? "text-navy-link" : "text-primary"}`}>Accesible</span>
+        <span className={`font-bold whitespace-nowrap ${inverted ? "text-primary-hi" : "text-primary"}`}>Accesible</span>
       </span>
     </span>
   );
