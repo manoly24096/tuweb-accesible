@@ -74,7 +74,7 @@
 
   if (btnVcf) {
     btnVcf.addEventListener('click', function () {
-      avisar('Abre el archivo descargado para añadirme a tus contactos');
+      avisar('Abra el archivo descargado para añadirme a sus contactos');
     });
   }
 
