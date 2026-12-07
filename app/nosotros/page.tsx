@@ -28,12 +28,30 @@ export default function NosotrosPage() {
         <section className="pt-28 pb-14 md:pt-36 md:pb-20 px-6">
           <div className="max-w-5xl mx-auto">
             <span className="block eyebrow text-primary mb-4">
-              Agencia boutique · Lima, Perú
+              Agencia de webs y sistemas · Ventanilla, Callao
             </span>
             <h1 className="display-sm text-text dark:text-text-dark mb-6 max-w-3xl">Sobre nosotros</h1>
             <p className="text-lg md:text-xl text-text-soft dark:text-text-dark-soft leading-relaxed max-w-2xl">
               Somos un equipo de ingeniería con base en Perú que construye tecnología real para negocios reales, no plantillas genéricas.
             </p>
+            {/* La página con más clics desde Google: la acción principal arriba, no solo al final. */}
+            <div className="flex flex-col sm:flex-row gap-3 mt-10">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="press inline-flex items-center justify-center gap-2.5 min-h-12 px-6 rounded-2xl bg-wa text-wa-ink font-bold hover:bg-wa-hi shadow-lg shadow-wa/25"
+              >
+                <WhatsAppIcon />
+                Escribirnos por WhatsApp
+              </a>
+              <Link
+                href="/servicios"
+                className="press inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-2xl font-semibold text-text dark:text-text-dark border border-border dark:border-border-dark hover:bg-surface-alt dark:hover:bg-surface-alt-dark"
+              >
+                Ver servicios <span aria-hidden>→</span>
+              </Link>
+            </div>
           </div>
         </section>
 
