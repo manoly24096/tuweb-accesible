@@ -119,6 +119,29 @@ function BlogTable({ source }: { source: string }) {
   );
 }
 
+// FAQPage a partir de la sección "## Preguntas frecuentes…" del propio artículo: cada
+// "### ¿…?" es una pregunta y el párrafo siguiente, su respuesta. Así el schema nunca se
+// desincroniza del texto visible. Sin esa sección, no se emite nada.
+function faqPageSchema(content: string[]) {
+  const start = content.findIndex((c) => /^## Preguntas frecuentes/.test(c));
+  if (start === -1) return null;
+  const plain = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+  const items: { q: string; a: string }[] = [];
+  for (let i = start + 1; i < content.length; i++) {
+    const c = content[i];
+    if (c.startsWith("## ")) break;
+    if (c.startsWith("### ") && content[i + 1] && !content[i + 1].startsWith("#")) {
+      items.push({ q: c.slice(4), a: plain(content[i + 1]) });
+    }
+  }
+  if (!items.length) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  };
+}
+
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }
@@ -180,6 +203,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     mainEntityOfPage: `https://www.tuweb-accesible.com/blog/${post.slug}`,
   };
 
+  const faqSchema = faqPageSchema(post.content);
   const breadcrumbs = breadcrumbSchema([
     { name: "Inicio", path: "/" },
     { name: "Blog", path: "/blog" },
@@ -190,7 +214,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([articleSchema, breadcrumbs]) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema ? [articleSchema, breadcrumbs, faqSchema] : [articleSchema, breadcrumbs]) }}
       />
       <Navbar />
       <main className="pt-28 pb-24 md:pt-36 md:pb-32 px-6 bg-surface dark:bg-surface-dark transition-colors duration-300 min-h-screen">
