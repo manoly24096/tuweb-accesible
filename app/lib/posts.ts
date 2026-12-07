@@ -442,15 +442,16 @@ export const posts: Post[] = [
   },
   {
     slug: "posicionamiento-seo-para-su-negocio",
-    title: "Posicionamiento web en Perú: guía SEO para negocios",
-    seoTitle: "Posicionamiento web en Perú: guía SEO para pymes",
+    title: "SEO para negocios en Lima y Callao: cómo aparecer en Google",
+    seoTitle: "SEO para negocios en Lima y Callao: guía práctica",
     category: "SEO",
     date: "2026-08-19",
-    updated: "2026-11-26",
+    updated: "2026-12-07",
     readTime: "9 min",
     excerpt:
-      "Guía de posicionamiento web para negocios en Perú: cómo decide Google, SEO local en Lima, qué medir en Search Console y por dónde empezar.",
+      "Guía de SEO para negocios en Lima y Callao: cómo aparecer en Google y en Maps de su distrito, qué medir en Search Console y por dónde empezar.",
     content: [
+      "Cuando alguien en Ventanilla, el Callao o Lima necesita un restaurante, un taller o una barbería, lo busca en Google desde el celular: \"taller mecánico en Ventanilla\", \"pollería cerca de mí\". El SEO, o posicionamiento de páginas web, es lo que hace que su negocio aparezca en esas búsquedas y en el mapa de su distrito, sin pagar por cada clic. Esta guía explica cómo funciona y por dónde empezar, pensada para negocios de Lima y Callao.",
       "## Qué es el posicionamiento web (y qué no es)",
       "El posicionamiento web, también llamado SEO, es el trabajo de lograr que Google muestre su página cuando alguien busca lo que usted ofrece. No es pagar por aparecer, eso es publicidad, ni un truco que se aplica una sola vez: es la suma de una web técnicamente sana, contenido que responde búsquedas reales y señales de confianza que se acumulan con el tiempo.",
       "Para un negocio en Perú la diferencia es muy concreta: aparecer cuando alguien escribe 'sistema para restaurante en Lima' o 'página web para mi negocio' justo en el momento en que está decidiendo a quién contratar. Esa persona ya tiene la necesidad; el posicionamiento web decide si lo encuentra a usted o a su competencia.",
