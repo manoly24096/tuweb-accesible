@@ -37,6 +37,7 @@ export function socialMeta(opts: {
 
 export const ORGANIZATION = {
   "@type": "Organization",
+  "@id": `${SITE_URL}/#organizacion`, // la misma entidad que StructuredData (ProfessionalService)
   name: BRAND,
   url: SITE_URL,
   logo: `${SITE_URL}/icon-512.png`,
