@@ -6,9 +6,9 @@ import WhatsAppIcon from "../components/WhatsAppIcon";
 import Footer from "../components/Footer";
 import { products } from "../lib/products";
 
-const TITLE = "Nosotros | Tu Web Accesible, webs y sistemas en Perú";
+const TITLE = "Nosotros | Tu Web Accesible, agencia en Ventanilla, Callao";
 const DESCRIPTION =
-  "Somos una agencia peruana de webs y sistemas para negocios: de proyectos a medida a productos propios como RestaurantSmart y TallerSmart.";
+  "Somos Tu Web Accesible, agencia de webs y sistemas en Ventanilla, Callao, con productos propios como RestaurantSmart y AvisaPago. Conózcanos.";
 
 export const metadata: Metadata = {
   title: TITLE,

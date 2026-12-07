@@ -5,9 +5,9 @@ import Navbar from "../components/Navbar";
 import WhatsAppIcon from "../components/WhatsAppIcon";
 import Footer from "../components/Footer";
 
-const TITLE = "Agencia de Desarrollo Web en Lima, Perú | Tu Web Accesible";
+const TITLE = "Desarrollo web y sistemas en Lima y Callao | Tu Web Accesible";
 const DESCRIPTION =
-  "Diseño de páginas web, apps, software a medida y posicionamiento SEO para negocios en Lima y todo el Perú. Propiedad total del código.";
+  "Páginas web, apps, sistemas a medida, facturación electrónica y SEO para negocios de Lima y Callao. El código queda a su nombre. Pida su propuesta.";
 
 export const metadata: Metadata = {
   title: TITLE,

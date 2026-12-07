@@ -512,13 +512,13 @@ export const posts: Post[] = [
   {
     slug: "agentes-ia-whatsapp",
     title: "Agentes de IA por WhatsApp para negocios",
-    seoTitle: "Agente de mensajes con IA para WhatsApp",
+    seoTitle: "Agente de IA para WhatsApp: qué es y cómo funciona",
     category: "Automatización",
     date: "2026-08-17",
     updated: "2026-11-26",
     readTime: "8 min",
     excerpt:
-      "Qué es un agente de mensajes con IA para WhatsApp, en qué se diferencia de un chatbot y cómo puede atender a los clientes de su negocio las 24 horas.",
+      "Qué es un agente de IA para WhatsApp, en qué se diferencia de un chatbot y cómo atiende a los clientes de su negocio las 24 horas. Guía para Perú.",
     content: [
       "## Qué es un agente de mensajes con IA",
       "Un agente de mensajes es un asistente construido sobre un modelo de inteligencia artificial que conversa con sus clientes por escrito, en WhatsApp o en el chat de su web, como lo haría una persona del equipo. Entiende la pregunta tal como la escribe el cliente, responde con la información real del negocio y sabe cuándo pasarle la conversación a un humano.",
@@ -877,12 +877,13 @@ export const posts: Post[] = [
   {
     slug: "sistema-para-restaurantes-en-peru",
     title: "Sistema de pedidos para restaurantes en Perú",
+    seoTitle: "Sistema de pedidos en línea para restaurantes en Perú",
     category: "Restaurantes",
     date: "2026-08-16",
     updated: "2026-11-26",
     readTime: "8 min",
     excerpt:
-      "Qué debe tener un sistema de pedidos para restaurantes en Perú: salón, delivery por WhatsApp, comanda a cocina, caja y reportes en un solo panel.",
+      "Qué debe tener un sistema de pedidos en línea para restaurantes en Perú: salón, delivery por WhatsApp, comanda a cocina, caja y reportes.",
     content: [
       "## El menú digital no es el problema que hay que resolver",
       "Cuando un restaurante busca un 'sistema para restaurantes' casi siempre empieza pensando en el menú: que se vea bien, con fotos, con precios claros. Pero el menú es la parte más fácil. El problema real que frena a la mayoría de restaurantes en Perú está en lo que pasa después de que el cliente decide qué quiere pedir: cómo se registra ese pedido, cómo llega a cocina sin errores, y cómo se calcula el monto final sin que alguien tenga que hacerlo a mano bajo presión en hora punta.",

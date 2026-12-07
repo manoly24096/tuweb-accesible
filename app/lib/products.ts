@@ -122,9 +122,9 @@ export const products: Product[] = [
     name: "BarberiaSmart",
     tag: "Producto para barberías",
     audience: "Barberías",
-    metaTitle: "BarberiaSmart | Software para administrar una barbería",
+    metaTitle: "Software para administrar una barbería | BarberiaSmart",
     metaDescription:
-      "Software para administrar una barbería en Perú: agenda en tiempo real, comisiones automáticas por barbero, clientes sin cita y liquidaciones claras.",
+      "Software para administrar su barbería en Perú: agenda por barbero, comisiones automáticas, clientes sin cita y liquidaciones claras. Pida su demo.",
     description:
       "Su barbería, bajo control total: agenda en tiempo real, comisiones automáticas por barbero, registro de clientes sin cita y ranking de desempeño, reemplazando hojas de cálculo y grupos de chat.",
     origin: [
@@ -187,9 +187,9 @@ export const products: Product[] = [
     name: "FacturacionSmart",
     tag: "Producto para facturación electrónica",
     audience: "Negocios que emiten facturas y boletas electrónicas",
-    metaTitle: "FacturacionSmart | Facturación electrónica directa a SUNAT",
+    metaTitle: "FacturacionSmart | Factura electrónica UBL 2.1 a SUNAT",
     metaDescription:
-      "Facturación electrónica directa a SUNAT: factura y boleta UBL 2.1 firmadas y enviadas al webservice oficial, con CDR, PDF y QR, sin facturador externo.",
+      "Emita facturas y boletas electrónicas UBL 2.1 directo a SUNAT, sin facturador externo ni comisión por comprobante. Con CDR, PDF y QR. Pida su demo.",
     description:
       "Su motor propio de facturación electrónica: cada venta se convierte en factura o boleta UBL 2.1, firmada digitalmente y enviada directo a SUNAT, sin pasar por un facturador externo ni pagar comisión por comprobante.",
     origin: [
@@ -222,7 +222,7 @@ export const products: Product[] = [
     audience: "Bodegas, puestos de mercado y negocios que cobran con Yape o Plin",
     metaTitle: "AvisaPago | App que avisa en voz alta cada Yape y Plin",
     metaDescription:
-      "App Android que dice en voz alta cada pago de Yape o Plin y lo reenvía cifrado a los celulares de la caja. Adiós a los Yapes falsos con capturas trucadas.",
+      "App Android que anuncia en voz alta cada pago de Yape o Plin y lo reenvía cifrado a los celulares de la caja. Evite los Yapes falsos. Pida su demo.",
     description:
       "Si no habla, no te pagaron: una app Android que anuncia en voz alta cada Yape o Plin recibido, con nombre y monto, y lo reenvía cifrado a los celulares de la caja para que nadie le pase un pago falso.",
     origin: [

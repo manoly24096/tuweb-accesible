@@ -16,18 +16,18 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Tu Web Accesible | Diseño y Desarrollo Web en Perú",
+  title: "Tu Web Accesible | Apps, sistemas y webs en Lima y Callao",
   description:
-    "Webs y sistemas para negocios en Perú. Cuéntenos qué necesita por WhatsApp y le proponemos una solución a su medida. El código queda a su nombre.",
+    "Creamos apps, sistemas y páginas web para negocios de Lima y Callao, desde Ventanilla. El código queda a su nombre. Escríbanos por WhatsApp.",
   authors: [{ name: "Tu Web Accesible" }],
   metadataBase: new URL("https://www.tuweb-accesible.com"),
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   verification: { google: "KfZGF6FcBtawWi94gtHRKUhftgd1EBt4JfzAobqgmZM" },
   openGraph: {
-    title: "Tu Web Accesible: webs y sistemas para negocios en Perú",
+    title: "Tu Web Accesible: apps, sistemas y webs para negocios en Lima y Callao",
     description:
-      "Cuéntenos qué necesita y le proponemos una solución a su medida. Al final, la web, el sistema y el código quedan a su nombre.",
+      "Creamos apps, sistemas y páginas web para negocios de Lima y Callao, desde Ventanilla. El código queda a su nombre. Escríbanos por WhatsApp.",
     url: "https://www.tuweb-accesible.com",
     siteName: "Tu Web Accesible",
     type: "website",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tu Web Accesible: webs y sistemas para negocios en Perú",
+    title: "Tu Web Accesible: apps, sistemas y webs para negocios en Lima y Callao",
     description: "Tecnología real para negocios de verdad.",
   },
   icons: {
