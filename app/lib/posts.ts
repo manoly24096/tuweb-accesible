@@ -261,7 +261,7 @@ export const posts: Post[] = [
     date: "2026-12-02",
     readTime: "8 min",
     excerpt:
-      "Dominio, hosting, SEO, base de datos, pasarela de pago: las palabras que aparecen al pedir una web o un sistema, explicadas sin jerga y con lo que significan para su negocio.",
+      "Dominio, hosting, SEO, base de datos y pasarela de pago: las palabras que aparecen al pedir una web o un sistema, explicadas sin jerga.",
     content: [
       "## Para qué sirve este glosario",
       "Cuando un negocio pide una web o un sistema, aparecen palabras que nadie explica: dominio, hosting, SEO, base de datos. No hace falta ser técnico para entenderlas. Aquí las explicamos en palabras simples, con lo que significan para su negocio en la práctica. Si una cotización usa alguna de estas palabras, ya sabrá qué preguntar.",
