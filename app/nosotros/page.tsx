@@ -58,7 +58,13 @@ export default function NosotrosPage() {
         <section className="py-20 px-6">
           <div className="max-w-5xl mx-auto">
             <span className="eyebrow text-primary">Lo que hemos construido</span>
-            <h2 className="text-2xl font-bold text-text dark:text-text-dark mt-3 mb-10">Nuestros productos</h2>
+            <h2 className="text-2xl font-bold text-text dark:text-text-dark mt-3 mb-4">Nuestros productos</h2>
+            <p className="text-text-soft dark:text-text-dark-soft text-lg leading-relaxed mb-10 max-w-3xl">
+              Contamos cómo funcionan en nuestras guías sobre el{" "}
+              <Link href="/blog/sistema-para-restaurantes-en-peru" className="text-primary font-semibold hover:underline">sistema de pedidos en línea para restaurantes</Link>
+              {" "}y el{" "}
+              <Link href="/blog/agentes-ia-whatsapp" className="text-primary font-semibold hover:underline">agente de IA para WhatsApp</Link>.
+            </p>
             <div className="grid sm:grid-cols-2 gap-5">
               {products.map((p) => (
                 <Link

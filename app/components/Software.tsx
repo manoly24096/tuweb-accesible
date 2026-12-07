@@ -23,6 +23,10 @@ export default function Software() {
           </h2>
           <p className="text-text-soft dark:text-text-dark-soft text-lg mt-5 leading-relaxed">
             Cada sistema nació resolviendo la operación diaria de un negocio real, y hoy está disponible como producto para cualquier negocio de su rubro.
+            {" "}Si busca un{" "}
+            <Link href="/blog/sistema-para-restaurantes-en-peru" className="text-primary font-semibold hover:underline">sistema de pedidos en línea para su restaurante</Link>
+            {" "}o un{" "}
+            <Link href="/blog/agentes-ia-whatsapp" className="text-primary font-semibold hover:underline">agente de IA para WhatsApp</Link>, empiece por nuestras guías.
           </p>
         </motion.div>
 

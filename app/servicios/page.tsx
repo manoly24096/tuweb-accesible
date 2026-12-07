@@ -76,7 +76,7 @@ const servicios: Servicio[] = [
       "Derivación a una persona del equipo cuando el caso lo necesita",
     ],
     ideal: "Negocios que reciben muchas consultas repetidas por WhatsApp y no alcanzan a responderlas a tiempo.",
-    link: { label: "Agentes de IA por WhatsApp para negocios", href: "/blog/agentes-ia-whatsapp" },
+    link: { label: "Agente de IA para WhatsApp: qué es y cómo funciona", href: "/blog/agentes-ia-whatsapp" },
   },
   {
     name: "Posicionamiento SEO",
@@ -89,7 +89,7 @@ const servicios: Servicio[] = [
       "Perfil de Empresa en Google y seguimiento de cómo le encuentran sus clientes",
     ],
     ideal: "Negocios que ya tienen web pero no reciben consultas desde Google.",
-    link: { label: "Guía de posicionamiento web para pymes", href: "/blog/posicionamiento-seo-para-su-negocio" },
+    link: { label: "SEO para negocios en Lima y Callao", href: "/blog/posicionamiento-seo-para-su-negocio" },
   },
   {
     name: "Facturación electrónica",
@@ -301,6 +301,8 @@ export default function ServiciosPage() {
             </h2>
             <p className="text-text-soft dark:text-text-dark-soft mb-8 max-w-3xl">
               Si su negocio está en uno de estos rubros, quizá no necesite empezar desde cero: estos productos nacieron como proyectos a medida y se adaptan a su operación.
+              {" "}¿Tiene un restaurante? Vea qué debe tener un{" "}
+              <Link href="/blog/sistema-para-restaurantes-en-peru" className="text-primary font-semibold hover:underline">sistema de pedidos en línea para restaurantes</Link>.
             </p>
             <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
               {sectores.map((x) => (
