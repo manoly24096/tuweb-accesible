@@ -9,7 +9,8 @@ const nextConfig: NextConfig = {
       // AquaShine pasó a llamarse ControlWash: conservar la URL indexada.
       { source: "/software/aquashine", destination: "/software/controlwash", permanent: true },
       // YaLlegó pasó a llamarse AvisaPago (ya existía otra app "YaLlegó" en Google Play).
-      { source: "/software/yallego", destination: "/software/avisapago", permanent: true },
+      // 301 explícito (permanent: true daría 308; para Google son equivalentes).
+      { source: "/software/yallego", destination: "/software/avisapago", statusCode: 301 },
     ];
   },
   async rewrites() {
