@@ -112,6 +112,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </p>
             {/* Un solo botón fuerte: Google Play si la app está publicada; si no, WhatsApp con la demo como secundaria. */}
             {product.playStoreUrl ? (
+            <>
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 mt-10">
               {/* Insignia oficial de Google Play (guía de marca: sin modificar, enlazada a la ficha). */}
               <a
@@ -139,6 +140,17 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 Consultas por WhatsApp
               </a>
             </div>
+            {product.demoUrl && (
+              <a
+                href={product.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 min-h-12 mt-3 text-primary font-semibold underline-offset-4 hover:underline rounded-lg"
+              >
+                Ver la página de {product.name} <span aria-hidden>↗</span>
+              </a>
+            )}
+            </>
             ) : (
             <div className="flex flex-col sm:flex-row gap-3 mt-10">
               <a
