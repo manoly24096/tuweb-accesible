@@ -10,6 +10,8 @@ export type Product = {
   features: { name: string; detail: string }[];
   // Opcional: sin landing pública, la ficha se muestra sin el botón de demo.
   demoUrl?: string;
+  // Opcional: app publicada en Google Play; en la ficha pasa a ser el botón principal.
+  playStoreUrl?: string;
   // Opcional: preguntas frecuentes visibles en /software/[slug].
   faqs?: { q: string; a: string }[];
   // Opcional: slug de un artículo del blog que amplía el tema.
@@ -284,7 +286,7 @@ export const products: Product[] = [
     audience: "Bodegas, puestos de mercado y negocios que cobran con Yape o Plin",
     metaTitle: "AvisaPago | App que avisa en voz alta cada Yape y Plin",
     metaDescription:
-      "App Android que anuncia en voz alta cada pago de Yape o Plin y lo reenvía cifrado a los celulares de la caja. Evite los Yapes falsos. Pida su demo.",
+      "App Android que anuncia en voz alta cada pago de Yape o Plin y lo reenvía cifrado a los celulares de la caja. Evite los Yapes falsos. Descárguela en Google Play.",
     description:
       "Si no habla, no te pagaron: una app Android que anuncia en voz alta cada Yape o Plin recibido, con nombre y monto, y lo reenvía cifrado a los celulares de la caja para que nadie le pase un pago falso.",
     origin: [
@@ -300,11 +302,12 @@ export const products: Product[] = [
       { name: "Privacidad", detail: "No toca su dinero ni pide claves: los pagos no salen del celular salvo cifrados a sus cajas." },
     ],
     demoUrl: "https://manoly24096.github.io/yapevoz-descargas/",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=pe.yapevoz",
     faqs: [
       { q: "¿Qué hace AvisaPago?", a: "Dice en voz alta cada pago de Yape o Plin que llega a su negocio, con el nombre de quien pagó y el monto, y lo reenvía cifrado a los celulares de quienes cobran en la caja." },
       { q: "¿Sirve para detectar Yapes falsos?", a: "Sí, ese es su objetivo: si el celular no anuncia el pago, el pago no llegó. Así no depende de una captura de pantalla que el cliente le muestra." },
       { q: "¿Puede mover mi dinero o pide mis claves?", a: "No. AvisaPago no pide claves ni puede mover su dinero: solo lee los avisos de pago, y el historial se guarda en su propio celular." },
-      { q: "¿En qué celulares funciona?", a: "En celulares Android 8 o más nuevos. Se descarga desde su página oficial y, al abrirla, una guía con voz le acompaña paso a paso." },
+      { q: "¿En qué celulares funciona?", a: "En celulares Android 8 o más nuevos. Se descarga desde Google Play buscando AvisaPago y, al abrirla, una guía con voz le acompaña paso a paso." },
       { q: "¿Qué pasa si cobra otra persona del negocio?", a: "El pago que llega al celular del dueño se reenvía cifrado a los celulares de la caja, así su hijo, su esposa o su trabajador escuchan el pago también." },
       { q: "¿Cómo sé que la app está funcionando?", a: "Tiene un semáforo: en verde, todo está en orden; si cambia de color, la app le dice qué arreglar." },
       { q: "¿Está afiliada a Yape, Plin o algún banco?", a: "No. AvisaPago es un producto independiente de Tu Web Accesible y no está afiliado a Yape, a Plin ni al BCP." },

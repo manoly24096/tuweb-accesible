@@ -19,6 +19,7 @@ export function GET() {
         features: p.features.map((f) => f.name),
         page: `${SITE}/software/${p.slug}`,
         demo: p.demoUrl ?? null,
+        playStore: p.playStoreUrl ?? null,
       })),
     },
     { headers: { "Access-Control-Allow-Origin": "*" } }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "../../components/Navbar";
@@ -109,7 +110,36 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <p className="text-lg md:text-xl text-text-soft dark:text-text-dark-soft leading-relaxed max-w-2xl">
               {product.description}
             </p>
-            {/* Un solo botón fuerte (WhatsApp); la demo en vivo queda como secundaria. */}
+            {/* Un solo botón fuerte: Google Play si la app está publicada; si no, WhatsApp con la demo como secundaria. */}
+            {product.playStoreUrl ? (
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 mt-10">
+              {/* Insignia oficial de Google Play (guía de marca: sin modificar, enlazada a la ficha). */}
+              <a
+                href={product.playStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="press inline-flex items-center justify-center self-start rounded-xl"
+              >
+                <Image
+                  src="/google-play-badge.png"
+                  alt="Descargar en Google Play"
+                  width={646}
+                  height={250}
+                  className="h-16 w-auto -my-2"
+                  priority
+                />
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="press inline-flex items-center justify-center self-start sm:self-auto gap-2 min-h-12 px-6 rounded-2xl font-semibold text-text dark:text-text-dark border border-border dark:border-border-dark hover:bg-surface-alt dark:hover:bg-surface-alt-dark"
+              >
+                <WhatsAppIcon />
+                Consultas por WhatsApp
+              </a>
+            </div>
+            ) : (
             <div className="flex flex-col sm:flex-row gap-3 mt-10">
               <a
                 href={whatsappUrl}
@@ -131,6 +161,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               </a>
               )}
             </div>
+            )}
           </div>
         </section>
 

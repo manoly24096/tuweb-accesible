@@ -52,14 +52,14 @@ export default function Ejemplos() {
                 <span className="text-sm font-semibold text-primary">{p.audience}</span>
                 <h3 className="text-2xl font-bold text-text dark:text-text-dark mt-2 mb-5 tracking-tight">{p.name}</h3>
                 <div className="flex flex-wrap gap-3 mt-auto">
-                  {p.demoUrl && (
+                  {(p.playStoreUrl ?? p.demoUrl) && (
                     <a
-                      href={p.demoUrl}
+                      href={p.playStoreUrl ?? p.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="press inline-flex items-center gap-2 min-h-12 text-text dark:text-text-dark font-semibold px-5 rounded-xl border border-border dark:border-border-dark hover:bg-surface dark:hover:bg-surface-dark text-sm"
                     >
-                      Ver en vivo <span aria-hidden>↗</span>
+                      {p.playStoreUrl ? "Google Play" : "Ver en vivo"} <span aria-hidden>↗</span>
                     </a>
                   )}
                   <Link

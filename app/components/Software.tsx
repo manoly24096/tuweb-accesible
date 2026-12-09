@@ -44,13 +44,13 @@ export default function Software() {
                 <span className="min-w-0 inline-block text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
                   {product.tag}
                 </span>
-                {product.demoUrl && (
+                {(product.playStoreUrl ?? product.demoUrl) && (
                 <a
-                  href={product.demoUrl}
+                  href={product.playStoreUrl ?? product.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="press relative z-10 -m-3 w-11 h-11 flex items-center justify-center rounded-xl text-text-faint dark:text-text-dark-faint hover:text-primary"
-                  aria-label={`Ver la demo de ${product.name} (se abre en otra pestaña)`}
+                  aria-label={product.playStoreUrl ? `Descargar ${product.name} en Google Play (se abre en otra pestaña)` : `Ver la demo de ${product.name} (se abre en otra pestaña)`}
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
