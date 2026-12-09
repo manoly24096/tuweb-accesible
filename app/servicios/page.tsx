@@ -101,7 +101,7 @@ const servicios: Servicio[] = [
       "Integración con su web, punto de venta o sistema de pedidos",
     ],
     ideal: "Negocios que hoy pasan sus ventas a mano de un sistema a otro para emitir comprobantes.",
-    link: { label: "Facturación electrónica directo a SUNAT", href: "/blog/facturacion-electronica-directo-a-sunat" },
+    link: { label: "Cómo funciona la facturación electrónica en Perú", href: "/blog/facturacion-electronica-directo-a-sunat" },
   },
 ];
 

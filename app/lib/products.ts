@@ -14,6 +14,8 @@ export type Product = {
   faqs?: { q: string; a: string }[];
   // Opcional: slug de un artículo del blog que amplía el tema.
   guide?: string;
+  // Opcional: secciones de texto propias de la ficha (H2 + párrafos), después de "Origen".
+  secciones?: { eyebrow: string; titulo: string; parrafos: string[] }[];
 };
 
 export const products: Product[] = [
@@ -122,7 +124,7 @@ export const products: Product[] = [
     name: "BarberiaSmart",
     tag: "Producto para barberías",
     audience: "Barberías",
-    metaTitle: "Software para administrar una barbería | BarberiaSmart",
+    metaTitle: "Software para administrar barberías en Perú | BarberiaSmart",
     metaDescription:
       "Software para administrar su barbería en Perú: agenda por barbero, comisiones automáticas, clientes sin cita y liquidaciones claras. Pida su demo.",
     description:
@@ -132,11 +134,23 @@ export const products: Product[] = [
       "Cada barbero ve solo su propia información dentro del sistema, mientras el dueño mantiene visibilidad completa de la operación y las liquidaciones de todo el equipo.",
     ],
     features: [
-      { name: "Agenda en tiempo real", detail: "Sincronización instantánea entre dispositivos." },
-      { name: "Comisiones automáticas", detail: "Cálculo según porcentajes configurables por barbero." },
-      { name: "Clientes sin cita", detail: "Registro rápido de clientes walk-in." },
-      { name: "Ranking de barberos", detail: "Desempeño por ingresos y retención de clientes." },
-      { name: "Liquidaciones claras", detail: "Historial completo de comisiones por periodo." },
+      { name: "Agenda en tiempo real", detail: "Cada cita, cambio de hora o cancelación se sincroniza al instante en todos los dispositivos del equipo, sin recargar y sin choques de horario." },
+      { name: "Comisiones automáticas", detail: "Se define una vez el porcentaje de cada barbero, y el sistema calcula la comisión de cada cita al completarse y la deja fija." },
+      { name: "Clientes sin cita", detail: "Se registran en dos toques y cuentan en los ingresos, el ranking y las comisiones igual que una cita agendada." },
+      { name: "Ranking de barberos", detail: "Quién genera más ingresos, quién tiene más clientes recurrentes y quién necesita apoyo, con datos reales del día a día." },
+      { name: "Liquidaciones claras", detail: "Cierre de cada periodo de pago por barbero, con el historial de comisiones pendientes y pagadas." },
+      { name: "Información separada por rol", detail: "Cada barbero ve solo lo suyo y el dueño ve todo. Los permisos se aplican en la base de datos, no solo en la pantalla." },
+    ],
+    secciones: [
+      {
+        eyebrow: "En la práctica",
+        titulo: "Un día en su barbería con BarberiaSmart",
+        parrafos: [
+          "Por la mañana, cada barbero abre su agenda en su propio dispositivo y ve sus citas del día. Si un cliente cancela o cambia de hora, el cambio aparece al instante en los dispositivos de todo el equipo.",
+          "Cuando llega alguien sin cita, se registra en dos toques y entra al mismo sistema que las reservas: suma a los ingresos del día, al ranking y a la comisión del barbero que lo atendió.",
+          "Al completar cada cita, la comisión se calcula con el porcentaje de ese barbero y queda registrada. Al cerrar el periodo, el dueño liquida a cada barbero con el historial de lo pendiente y lo ya pagado, sin sumar a mano en un cuaderno o una hoja de cálculo.",
+        ],
+      },
     ],
     demoUrl: "https://barberiasmart.vercel.app/",
     faqs: [
@@ -144,6 +158,7 @@ export const products: Product[] = [
       { q: "¿Sirve si mi barbería tiene un solo barbero?", a: "Sí. Está pensado para barberías con uno o varios barberos trabajando a la vez. Con un solo barbero ordena la agenda y el registro de clientes; con varios, además resuelve las comisiones y las liquidaciones." },
       { q: "¿Cómo se calculan las comisiones?", a: "Cada barbero tiene su porcentaje configurado y el sistema calcula su comisión según lo que realmente atendió. Las liquidaciones quedan registradas por periodo, sin sumar a mano al final de la semana." },
       { q: "¿Cada barbero ve la información de los demás?", a: "No. Cada barbero ve solo su propia agenda y sus comisiones, mientras el dueño tiene visibilidad completa de la operación y de las liquidaciones de todo el equipo." },
+      { q: "¿Los cambios en la agenda se ven en todos los dispositivos?", a: "Sí. Cada cita nueva, cambio de hora o cancelación se sincroniza al instante en los dispositivos de todo el equipo, sin recargar la página, para evitar dos clientes a la misma hora con el mismo barbero." },
       { q: "¿Qué pasa con los clientes que llegan sin cita?", a: "Se registran en segundos y quedan en el mismo sistema que las reservas, así la atención y la comisión de ese corte también cuentan." },
       { q: "¿Puedo verlo funcionando antes de decidir?", a: "Sí. Arriba en esta página está el enlace a la demo en vivo, y por WhatsApp le mostramos cómo se vería con los barberos y servicios de su barbería." },
     ],
@@ -187,9 +202,9 @@ export const products: Product[] = [
     name: "FacturacionSmart",
     tag: "Producto para facturación electrónica",
     audience: "Negocios que emiten facturas y boletas electrónicas",
-    metaTitle: "FacturacionSmart | Factura electrónica UBL 2.1 a SUNAT",
+    metaTitle: "Factura online UBL 2.1 directo a SUNAT | FacturacionSmart",
     metaDescription:
-      "Emita facturas y boletas electrónicas UBL 2.1 directo a SUNAT, sin facturador externo ni comisión por comprobante. Con CDR, PDF y QR. Pida su demo.",
+      "Emita facturas y boletas electrónicas online en formato UBL 2.1, firmadas y enviadas directo a SUNAT sin facturador externo. Con CDR, PDF y QR.",
     description:
       "Su motor propio de facturación electrónica: cada venta se convierte en factura o boleta UBL 2.1, firmada digitalmente y enviada directo a SUNAT, sin pasar por un facturador externo ni pagar comisión por comprobante.",
     origin: [
@@ -206,12 +221,25 @@ export const products: Product[] = [
     ],
     demoUrl: "https://facturacionsmart.vercel.app/",
     faqs: [
+      { q: "¿Qué es la factura electrónica UBL 2.1?", a: "Es el formato estándar (Universal Business Language, versión 2.1) en el que SUNAT recibe las facturas y boletas electrónicas en Perú: un archivo XML con los datos del emisor y del cliente, los productos, el IGV y los totales. FacturacionSmart arma ese XML, lo firma con el certificado digital de su empresa y lo envía a SUNAT." },
       { q: "¿Necesito contratar un facturador externo?", a: "No. FacturacionSmart se conecta directamente al webservice oficial de SUNAT: genera el comprobante, lo firma con el certificado digital de su empresa y lo envía sin intermediarios." },
       { q: "¿Qué comprobantes puedo emitir?", a: "Factura electrónica para clientes con RUC, con validación del RUC antes de emitir, y boleta electrónica para el consumidor final." },
       { q: "¿Qué necesito para empezar a facturar?", a: "El certificado digital de su empresa para firmar los comprobantes y su acceso SOL de SUNAT. Le acompañamos en la configuración inicial para que la primera factura salga correctamente." },
       { q: "¿Qué pasa si SUNAT rechaza un comprobante?", a: "El sistema lee la Constancia de Recepción (CDR) y clasifica el error automáticamente, para saber qué dato corregir y volver a emitir sin perder la venta." },
+      { q: "¿Qué pasa si SUNAT no responde al momento de emitir?", a: "Si el problema es de conexión o del servicio de SUNAT, y no del comprobante, el sistema reintenta solo, hasta 5 veces, con el mismo XML ya firmado. Si SUNAT responde que el comprobante ya estaba registrado, lo marca como aceptado sin generar un duplicado." },
       { q: "¿El cliente recibe un PDF de su comprobante?", a: "Sí. Cada comprobante se genera al instante en PDF con el código QR normativo, con los mismos datos que el XML enviado a SUNAT, listo para imprimir o enviar." },
       { q: "¿Se puede conectar con el sistema de ventas que ya uso?", a: "Nació conectado a RestaurantSmart, para que cada venta genere su comprobante sin digitar nada de nuevo. Para otros sistemas lo revisamos caso por caso según cómo registra hoy sus ventas." },
+    ],
+    secciones: [
+      {
+        eyebrow: "Formato SUNAT",
+        titulo: "Qué es la factura UBL 2.1 y por qué la exige SUNAT",
+        parrafos: [
+          "UBL 2.1 (Universal Business Language, versión 2.1) es el formato estándar en el que SUNAT recibe los comprobantes electrónicos en Perú. Cada factura o boleta es un archivo XML con una estructura fija: datos del emisor y del cliente, ítems, IGV, totales y la firma digital de la empresa.",
+          "Por eso, cuando se habla de factura online 2.1, el comprobante real no es el PDF: es ese XML firmado, junto con la Constancia de Recepción (CDR) que SUNAT devuelve al aceptarlo. El PDF con código QR que recibe su cliente es la representación impresa de ese XML.",
+          "FacturacionSmart arma el XML UBL 2.1 con el mismo cálculo que después aparece en el PDF y el QR, para que nunca haya dos montos distintos para la misma venta, y guarda el XML firmado y el CDR de cada comprobante en su propio sistema, no en la nube de un tercero.",
+        ],
+      },
     ],
     guide: "facturacion-electronica-directo-a-sunat",
   },

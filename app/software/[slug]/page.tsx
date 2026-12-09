@@ -15,7 +15,7 @@ const H1_RUBRO: Record<string, string> = {
   copilotosmart: "App para conductores de Uber, InDriver y DiDi",
   barberiasmart: "Software para administrar una barbería",
   controlwash: "Sistema de gestión para car wash",
-  facturacionsmart: "Facturación electrónica directa a SUNAT",
+  facturacionsmart: "Factura electrónica UBL 2.1 directo a SUNAT",
   avisapago: "App que avisa en voz alta cada Yape y Plin",
   bodegasmart: "Punto de venta e inventario para bodegas",
   "tienda-online": "Tienda virtual con pago por Yape y Plin",
@@ -150,7 +150,23 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        <section className="py-20 px-6">
+        {product.secciones?.map((s) => (
+          <section key={s.titulo} className="py-20 px-6">
+            <div className="max-w-5xl mx-auto [&>*]:max-w-3xl">
+              <span className="eyebrow text-primary">{s.eyebrow}</span>
+              <h2 className="text-2xl font-bold text-text dark:text-text-dark mt-3 mb-6">{s.titulo}</h2>
+              <div className="space-y-5">
+                {s.parrafos.map((p, i) => (
+                  <p key={i} className="text-text-soft dark:text-text-dark-soft leading-relaxed text-lg">
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </section>
+        ))}
+
+        <section className={`py-20 px-6 ${product.secciones?.length ? "border-t border-border dark:border-border-dark" : ""}`}>
           <div className="max-w-5xl mx-auto">
             <span className="eyebrow text-primary">Módulos</span>
             <h2 className="text-2xl font-bold text-text dark:text-text-dark mt-3 mb-10">

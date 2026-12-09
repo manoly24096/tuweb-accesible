@@ -4,7 +4,7 @@ import { products } from "./lib/products";
 
 // Bump this when the homepage or blog index content actually changes —
 // `new Date()` on every build made lastmod meaningless for crawlers.
-const SITE_LAST_UPDATED = new Date("2026-12-07");
+const SITE_LAST_UPDATED = new Date("2026-12-08");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
