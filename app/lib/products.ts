@@ -190,9 +190,9 @@ export const products: Product[] = [
     name: "ControlWash",
     tag: "Producto para car wash",
     audience: "Car wash y lavaderos de autos",
-    metaTitle: "ControlWash | Software de gestión para car wash en Perú",
+    metaTitle: "Software para car wash y lavaderos en Perú | ControlWash",
     metaDescription:
-      "Ingreso de vehículos, comisiones del personal, ventas de mostrador, inventario y cierre de caja por turno en un solo sistema para car wash en Perú.",
+      "Software para car wash y lavaderos de autos en Perú: ingreso por placa, monitor del patio, comisiones, ventas, inventario y cierre de caja por turno.",
     description:
       "El sistema operativo de su car wash: ingreso y monitor de vehículos, comisiones del personal, ventas de mostrador, inventario, mantenimiento de equipos y cierre de caja por turno, todo en un solo tablero.",
     origin: [
@@ -200,12 +200,23 @@ export const products: Product[] = [
       "Está pensado para el patio, no para la oficina: pantalla legible bajo sol directo, modo oscuro real para turnos nocturnos y acciones al alcance de una sola mano entre auto y auto.",
     ],
     features: [
-      { name: "Ingreso y monitor", detail: "Registro de vehículos por placa y tablero de estado en proceso / entregado." },
-      { name: "Comisiones del personal", detail: "Cálculo automático por esquema de pago, con liquidaciones parciales durante el turno." },
-      { name: "Ventas de mostrador (POS)", detail: "Catálogo de productos vinculado a la orden de lavado activa." },
-      { name: "Inventario y mantenimiento", detail: "Control de insumos y bitácora de mantenimiento de equipos." },
-      { name: "Cierre de caja por turno", detail: "Efectivo esperado vs. contado, calculado desde el turno anterior." },
-      { name: "Programa de fidelidad", detail: "Sexta lavada del mes gratis, calculada automáticamente." },
+      { name: "Ingreso y monitor", detail: "Placa (escaneada con la cámara del celular), servicio y colaborador en segundos. El tablero separa los autos en proceso de los entregados, y el ticket de entrega se comparte por WhatsApp." },
+      { name: "Comisiones del personal", detail: "Fijas, por servicio o mixtas, calculadas en el momento. El saldo pendiente de cada colaborador se actualiza todo el día y admite liquidaciones parciales." },
+      { name: "Ventas de mostrador (POS)", detail: "Bebidas, accesorios o productos de cuidado del auto con precio y stock, vinculados a la orden de lavado activa y dentro del mismo cierre de caja." },
+      { name: "Inventario y mantenimiento", detail: "Compras e ingreso de stock, alertas de insumos por agotarse y bitácora de mantenimiento por equipo." },
+      { name: "Cierre de caja por turno", detail: "Efectivo esperado contra contado, calculado desde el turno anterior. Solo los gastos pagados en efectivo afectan la caja." },
+      { name: "Programa de fidelidad", detail: "La sexta lavada del mes gratis, calculada automáticamente. Se activa con un interruptor y el cliente ve su progreso en el ticket." },
+    ],
+    secciones: [
+      {
+        eyebrow: "En la práctica",
+        titulo: "Un turno en su car wash con ControlWash",
+        parrafos: [
+          "Llega un auto: el encargado escanea la placa con el celular, elige el servicio y el colaborador, y el auto aparece en el monitor como en proceso. Si el cliente pregunta por su carro, la respuesta está en la pantalla, sin caminar todo el patio.",
+          "Mientras espera, el cliente compra una bebida o un producto de cuidado del auto, y la venta queda vinculada a su orden de lavado. Al entregar, recibe su ticket por WhatsApp con su avance en el programa de fidelidad.",
+          "Cada servicio suma a la comisión del colaborador según su esquema, y se le puede pagar una parte a media jornada sin perder la cuenta. Al cerrar el turno, el sistema calcula el efectivo esperado desde el cierre anterior, para cerrar caja varias veces al día sin duplicar ni perder ventas.",
+        ],
+      },
     ],
     demoUrl: "https://car-wash-landing.vercel.app/",
     faqs: [
@@ -213,6 +224,8 @@ export const products: Product[] = [
       { q: "¿Cómo se registra un auto que llega?", a: "En segundos: placa, servicio y colaborador asignado. La placa se puede escanear con la cámara del celular, y el auto aparece en el monitor del patio como en proceso o entregado." },
       { q: "¿Cómo calcula las comisiones del personal?", a: "Puede configurarlas fijas, por servicio o mixtas. El sistema lleva el historial de cada colaborador y permite liquidaciones parciales durante el turno, sin hojas de cálculo." },
       { q: "¿Cómo funciona el cierre de caja?", a: "Por turno: compara el efectivo esperado con el contado, y solo los gastos pagados en efectivo afectan la caja, para que el cuadre no dependa de memoria." },
+      { q: "¿Puedo cerrar caja más de una vez al día?", a: "Sí. Cada cierre se calcula desde el turno anterior, no desde la medianoche, así un car wash con turno de día y de noche cierra cada uno por separado sin duplicar ni perder ventas." },
+      { q: "¿Me avisa cuando se están acabando los insumos?", a: "Sí. El inventario registra las compras y el ingreso de stock, y muestra alertas de insumos por agotarse. También lleva una bitácora de mantenimiento de cada equipo." },
       { q: "¿Puedo premiar a los clientes frecuentes?", a: "Sí. Trae un programa de fidelidad que se activa con un interruptor, por ejemplo la sexta lavada del mes gratis." },
       { q: "¿Necesito instalar algo?", a: "No hace falta una tienda de apps: se instala como app desde el navegador del celular. También avisa al cliente con un ticket de entrega que se comparte por WhatsApp." },
     ],

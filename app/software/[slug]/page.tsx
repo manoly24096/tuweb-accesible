@@ -14,7 +14,7 @@ const H1_RUBRO: Record<string, string> = {
   tallersmart: "Software para talleres mecánicos y de autogas",
   copilotosmart: "App para conductores de Uber, InDriver y DiDi",
   barberiasmart: "Software para administrar una barbería",
-  controlwash: "Sistema de gestión para car wash",
+  controlwash: "Software para car wash y lavaderos de autos",
   facturacionsmart: "Factura electrónica UBL 2.1 directo a SUNAT",
   avisapago: "App que avisa en voz alta cada Yape y Plin",
   bodegasmart: "Punto de venta e inventario para bodegas",
