@@ -81,9 +81,9 @@ export const products: Product[] = [
     name: "TallerSmart",
     tag: "Producto para talleres",
     audience: "Talleres mecánicos y de autogas",
-    metaTitle: "TallerSmart | Software para talleres mecánicos y de autogas",
+    metaTitle: "Software para talleres mecánicos y autogas | TallerSmart",
     metaDescription:
-      "Recepción, órdenes de trabajo, caja, inventario y reportes para talleres mecánicos y de autogas en Perú.",
+      "Software para talleres mecánicos y de autogas en Perú: checklist de ingreso, órdenes de trabajo, caja con Yape y Plin, inventario de repuestos y reportes.",
     description:
       "Su taller, bajo control total: recepción, órdenes de trabajo, caja, inventario, rendimiento de mecánicos y reportes en un solo sistema, accesible desde cualquier dispositivo.",
     origin: [
@@ -91,20 +91,33 @@ export const products: Product[] = [
       "El mismo sistema funciona en la recepción del taller y en el celular del mecánico que actualiza el estado de una reparación mientras trabaja, sin duplicar información entre ambos.",
     ],
     features: [
-      { name: "Recepción", detail: "Checklist digital de ingreso del vehículo desde tablet." },
-      { name: "Órdenes de trabajo", detail: "Diagnóstico y seguimiento de servicio en tiempo real." },
-      { name: "Caja", detail: "Múltiples métodos de pago con comprobantes fotográficos." },
-      { name: "Inventario", detail: "Alertas de stock y trazabilidad de uso de repuestos." },
-      { name: "Rendimiento de mecánicos", detail: "Métricas de productividad por trabajador." },
-      { name: "Reportes", detail: "Ingresos, gastos y metas diarias con visualizaciones." },
+      { name: "Recepción", detail: "Checklist digital de ingreso desde la tablet o el celular, en el patio: kilometraje, combustible, daños previos y firma del cliente." },
+      { name: "Órdenes de trabajo", detail: "Diagnóstico, repuestos, mano de obra y estado (pendiente, en proceso, listo). El mecánico lo actualiza y la recepción y la caja lo ven al instante." },
+      { name: "Caja", detail: "Cobros en efectivo, Yape, Plin, transferencia o Visa con recargo automático, cada uno con la foto de su comprobante, y cierre de caja." },
+      { name: "Inventario", detail: "Stock de repuestos e insumos con alertas de quiebre, importación masiva desde Excel y cada salida registrada en su orden de trabajo." },
+      { name: "Rendimiento de mecánicos", detail: "Órdenes atendidas y tiempos promedio por técnico, con reportes mensuales de productividad listos para imprimir." },
+      { name: "Reportes", detail: "Ingresos, egresos y metas diarias en gráficos, con los datos reales del taller y no con estimaciones." },
+    ],
+    secciones: [
+      {
+        eyebrow: "En la práctica",
+        titulo: "Un vehículo en su taller con TallerSmart",
+        parrafos: [
+          "Llega el vehículo: en recepción se registran el cliente, la placa y el checklist de ingreso (kilometraje, combustible, daños previos y la firma del cliente) en pocos minutos, desde la tablet o el celular. Si la placa ya vino antes, su historial de servicios aparece en segundos.",
+          "La orden de trabajo pasa al mecánico, que anota el diagnóstico, los repuestos y la mano de obra desde su celular y la mueve de pendiente a en proceso y a listo. Cada repuesto que sale del almacén queda en esa orden, así no se queda sin cobrar.",
+          "Al entregar, el cliente paga por el método que prefiera, el cobro queda con la foto de su comprobante y el reporte del día se arma solo: cuánto se vendió, qué mecánico rindió más y qué repuestos están por agotarse.",
+        ],
+      },
     ],
     demoUrl: "https://tallersmart-landing.vercel.app",
     faqs: [
       { q: "¿Qué es TallerSmart?", a: "Es un software para talleres mecánicos y de autogas en Perú que junta en un solo sistema la recepción del vehículo, las órdenes de trabajo, la caja, el inventario de repuestos, el rendimiento de cada mecánico y los reportes del día." },
       { q: "¿Cómo se registra un vehículo al ingresar?", a: "Con un checklist digital desde una tablet o el celular, en el mismo patio: kilometraje, nivel de combustible, daños previos y la firma del cliente. Así queda constancia del estado en que llegó el vehículo y se evitan discusiones al entregarlo." },
       { q: "¿Puedo ver el historial de un vehículo por su placa?", a: "Sí. Cada placa guarda su historial de órdenes de trabajo, diagnósticos y repuestos usados, para saber qué se le hizo antes y cuándo." },
+      { q: "¿Cómo sabe la recepción cómo va cada reparación?", a: "El mecánico actualiza el estado de la orden de trabajo desde su celular (pendiente, en proceso o listo), y la recepción y la caja lo ven al instante, sin llamadas ni idas al patio para preguntar." },
       { q: "¿Qué métodos de pago registra la caja?", a: "Efectivo, Yape, Plin, transferencia y tarjeta Visa con recargo automático. Cada cobro puede llevar la foto del comprobante, y el cierre de caja sale del sistema." },
       { q: "¿Cada trabajador ve toda la información del taller?", a: "No. Hay roles y permisos para administrador, recepción, caja y mecánico, así cada persona ve y hace solo lo que le corresponde." },
+      { q: "¿Qué mide el rendimiento de los mecánicos?", a: "Las órdenes que atendió cada técnico y sus tiempos promedio, con reportes mensuales de productividad listos para imprimir. Sirve para repartir mejor el trabajo con datos y no con impresiones." },
       { q: "¿Necesito instalar algo?", a: "No. Funciona en el celular, la tablet o la PC del taller desde el navegador; es el mismo sistema en todos los dispositivos." },
       { q: "¿Puedo cargar mi inventario actual?", a: "Sí. El inventario de repuestos se puede importar de forma masiva desde Excel, y desde ahí el sistema lleva las alertas de stock y el uso de cada repuesto por orden de trabajo." },
     ],
