@@ -24,9 +24,9 @@ export const products: Product[] = [
     name: "RestaurantSmart",
     tag: "Producto para restaurantes",
     audience: "Restaurantes",
-    metaTitle: "Sistema de pedidos para restaurantes | RestaurantSmart",
+    metaTitle: "Sistema para restaurantes en Perú | RestaurantSmart",
     metaDescription:
-      "Sistema de pedidos para restaurantes en Perú: salón, delivery con bot de WhatsApp, comanda a cocina, caja y reportes en un solo panel.",
+      "Sistema para restaurantes en Perú: salón con comanda a cocina, delivery con bot de WhatsApp, caja por turno, crédito corporativo y reportes. Pida su demo.",
     description:
       "El sistema operativo de su restaurante: salón, delivery con bot de WhatsApp, caja, crédito corporativo, reportes y motorizados, todo integrado en un solo panel.",
     origin: [
@@ -34,12 +34,31 @@ export const products: Product[] = [
       "Un bot de WhatsApp atiende los pedidos de delivery de forma autónoma, calcula montos y genera la comanda de cocina sin que el dueño tenga que estar pendiente de cada mensaje.",
     ],
     features: [
-      { name: "Salón", detail: "Gestión de mesas con cálculos automáticos e integración con impresora térmica." },
-      { name: "Delivery + Bot WhatsApp", detail: "Atención autónoma de pedidos, cálculo de montos y comanda de cocina." },
-      { name: "Caja", detail: "Control por método de pago y cuadre de turno." },
-      { name: "Crédito corporativo", detail: "Líneas de crédito y facturación para clientes corporativos." },
-      { name: "Reportes", detail: "Ventas y rentabilidad con paneles visuales." },
-      { name: "Motorizados", detail: "Optimización de rutas de delivery y seguimiento en tiempo real." },
+      { name: "Salón", detail: "Mesas, sub-cuentas y combos que se calculan solos. «Enviar a cocina» imprime la comanda directo en la impresora térmica." },
+      { name: "Delivery + Bot WhatsApp", detail: "El bot conversa con el cliente, arma el pedido del menú del día, calcula el total con el descuento del combo y manda la comanda a cocina." },
+      { name: "Caja", detail: "Apertura, cierre y arqueo por método de pago. Cada cobro de salón, delivery o cobranza entra solo en el turno correcto." },
+      { name: "Crédito corporativo", detail: "Empresas con línea de crédito, consumo del mes acumulado y su facturación, sin un Excel aparte de cobranzas." },
+      { name: "Reportes", detail: "Utilidad, ventas por canal y los productos que más se mueven, con los números del día listos al cierre." },
+      { name: "Motorizados", detail: "Ruta por cercanía, asignación del repartidor y seguimiento en vivo de cada pedido hasta la entrega." },
+    ],
+    secciones: [
+      {
+        eyebrow: "Delivery por WhatsApp",
+        titulo: "Cómo atiende el bot un pedido de delivery",
+        parrafos: [
+          "El cliente escribe al WhatsApp del restaurante como si hablara con una persona. Si ya pidió antes, el bot lo saluda por su nombre y le confirma si el pedido va a la misma dirección de la última vez.",
+          "Luego le muestra el menú del día, arma el combo con el descuento correcto, le dice el total y le pregunta cómo va a pagar: Yape, efectivo o tarjeta. Así nunca se cobra de más ni de menos por un combo.",
+          "Con el pedido confirmado, la comanda se imprime directo en cocina y el pedido queda listo para asignarle un motorizado, sin que nadie del equipo tenga que leer ni transcribir el mensaje.",
+        ],
+      },
+      {
+        eyebrow: "En la práctica",
+        titulo: "Un turno en su restaurante con RestaurantSmart",
+        parrafos: [
+          "En el salón, el mesero abre la mesa, separa sub-cuentas si hace falta y envía el pedido a cocina desde el mismo panel. Al mismo tiempo, los pedidos de delivery que toma el bot llegan a la misma cocina, sin un segundo cuaderno.",
+          "Cada cobro, sea de una mesa, de un delivery o de una empresa con crédito, entra en el turno de caja con su método de pago. Al cierre, la apertura, el arqueo y las ventas por canal salen del sistema, no de una calculadora.",
+        ],
+      },
     ],
     demoUrl: "https://restaurantsmart-six.vercel.app/",
     faqs: [
@@ -47,6 +66,8 @@ export const products: Product[] = [
       { q: "¿Cómo reciben los pedidos mis clientes?", a: "Por WhatsApp, el canal que ya usan. El bot conversa con el cliente, le muestra el menú del día, arma el pedido con los combos y descuentos correctos, confirma la dirección y el método de pago, y manda la comanda a cocina sin que nadie del equipo tenga que escribir." },
       { q: "¿Los pedidos de salón llegan solos a cocina?", a: "Sí. Desde la mesa se envía el pedido a cocina y la comanda se imprime directo en la impresora térmica, sin transcribir a mano." },
       { q: "¿Cómo se cuadra la caja al final del turno?", a: "Cada cobro de salón, delivery o cobranza corporativa entra solo al turno correcto con su método de pago: efectivo, Yape o tarjeta. La apertura, el cierre y el arqueo salen del sistema, no de una calculadora." },
+      { q: "¿El bot recuerda a los clientes que ya pidieron?", a: "Sí. Guarda el nombre, la dirección y la ubicación de cada cliente, así la próxima vez solo confirma si el pedido va al mismo lugar en vez de volver a preguntar todo." },
+      { q: "¿Cómo se asignan los pedidos a los motorizados?", a: "El sistema ordena las entregas por cercanía, se asigna el repartidor a cada pedido y se sigue en vivo hasta que llega al cliente, sin tener que llamar al motorizado para saber dónde está." },
       { q: "¿Sirve para un restaurante que solo hace delivery?", a: "Sí. Puede trabajar solo con salón, solo con delivery o con ambos; los módulos se configuran según cómo opera su restaurante." },
       { q: "¿Cuánto demora empezar a usarlo?", a: "No son meses de implementación: nos escribe, cargamos su carta, sus combos y su flujo de cocina, y su equipo puede empezar a usarlo." },
       { q: "¿Puedo verlo funcionando antes de decidir?", a: "Sí. Arriba en esta página está el enlace a la demo en vivo, y por WhatsApp le mostramos cómo se vería con la carta y la operación de su restaurante." },

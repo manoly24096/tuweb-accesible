@@ -10,7 +10,7 @@ import { socialMeta, breadcrumbSchema, ORGANIZATION } from "../../lib/seo";
 
 // Complemento del H1 de cada ficha: la búsqueda del rubro, en palabras del cliente.
 const H1_RUBRO: Record<string, string> = {
-  restaurantsmart: "Sistema de pedidos para restaurantes",
+  restaurantsmart: "Sistema para restaurantes: salón, delivery y caja",
   tallersmart: "Software para talleres mecánicos y de autogas",
   copilotosmart: "App para conductores de Uber, InDriver y DiDi",
   barberiasmart: "Software para administrar una barbería",
@@ -150,8 +150,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        {product.secciones?.map((s) => (
-          <section key={s.titulo} className="py-20 px-6">
+        {product.secciones?.map((s, si) => (
+          <section key={s.titulo} className={`py-20 px-6 ${si > 0 ? "border-t border-border dark:border-border-dark" : ""}`}>
             <div className="max-w-5xl mx-auto [&>*]:max-w-3xl">
               <span className="eyebrow text-primary">{s.eyebrow}</span>
               <h2 className="text-2xl font-bold text-text dark:text-text-dark mt-3 mb-6">{s.titulo}</h2>
