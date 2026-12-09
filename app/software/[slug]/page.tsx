@@ -20,7 +20,7 @@ const H1_RUBRO: Record<string, string> = {
   avisapago: "App que avisa en voz alta cada Yape y Plin",
   bodegasmart: "Punto de venta e inventario para bodegas",
   "tienda-online": "Tienda virtual con pago por Yape y Plin",
-  qolque: "App de finanzas personales con IA",
+  qolque: "App de finanzas personales que anota sola sus gastos",
 };
 
 export function generateStaticParams() {

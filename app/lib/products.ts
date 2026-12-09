@@ -128,9 +128,9 @@ export const products: Product[] = [
     name: "CopilotoSmart",
     tag: "Producto para conductores",
     audience: "Conductores independientes",
-    metaTitle: "CopilotoSmart | Ganancias reales para conductores",
+    metaTitle: "App para conductores de InDriver y Uber | CopilotoSmart",
     metaDescription:
-      "Junta las ganancias de Uber, Cabify, InDriver y DiDi, descuenta gastos reales y muestra la utilidad neta del día.",
+      "App para conductores de InDriver, Uber, DiDi y Cabify en Perú: junta lo que gana en cada una, descuenta combustible y gastos, y muestra su ganancia real.",
     description:
       "Controle sus ganancias reales como conductor: junta lo que gana en Uber, Cabify, InDriver y DiDi, descuenta gastos reales de combustible y mantenimiento, y muestra su utilidad neta del día, no solo lo bruto.",
     origin: [
@@ -138,16 +138,29 @@ export const products: Product[] = [
       "Está diseñado específicamente para el ecosistema de conductores en Perú, que suelen operar en más de una plataforma a la vez y pierden de vista su rentabilidad real entre viajes.",
     ],
     features: [
-      { name: "Ganancias multiplataforma", detail: "Registro diario de ingresos, gastos y kilómetros por plataforma." },
-      { name: "Gastos de combustible", detail: "Seguimiento de costos con alertas." },
-      { name: "Mantenimiento del vehículo", detail: "Historial de mantenimiento del vehículo." },
-      { name: "Alertas de documentos", detail: "Notificaciones de vencimiento de SOAT, revisión técnica y brevete." },
-      { name: "Asistente con IA", detail: "Recomendaciones sobre el negocio a partir de sus propios datos." },
+      { name: "Ganancias multiplataforma", detail: "Ingresos de cada plataforma, gastos y kilometraje de la jornada en menos de un minuto, y cuál plataforma le está rindiendo más." },
+      { name: "Ganancia neta real", detail: "Descuenta combustible, la cuota del auto y otros gastos, y muestra lo que le queda por día, semana o mes, no solo lo que facturó." },
+      { name: "Gastos de combustible", detail: "Costo por kilómetro, con alertas cuando el gasto se sale de su rango normal." },
+      { name: "Mantenimiento del vehículo", detail: "Historial de cambios de aceite, llantas y más, con aviso antes de que le tome por sorpresa." },
+      { name: "Alertas de documentos", detail: "Aviso antes de que venzan el SOAT, la revisión técnica, el brevete o la certificación de gas." },
+      { name: "Asistente con IA", detail: "Preguntas sobre su semana, su horario más rentable o cómo va su mes, respondidas con sus propios datos." },
+    ],
+    secciones: [
+      {
+        eyebrow: "En la práctica",
+        titulo: "Una jornada con CopilotoSmart",
+        parrafos: [
+          "Al terminar el turno, el conductor anota el kilometraje, lo que ganó en cada plataforma y lo que gastó. Toma unos 60 segundos y no necesita hojas de cálculo ni cuadernos.",
+          "Con eso, la app descuenta el combustible y los demás gastos y le muestra cuánto le quedó de verdad en el día, la semana o el mes. Facturar mil soles en la semana no es lo mismo que ganarlos.",
+          "Con los días acumulados aparecen las decisiones: cuál es su mejor día, cuánto le cuesta cada kilómetro, qué plataforma le rinde más y cuándo toca el próximo mantenimiento o vence el SOAT.",
+        ],
+      },
     ],
     demoUrl: "https://copilotosmart.vercel.app/",
     faqs: [
       { q: "¿Qué es CopilotoSmart?", a: "Es una app para conductores independientes en Perú que junta lo que gana en Uber, Cabify, InDriver y DiDi, descuenta los gastos reales del auto y muestra la ganancia neta del día, la semana o el mes." },
       { q: "¿Funciona si manejo en varias plataformas a la vez?", a: "Sí. Registra por separado el ingreso de cada plataforma y luego lo suma todo, para ver cuánto le deja cada una y cuánto gana en total." },
+      { q: "¿Cómo sé qué plataforma me rinde más?", a: "Al registrar por separado lo que gana en cada plataforma en la misma jornada, la app compara cuánto le deja cada una y le muestra cuál le está rindiendo más." },
       { q: "¿Qué gastos descuenta?", a: "Combustible, la cuota del auto y otros gastos que usted registre. También calcula el costo por kilómetro, que es el dato que más se pierde de vista entre viaje y viaje." },
       { q: "¿Me avisa del mantenimiento y los documentos?", a: "Sí. Avisa antes del cambio de aceite o de llantas, y antes de que venzan el SOAT, la revisión técnica, el brevete o la certificación de gas." },
       { q: "¿Cuánto tiempo toma registrar la jornada?", a: "Menos de un minuto: ingresos por plataforma, gastos y kilometraje. Con eso la app arma su ganancia real sin hojas de cálculo." },
@@ -299,7 +312,7 @@ export const products: Product[] = [
     audience: "Bodegas, puestos de mercado y negocios que cobran con Yape o Plin",
     metaTitle: "AvisaPago | App que avisa en voz alta cada Yape y Plin",
     metaDescription:
-      "App Android que anuncia en voz alta cada pago de Yape o Plin y lo reenvía cifrado a los celulares de la caja. Evite los Yapes falsos. Descárguela en Google Play.",
+      "App Android que anuncia en voz alta cada pago de Yape o Plin y lo reenvía cifrado a los celulares de la caja. Evite Yapes falsos. Descárguela en Google Play.",
     description:
       "Si no habla, no te pagaron: una app Android que anuncia en voz alta cada Yape o Plin recibido, con nombre y monto, y lo reenvía cifrado a los celulares de la caja para que nadie le pase un pago falso.",
     origin: [
@@ -314,6 +327,17 @@ export const products: Product[] = [
       { name: "Semáforo de estado", detail: "Verde si todo funciona; si algo falla, la app dice qué arreglar." },
       { name: "Privacidad", detail: "No toca su dinero ni pide claves: los pagos no salen del celular salvo cifrados a sus cajas." },
     ],
+    secciones: [
+      {
+        eyebrow: "Contra el Yape falso",
+        titulo: "Si no habla, no le pagaron",
+        parrafos: [
+          "El engaño más común en el mostrador es una captura trucada o la pantalla de «pago exitoso» de una app clonada. Mirarla de reojo no alcanza para saber si el dinero llegó de verdad.",
+          "Con AvisaPago, cuando entra un Yape o un Plin el celular lo dice en voz alta, por ejemplo: «¡Llegó un Yape! Doce soles con cincuenta, de María Q.». Si el celular no habla, el pago no llegó, aunque el cliente muestre una pantalla.",
+          "Y si quien cobra no es el dueño del Yape, el pago también suena en su celular: el aviso se reenvía cifrado a los celulares de la caja, así su hijo, su esposa o su trabajador escuchan el mismo pago.",
+        ],
+      },
+    ],
     demoUrl: "https://manoly24096.github.io/yapevoz-descargas/",
     playStoreUrl: "https://play.google.com/store/apps/details?id=pe.yapevoz",
     faqs: [
@@ -322,6 +346,7 @@ export const products: Product[] = [
       { q: "¿Puede mover mi dinero o pide mis claves?", a: "No. AvisaPago no pide claves ni puede mover su dinero: solo lee los avisos de pago, y el historial se guarda en su propio celular." },
       { q: "¿En qué celulares funciona?", a: "En celulares Android 8 o más nuevos. Se descarga desde Google Play buscando AvisaPago y, al abrirla, una guía con voz le acompaña paso a paso." },
       { q: "¿Qué pasa si cobra otra persona del negocio?", a: "El pago que llega al celular del dueño se reenvía cifrado a los celulares de la caja, así su hijo, su esposa o su trabajador escuchan el pago también." },
+      { q: "¿Cómo se instala?", a: "Desde Google Play, buscando AvisaPago. Al abrirla por primera vez, una guía con voz le acompaña paso a paso para activar la lectura de los avisos de pago." },
       { q: "¿Cómo sé que la app está funcionando?", a: "Tiene un semáforo: en verde, todo está en orden; si cambia de color, la app le dice qué arreglar." },
       { q: "¿Está afiliada a Yape, Plin o algún banco?", a: "No. AvisaPago es un producto independiente de Tu Web Accesible y no está afiliado a Yape, a Plin ni al BCP." },
     ],
@@ -331,7 +356,7 @@ export const products: Product[] = [
     name: "BodegaSmart",
     tag: "Producto para bodegas",
     audience: "Bodegas y tiendas de barrio",
-    metaTitle: "BodegaSmart | Punto de venta e inventario para bodegas",
+    metaTitle: "Sistema para bodegas: ventas e inventario | BodegaSmart",
     metaDescription:
       "Cobra en 2 o 3 toques escaneando con la cámara del celular. Inventario, vencimientos, compras, cierre de turno y ganancia neta real para bodegas en Perú.",
     description:
@@ -354,8 +379,21 @@ export const products: Product[] = [
       { q: "¿Necesito una lectora de códigos de barras?", a: "No. La cámara del celular funciona como escáner, y cada vendedora cobra desde su propio celular en 2 o 3 toques, sin hacer cola en un solo lector." },
       { q: "¿Qué pasa si se cae el internet?", a: "Puede seguir vendiendo: las ventas se guardan en el celular y se sincronizan solas cuando vuelve la conexión, sin duplicarse." },
       { q: "¿Me avisa de los productos por vencer?", a: "Sí. Muestra los lotes que vencen en los próximos 7 días y permite registrar la merma, para que las pérdidas no pasen desapercibidas." },
+      { q: "¿Cómo registro lo que le compro al proveedor?", a: "Desde el módulo de compras, con la factura del proveedor. Al cargarla, el sistema muestra en vivo el margen que le queda en cada producto, para decidir el precio de venta con datos." },
+      { q: "¿Puedo separar el stock de la sala y del almacén?", a: "Sí. El stock se lleva por ubicación, con un semáforo de lo que se está acabando, y pasar productos del almacén a la sala toma 2 toques." },
       { q: "¿Las vendedoras ven las ganancias del negocio?", a: "No. El panel de la dueña, con ganancia neta, rentabilidad y qué reponer, está oculto para las vendedoras. Cada una ve y cierra solo su propio turno." },
       { q: "¿Cómo entrego el comprobante al cliente?", a: "Puede enviar la boleta por WhatsApp, descargarla en PDF o imprimirla en una impresora térmica." },
+    ],
+    secciones: [
+      {
+        eyebrow: "En la práctica",
+        titulo: "Un día en su bodega con BodegaSmart",
+        parrafos: [
+          "En hora punta, cada vendedora cobra desde su propio celular: apunta la cámara al código de barras y la venta sale en 2 o 3 toques, sin hacer cola en una sola lectora. Si se cae el internet, sigue vendiendo y las ventas se sincronizan solas al volver la conexión.",
+          "Cuando llega el proveedor, la factura se registra en compras y el margen de cada producto se ve en el momento. Lo que se baja del almacén a la sala se traspasa en 2 toques, y los lotes que vencen en los próximos 7 días aparecen antes de que se pierdan.",
+          "Al cerrar, cada vendedora hace el arqueo de su propio turno. La dueña ve en su panel, oculto para las vendedoras, la ganancia neta real del día, qué productos rinden más y qué toca reponer.",
+        ],
+      },
     ],
     guide: "cuaderno-excel-o-sistema-para-bodega",
   },
@@ -364,7 +402,7 @@ export const products: Product[] = [
     name: "Tienda Online",
     tag: "Producto para tiendas online",
     audience: "Negocios que venden por TikTok, Instagram y WhatsApp",
-    metaTitle: "Tienda Online | Tienda virtual con pago por Yape y Plin",
+    metaTitle: "Tienda virtual para vender por TikTok | Tienda Online",
     metaDescription:
       "Tienda virtual con catálogo por código, carrito, pedidos con pago por Yape o Plin conciliado automáticamente y panel de pedidos y envíos para negocios en Perú.",
     description:
@@ -388,9 +426,21 @@ export const products: Product[] = [
       { q: "¿Cómo encuentra la clienta el producto que vio en un video?", a: "Escribe el código que vio en el video o en el live y la tienda le muestra el producto al instante, sin recorrer todo el catálogo." },
       { q: "¿Cómo se confirma el pago por Yape o Plin?", a: "La tienda concilia el pago con el pedido de forma automática, integrada con AvisaPago. Usted no tiene que revisar captura por captura." },
       { q: "¿Qué pasa si alguien hace un pedido y no paga?", a: "Las piezas quedan reservadas por 4 horas; si nadie paga en ese tiempo, el pedido vence y el stock vuelve a estar disponible." },
+      { q: "¿Qué pasa si la clienta cierra TikTok antes de pagar?", a: "Su carrito se conserva: cuando vuelve a abrir el link de la tienda, encuentra los mismos productos y puede terminar su pedido." },
       { q: "¿Puedo enviar a provincias?", a: "Sí. El panel maneja zonas de envío a Lima y provincias, con los estados de pago, empacado y envío de cada pedido." },
       { q: "¿Puedo saber de dónde viene cada venta?", a: "Sí. Cada pedido registra si vino de TikTok, un live, Instagram o WhatsApp, para saber qué canal le está vendiendo más." },
       { q: "¿Tengo que cargar los productos uno por uno?", a: "No. El catálogo se puede importar desde un archivo CSV o Excel." },
+    ],
+    secciones: [
+      {
+        eyebrow: "En la práctica",
+        titulo: "Del live de TikTok al pedido empacado",
+        parrafos: [
+          "En el video o en el live, cada producto lleva su código. La clienta abre el link de la tienda, escribe ese código y encuentra la pieza al instante, sin recorrer todo el catálogo. Si cierra TikTok y vuelve después, su carrito sigue ahí.",
+          "Al hacer el pedido, las piezas quedan reservadas y la clienta paga con Yape o Plin. La tienda reconoce el pago y lo concilia con su pedido; si nadie paga en 4 horas, el pedido vence y el stock vuelve a estar disponible.",
+          "La dueña ya no revisa captura por captura: en el panel ve qué pedidos están pagados, los empaca, elige la zona de envío a Lima o provincias y sabe si cada venta vino de TikTok, un live, Instagram o WhatsApp.",
+        ],
+      },
     ],
     guide: "tienda-online-o-whatsapp",
   },
@@ -399,34 +449,45 @@ export const products: Product[] = [
     name: "Qolque",
     tag: "Producto para finanzas personales",
     audience: "Personas y familias que quieren ordenar su dinero",
-    metaTitle: "Qolque | App de finanzas personales con IA",
+    metaTitle: "App de finanzas personales para Perú, en soles | Qolque",
     metaDescription:
-      "Cuentas, gastos, pagos fijos, deudas, presupuestos y metas en una sola app, con escaneo de boletas y un asistente con IA que conoce sus números.",
+      "App Android de finanzas personales en soles: anota solos sus Yape, Plin y pagos del banco, y ordena pagos fijos, deudas, presupuestos y metas de ahorro.",
     description:
-      "Cuentas claras para su día a día: saldos, gastos, pagos fijos, deudas, presupuestos y metas en una sola app, con escaneo de boletas por foto, proyección del mes y un asistente con IA que responde con sus propios números.",
+      "Su plata clara, sin anotar nada: una app Android que lee los avisos de Yape, Plin y su banco, anota solos sus ingresos y gastos, y ordena sus pagos fijos, deudas, presupuestos y metas de ahorro en soles.",
     origin: [
-      "Qolque, \"dinero\" en quechua, nació como una app propia para resolver una pregunta simple que casi nadie puede responder a mitad de mes: cuánto dinero tengo realmente libre después de los pagos que ya están comprometidos. Hoy está disponible como app web instalable en el celular.",
-      "Pensada primero para el celular: registrar un gasto toma segundos, o basta con tomarle una foto a la boleta, y la app avisa antes de que venza cada pago.",
+      "Qolque, \"dinero\" en quechua, nació como una app propia para resolver una pregunta que casi nadie puede responder a fin de mes: en qué se fue la plata. Los gastos chicos, el yapeo de la combi o de la bodega, nunca se anotan. Hoy es una app Android hecha en Perú.",
+      "Por eso Qolque no depende de que usted anote: lee los avisos de Yape, Plin y su banco y registra cada movimiento con su categoría. Un gasto en efectivo se anota hablando, y la app avisa 3 días antes y el mismo día de cada vencimiento.",
     ],
     features: [
-      { name: "Cuentas y movimientos", detail: "Saldo de todas sus cuentas y registro de ingresos y gastos por categoría." },
-      { name: "Escaneo de boletas", detail: "Toma una foto y la IA extrae monto, descripción, categoría y fecha." },
-      { name: "Pagos y deudas", detail: "Compromisos fijos y cuotas mensuales, con avisos antes del vencimiento." },
-      { name: "Presupuestos y metas", detail: "Límites por categoría y metas de ahorro con su avance." },
-      { name: "Proyección del mes", detail: "Flujo de caja día a día hasta fin de mes." },
-      { name: "Gastos compartidos", detail: "Reparto por porcentaje entre participantes y quién ya pagó." },
-      { name: "Asistente con IA", detail: "Recomendación semanal y respuestas a partir de sus propios datos." },
-      { name: "Resumen y PDF", detail: "Comparativa entre meses, gastos recurrentes detectados y reporte mensual en PDF." },
+      { name: "Registro automático", detail: "Lee los avisos de Yape, Plin, BCP, Interbank, BBVA y Scotiabank y anota solo cada ingreso y gasto. Lo que no está claro va a «Por revisar» y usted decide." },
+      { name: "Todas sus cuentas juntas", detail: "Efectivo, Yape, Plin y bancos, con el saldo de cada una y el total. Los saldos salen ocultos al abrir la app y se ven con un toque." },
+      { name: "Pagos fijos y vencimientos", detail: "Luz, agua, alquiler y cuotas de los próximos 30 días, con aviso 3 días antes y el mismo día. Si paga un recibo por Yape o Plin, lo reconoce y lo marca como pagado." },
+      { name: "Deudas y abonos", detail: "Lo que debe y lo que le deben, con cuotas, abonos y cuánto falta." },
+      { name: "Presupuestos con semáforo", detail: "Un límite por categoría, con aviso al 80 % y al 100 %." },
+      { name: "Metas de ahorro", detail: "Cuánto le falta y la cuota mensual que le conviene para llegar." },
+      { name: "Anota hablando", detail: "«Gasté diez soles en el menú»: registra un gasto en efectivo sin abrir la app." },
+      { name: "Cierre de mes", detail: "Revise cómo le fue: lo pendiente se pasa al mes siguiente, se paga o se perdona." },
+    ],
+    secciones: [
+      {
+        eyebrow: "Sus datos",
+        titulo: "Su plata es asunto suyo",
+        parrafos: [
+          "Sus movimientos, saldos y deudas se guardan en su propio celular. El servidor de Qolque solo guarda su correo de Google y su plan; nunca recibe sus gastos ni el texto de los avisos.",
+          "Qolque revisa de qué app viene cada aviso y solo lee los de Yape, Plin y bancos: los de WhatsApp, redes o correo se descartan sin leerlos. El respaldo va a una carpeta oculta de su propio Google Drive, así que si cambia de celular recupera todo.",
+          "No le pide la clave de su banco ni de sus tarjetas, y la app no tiene publicidad.",
+        ],
+      },
     ],
     demoUrl: "https://qolque-landing.vercel.app/",
     faqs: [
-      { q: "¿Qué es Qolque?", a: "Es una app de finanzas personales para controlar gastos, pagos fijos, deudas, presupuestos y metas en soles, con escaneo de boletas y un asistente con IA." },
-      { q: "¿Qolque se conecta a mi banco?", a: "No. Qolque no se conecta a su banco ni le pide claves bancarias o datos de tarjetas. Nada entra a la app sin que usted lo registre o lo escanee." },
-      { q: "¿Cómo registro un gasto?", a: "Anotándolo con su monto y categoría, o tomándole una foto a la boleta: la IA completa el monto, la descripción, la categoría y la fecha." },
-      { q: "¿Me avisa cuando vence un pago o una cuota?", a: "Sí. Le avisa el día antes y el mismo día del vencimiento." },
-      { q: "¿Funciona con soles y dólares?", a: "Sí. Puede llevar cuentas en ambas monedas, con tipo de cambio actualizado." },
-      { q: "¿Tengo que instalar algo?", a: "No hace falta descargarla de una tienda de apps: funciona desde el navegador del celular o la computadora, y se puede agregar a la pantalla de inicio." },
-      { q: "¿Cómo empiezo a usar Qolque?", a: "Escríbanos por WhatsApp: le damos acceso y le ayudamos a cargar sus cuentas y pagos fijos, que se registran una sola vez." },
+      { q: "¿Qué es Qolque?", a: "Es una app Android de finanzas personales hecha en Perú. Lee los avisos de Yape, Plin y su banco y anota solos sus ingresos y gastos en soles; además ordena sus pagos fijos, deudas, presupuestos y metas de ahorro." },
+      { q: "¿Tengo que anotar cada gasto?", a: "No. Los pagos por Yape, Plin o el banco se registran solos al llegar el aviso. Solo los gastos en efectivo se anotan, y basta con decirlo en voz alta, por ejemplo «gasté diez soles en el menú»." },
+      { q: "¿Es seguro darle acceso a mis notificaciones?", a: "Qolque solo lee los avisos de Yape, Plin y bancos; los demás se descartan sin leerlos. Todo se procesa en su celular, el texto de los avisos nunca se envía a ningún servidor y puede apagar la lectura cuando quiera." },
+      { q: "¿Qolque se conecta a mi banco?", a: "No. No le pide claves bancarias ni datos de tarjetas: solo lee los avisos que su banco ya le envía al celular." },
+      { q: "¿Me avisa cuando vence un pago o una cuota?", a: "Sí. Ve todo lo que vence en los próximos 30 días y recibe un aviso 3 días antes y otro el mismo día del vencimiento." },
+      { q: "¿Qué pasa si cambio de celular?", a: "El respaldo se guarda en una carpeta oculta de su propio Google Drive. Al entrar con la misma cuenta de Google en el celular nuevo, recupera todo." },
+      { q: "¿Cómo la consigo?", a: "Por ahora se la enviamos por WhatsApp y le ayudamos a instalarla en su Android. Muy pronto estará en Google Play." },
     ],
     guide: "presupuesto-mensual-en-soles",
   },
