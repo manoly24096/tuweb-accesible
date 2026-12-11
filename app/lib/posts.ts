@@ -526,13 +526,13 @@ export const posts: Post[] = [
   {
     slug: "agentes-ia-whatsapp",
     title: "Agente de IA para WhatsApp: qué es y cómo funciona en su negocio",
-    seoTitle: "Agente de IA para WhatsApp: qué es y cómo funciona",
+    seoTitle: "Agente de IA para WhatsApp que responde mensajes 24/7",
     category: "Automatización",
     date: "2026-08-17",
     updated: "2026-12-07",
     readTime: "10 min",
     excerpt:
-      "Qué es un agente de IA para WhatsApp, en qué se diferencia de un chatbot y cómo atiende a los clientes de su negocio las 24 horas. Guía para Perú.",
+      "Un agente de IA responde los mensajes de WhatsApp de su negocio 24/7: atiende consultas, toma pedidos y agenda citas. Qué es y cómo empezar en Perú.",
     content: [
       "## Qué es un agente de IA para WhatsApp",
       "Un agente de mensajes es un asistente construido sobre un modelo de inteligencia artificial que conversa con sus clientes por escrito, en WhatsApp o en el chat de su web, como lo haría una persona del equipo. Entiende la pregunta tal como la escribe el cliente, responde con la información real del negocio y sabe cuándo pasarle la conversación a un humano.",
@@ -930,12 +930,13 @@ export const posts: Post[] = [
   {
     slug: "sistema-para-restaurantes-en-peru",
     title: "Sistema de pedidos en línea para restaurantes en Perú",
+    seoTitle: "Sistema de pedidos para restaurantes en Perú",
     category: "Restaurantes",
     date: "2026-08-16",
     updated: "2026-12-07",
     readTime: "10 min",
     excerpt:
-      "Qué debe tener un sistema de pedidos en línea para restaurantes en Perú: salón, delivery por WhatsApp, comanda a cocina, caja y reportes.",
+      "Reciba más pedidos en su restaurante: salón, delivery por WhatsApp, comanda directa a cocina, caja y reportes. Qué debe tener un buen sistema en Perú.",
     content: [
       "## Qué es un sistema de pedidos en línea para restaurantes",
       "Un sistema de pedidos en línea es el que recibe los pedidos de sus clientes por internet (por WhatsApp, desde una carta en su web o desde una app) y los registra solo, con el monto calculado, para que lleguen a cocina y a caja sin que nadie los transcriba. Es distinto de un menú digital: el menú muestra lo que vende; el sistema de pedidos se encarga de lo que pasa después de que el cliente decide.",

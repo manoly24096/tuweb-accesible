@@ -173,9 +173,9 @@ export const products: Product[] = [
     name: "BarberiaSmart",
     tag: "Producto para barberías",
     audience: "Barberías",
-    metaTitle: "Software para administrar barberías en Perú | BarberiaSmart",
+    metaTitle: "Sistema y software para barberías en Perú | BarberiaSmart",
     metaDescription:
-      "Software para administrar su barbería en Perú: agenda por barbero, comisiones automáticas, clientes sin cita y liquidaciones claras. Pida su demo.",
+      "Sistema para administrar su barbería en Perú: agenda por barbero, comisiones automáticas, clientes sin cita y liquidaciones claras. Pida su demo.",
     description:
       "Su barbería, bajo control total: agenda en tiempo real, comisiones automáticas por barbero, registro de clientes sin cita y ranking de desempeño, reemplazando hojas de cálculo y grupos de chat.",
     origin: [
@@ -264,9 +264,9 @@ export const products: Product[] = [
     name: "FacturacionSmart",
     tag: "Producto para facturación electrónica",
     audience: "Negocios que emiten facturas y boletas electrónicas",
-    metaTitle: "Factura online UBL 2.1 directo a SUNAT | FacturacionSmart",
+    metaTitle: "Factura online 2.1 directo a SUNAT | FacturacionSmart",
     metaDescription:
-      "Emita facturas y boletas electrónicas online en formato UBL 2.1, firmadas y enviadas directo a SUNAT sin facturador externo. Con CDR, PDF y QR.",
+      "Emita facturas y boletas online 2.1 (UBL), firmadas y enviadas directo a SUNAT sin facturador externo. Respuesta CDR, PDF y QR al instante.",
     description:
       "Su motor propio de facturación electrónica: cada venta se convierte en factura o boleta UBL 2.1, firmada digitalmente y enviada directo a SUNAT, sin pasar por un facturador externo ni pagar comisión por comprobante.",
     origin: [
