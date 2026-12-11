@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEveAgent } from "eve/react";
 import { LogoMark } from "./Logo";
+import { WHATSAPP_DIRECT } from "../lib/whatsapp";
 
 // Panel del chat. Se carga bajo demanda desde ChatWidget (next/dynamic) la primera
 // vez que alguien abre el chat, para no enviar `eve/react` en la carga inicial.
@@ -18,6 +19,19 @@ const SUGERIDAS = [
   "¿En cuánto tiempo está lista mi web?",
   "Quiero hablar con una persona",
 ];
+
+// El modelo a veces inventa enlaces de WhatsApp (p. ej. "wa.me/message/TODO") en vez
+// de usar la herramienta get_whatsapp_contact. Cualquier enlace de WhatsApp que no
+// sea a nuestro número se reemplaza por el enlace directo correcto.
+const OUR_WA = "https://wa.me/51921773497";
+function safeUrl(url: string): string {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, "");
+    const isWhatsApp = host === "wa.me" || host === "whatsapp.com" || host.endsWith(".whatsapp.com");
+    if (isWhatsApp && !url.startsWith(`${OUR_WA}?`) && url !== OUR_WA) return WHATSAPP_DIRECT;
+  } catch {}
+  return url;
+}
 
 // Turns "[label](url)" and bare "https://…" occurrences into clickable links, and
 // "**texto**" into bold (the agent sometimes answers with markdown bold).
@@ -36,7 +50,7 @@ function linkify(text: string): React.ReactNode[] {
       lastIndex = match.index + full.length;
       continue;
     }
-    const url = mdUrl ?? bareUrl;
+    const url = safeUrl(mdUrl ?? bareUrl);
     nodes.push(
       <a
         key={key++}
