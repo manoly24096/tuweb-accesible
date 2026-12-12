@@ -74,6 +74,11 @@ export default function ChatPanel({ open }: { open: boolean }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const agent = useEveAgent({ host: AGENT_HOST });
   const isBusy = agent.status === "submitted" || agent.status === "streaming";
+  // El agente limita mensajes por IP (tuweb-agente/agent/channels/eve.ts) y responde
+  // 403 con code "rate_limited": no es un problema de conexión del visitante.
+  const err = agent.error as { code?: string; status?: number; body?: string } | undefined;
+  const isRateLimited =
+    err?.code === "rate_limited" || err?.status === 429 || (err?.status === 403 && /rate_limited/.test(err.body ?? ""));
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -175,7 +180,9 @@ export default function ChatPanel({ open }: { open: boolean }) {
                   <path strokeLinecap="round" strokeWidth={2.4} d="M12 7.5v5.5M12 16.5v.01" />
                 </svg>
                 <p>
-                  No pudimos enviar su mensaje. Revise su conexión e intente de nuevo, o{" "}
+                  {isRateLimited
+                    ? "Recibimos muchos mensajes seguidos. Espere unos minutos e intente de nuevo, o "
+                    : "No pudimos enviar su mensaje. Revise su conexión e intente de nuevo, o "}
                   <a href="/whatsapp" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-2">
                     escríbanos por WhatsApp
                   </a>
