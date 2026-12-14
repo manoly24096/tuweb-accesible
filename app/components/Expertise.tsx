@@ -33,7 +33,7 @@ const services = [
     ),
     title: "Un sistema en web, celular y PC",
     description:
-      "Un solo sistema que funciona en la web, en el celular (iOS y Android) y en la computadora. Cada mejora llega a las tres a la vez.",
+      "Un solo sistema que funciona en la web, en el celular (Android; iPhone, próximamente) y en la computadora. Cada mejora llega a las tres a la vez.",
   },
 ];
 

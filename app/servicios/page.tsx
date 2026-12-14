@@ -44,14 +44,14 @@ const servicios: Servicio[] = [
   {
     name: "Aplicaciones móviles",
     detail:
-      "Apps para iOS y Android que comparten lógica y diseño con la versión web, sin duplicar el trabajo de desarrollo cada vez que se agrega una funcionalidad.",
+      "Apps para Android (próximamente para iPhone) que comparten lógica y diseño con la versión web, sin duplicar el trabajo de desarrollo cada vez que se agrega una funcionalidad.",
     incluye: [
-      "Un solo sistema que funciona en la web, Android y iPhone",
+      "Un solo sistema que funciona en la web y en Android (iPhone, próximamente)",
       "Apps que se instalan desde la web, sin pasar por una tienda de aplicaciones",
       "Funcionamiento sin conexión cuando la operación lo necesita",
     ],
     ideal: "Negocios cuyo equipo o clientes trabajan desde el celular todo el día.",
-    link: { label: "Un solo sistema en web, Android y iPhone", href: "/blog/una-base-de-codigo-tres-plataformas" },
+    link: { label: "Un solo sistema en web, celular y escritorio", href: "/blog/una-base-de-codigo-tres-plataformas" },
   },
   {
     name: "Software a medida",
