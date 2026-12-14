@@ -196,6 +196,8 @@ export default function SistemasAppsPage() {
                 <Link href="/software/controlwash" className="text-primary font-semibold hover:underline">car wash</Link>{" "}
                 o{" "}
                 <Link href="/software/bodegasmart" className="text-primary font-semibold hover:underline">bodegas</Link>.
+                Si lo que busca es cobrar y controlar su stock, vea nuestro{" "}
+                <Link href="/sistema-de-ventas-lima-callao" className="text-primary font-semibold hover:underline">sistema de ventas</Link>.
               </p>
               <p>
                 Si su forma de trabajar es distinta, desarrollamos un software a medida. Primero entendemos cómo opera

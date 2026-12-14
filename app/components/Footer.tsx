@@ -14,6 +14,7 @@ const links = [
   { href: "/servicios", label: "Servicios" },
   { href: "/diseno-web-lima-callao", label: "Diseño web" },
   { href: "/sistemas-y-apps-para-negocios", label: "Sistemas y apps" },
+  { href: "/sistema-de-ventas-lima-callao", label: "Sistema de ventas" },
   { href: "/#software", label: "Sistemas" },
   { href: "/#dominios", label: "Su dirección web" },
   { href: "/nosotros", label: "Nosotros" },
