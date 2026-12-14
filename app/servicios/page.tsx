@@ -64,7 +64,7 @@ const servicios: Servicio[] = [
       "Base de datos y código entregados a su nombre",
     ],
     ideal: "Empresas que ya superaron el cuaderno y el Excel, y no encuentran un sistema que se adapte a su forma de trabajar.",
-    link: { label: "Software a medida para empresas", href: "/blog/software-a-medida-para-empresas" },
+    link: { label: "Sistemas y apps para negocios en Lima y Callao", href: "/sistemas-y-apps-para-negocios" },
   },
   {
     name: "Integración con WhatsApp y agentes de IA",

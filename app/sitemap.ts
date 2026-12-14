@@ -27,6 +27,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: "https://www.tuweb-accesible.com/sistemas-y-apps-para-negocios",
+      lastModified: new Date("2026-12-14"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: "https://www.tuweb-accesible.com/nosotros",
       lastModified: SITE_LAST_UPDATED,
       changeFrequency: "monthly",
