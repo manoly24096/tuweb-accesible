@@ -220,6 +220,7 @@ export const products: Product[] = [
   {
     slug: "controlwash",
     name: "ControlWash",
+    logo: "/productos/controlwash.png",
     tag: "Producto para car wash",
     audience: "Car wash y lavaderos de autos",
     metaTitle: "Software para car wash y lavaderos en Perú | ControlWash",
@@ -323,6 +324,7 @@ export const products: Product[] = [
   {
     slug: "avisapago",
     name: "AvisaPago",
+    logo: "/productos/avisapago.png",
     tag: "Producto para bodegas y comercios",
     audience: "Bodegas, puestos de mercado y negocios que cobran con Yape o Plin",
     metaTitle: "AvisaPago | App que avisa en voz alta cada Yape y Plin",
@@ -464,6 +466,7 @@ export const products: Product[] = [
   {
     slug: "qolque",
     name: "Qolque",
+    logo: "/productos/qolque.png",
     tag: "Producto para finanzas personales",
     audience: "Personas y familias que quieren ordenar su dinero",
     metaTitle: "App de finanzas personales para Perú, en soles | Qolque",
