@@ -8,11 +8,11 @@ import Ejemplos from "../components/Ejemplos";
 import Resenas from "../components/Resenas";
 
 // Página pensada para las búsquedas "diseño web" / "diseño de páginas web"
-// en Lima, Callao y Ventanilla. Mantener la frase exacta en title, H1 y texto.
+// en Lima y Callao. Mantener la frase exacta en title, H1 y texto.
 const PATH = "/diseno-web-lima-callao";
 const TITLE = "Diseño de páginas web en Lima y Callao | Tu Web Accesible";
 const DESCRIPTION =
-  "Diseño web para negocios de Lima y Callao, desde Ventanilla: páginas rápidas en celular, con botón a WhatsApp y listas para Google. El código queda a su nombre.";
+  "Diseño web para negocios de Lima y Callao: páginas rápidas en celular, con botón a WhatsApp y listas para Google. El código queda a su nombre.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -56,8 +56,6 @@ const incluye = [
   },
 ];
 
-const zonas = ["Ventanilla", "Callao", "Los Olivos", "San Martín de Porres", "Comas", "Puente Piedra", "Lima Cercado", "Todo Lima"];
-
 const preguntas = [
   {
     q: "¿Hacen diseño web para negocios pequeños?",
@@ -69,7 +67,7 @@ const preguntas = [
   },
   {
     q: "¿Dónde están ubicados?",
-    a: "Estamos en Ventanilla, Callao, y atendemos negocios de todo Lima y Callao. La conversación, los avances y la entrega se hacen por WhatsApp y videollamada.",
+    a: "Atendemos negocios de todo Lima y Callao. La conversación, los avances y la entrega se hacen por WhatsApp y videollamada.",
   },
   {
     q: "¿Pueden rediseñar una web que ya tengo?",
@@ -102,7 +100,6 @@ const serviceSchema = {
   areaServed: [
     { "@type": "City", name: "Lima" },
     { "@type": "City", name: "Callao" },
-    { "@type": "Place", name: "Ventanilla" },
   ],
 };
 
@@ -122,12 +119,12 @@ export default function DisenoWebPage() {
       <main className="bg-surface dark:bg-surface-dark transition-colors duration-300">
         <section className="pt-28 pb-14 md:pt-36 md:pb-20 px-6">
           <div className="max-w-5xl mx-auto">
-            <span className="block eyebrow text-primary mb-4">Diseño web · Ventanilla, Callao</span>
+            <span className="block eyebrow text-primary mb-4">Diseño web · Lima y Callao</span>
             <h1 className="display-sm text-text dark:text-text-dark mb-6 max-w-3xl">
               Diseño de páginas web en Lima y Callao
             </h1>
             <p className="text-lg md:text-xl text-text-soft dark:text-text-dark-soft leading-relaxed max-w-2xl">
-              Diseñamos páginas web para negocios de Lima y Callao, desde Ventanilla: rápidas en el celular,
+              Diseñamos páginas web para negocios de Lima y Callao: rápidas en el celular,
               con botón directo a WhatsApp y preparadas para que sus clientes le encuentren en Google.
             </p>
             <div className="mt-10">
@@ -216,22 +213,12 @@ export default function DisenoWebPage() {
           <div className="max-w-5xl mx-auto">
             <span className="eyebrow text-primary">Dónde atendemos</span>
             <h2 className="text-2xl font-bold text-text dark:text-text-dark mt-3 mb-4">
-              Diseño web en Ventanilla, Callao y todo Lima
+              Diseño web en todo Lima y Callao
             </h2>
-            <p className="text-text-soft dark:text-text-dark-soft mb-8 max-w-3xl">
-              Estamos en Ventanilla y trabajamos con negocios de todo Lima y Callao. Todo el proceso se hace por
+            <p className="text-text-soft dark:text-text-dark-soft max-w-3xl">
+              Trabajamos con negocios de todo Lima y Callao. Todo el proceso se hace por
               WhatsApp y videollamada, así que no importa en qué distrito esté su negocio.
             </p>
-            <ul className="flex flex-wrap gap-3">
-              {zonas.map((z) => (
-                <li
-                  key={z}
-                  className="rounded-full border border-border dark:border-border-dark px-4 py-2 text-sm font-semibold text-text dark:text-text-dark"
-                >
-                  {z}
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
