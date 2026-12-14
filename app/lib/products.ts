@@ -82,16 +82,17 @@ export const products: Product[] = [
   },
   {
     slug: "tallersmart",
-    name: "TallerSmart",
+    name: "MecaSoft",
+    logo: "/productos/mecasoft.png",
     tag: "Producto para talleres",
     audience: "Talleres mecánicos y de autogas",
-    metaTitle: "Software para talleres mecánicos y autogas | TallerSmart",
+    metaTitle: "Software para talleres mecánicos y autogas | MecaSoft",
     metaDescription:
       "Software para talleres mecánicos y de autogas en Perú: checklist de ingreso, órdenes de trabajo, caja con Yape y Plin, inventario de repuestos y reportes.",
     description:
       "Su taller, bajo control total: recepción, órdenes de trabajo, caja, inventario, rendimiento de mecánicos y reportes en un solo sistema, accesible desde cualquier dispositivo.",
     origin: [
-      "TallerSmart nació como el ERP a medida de Autogas HyM, un taller de conversión y servicio de autogas vehicular. Hoy es un producto propio, listo para cualquier taller mecánico o de autogas que quiera dejar atrás el cuaderno y el Excel.",
+      "MecaSoft nació como el ERP a medida de Autogas HyM, un taller de conversión y servicio de autogas vehicular. Hoy es un producto propio, listo para cualquier taller mecánico o de autogas que quiera dejar atrás el cuaderno y el Excel.",
       "El mismo sistema funciona en la recepción del taller y en el celular del mecánico que actualiza el estado de una reparación mientras trabaja, sin duplicar información entre ambos.",
     ],
     features: [
@@ -105,7 +106,7 @@ export const products: Product[] = [
     secciones: [
       {
         eyebrow: "En la práctica",
-        titulo: "Un vehículo en su taller con TallerSmart",
+        titulo: "Un vehículo en su taller con MecaSoft",
         parrafos: [
           "Llega el vehículo: en recepción se registran el cliente, la placa y el checklist de ingreso (kilometraje, combustible, daños previos y la firma del cliente) en pocos minutos, desde la tablet o el celular. Si la placa ya vino antes, su historial de servicios aparece en segundos.",
           "La orden de trabajo pasa al mecánico, que anota el diagnóstico, los repuestos y la mano de obra desde su celular y la mueve de pendiente a en proceso y a listo. Cada repuesto que sale del almacén queda en esa orden, así no se queda sin cobrar.",
@@ -115,7 +116,7 @@ export const products: Product[] = [
     ],
     demoUrl: "https://tallersmart-landing.vercel.app",
     faqs: [
-      { q: "¿Qué es TallerSmart?", a: "Es un software para talleres mecánicos y de autogas en Perú que junta en un solo sistema la recepción del vehículo, las órdenes de trabajo, la caja, el inventario de repuestos, el rendimiento de cada mecánico y los reportes del día." },
+      { q: "¿Qué es MecaSoft?", a: "Es un software para talleres mecánicos y de autogas en Perú que junta en un solo sistema la recepción del vehículo, las órdenes de trabajo, la caja, el inventario de repuestos, el rendimiento de cada mecánico y los reportes del día." },
       { q: "¿Cómo se registra un vehículo al ingresar?", a: "Con un checklist digital desde una tablet o el celular, en el mismo patio: kilometraje, nivel de combustible, daños previos y la firma del cliente. Así queda constancia del estado en que llegó el vehículo y se evitan discusiones al entregarlo." },
       { q: "¿Puedo ver el historial de un vehículo por su placa?", a: "Sí. Cada placa guarda su historial de órdenes de trabajo, diagnósticos y repuestos usados, para saber qué se le hizo antes y cuándo." },
       { q: "¿Cómo sabe la recepción cómo va cada reparación?", a: "El mecánico actualiza el estado de la orden de trabajo desde su celular (pendiente, en proceso o listo), y la recepción y la caja lo ven al instante, sin llamadas ni idas al patio para preguntar." },

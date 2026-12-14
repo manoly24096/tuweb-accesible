@@ -72,7 +72,7 @@ Products the agency built as bespoke client work and later turned into standalon
 | Product | Slug | For |
 |---|---|---|
 | RestaurantSmart | `restaurantsmart` | Restaurants |
-| TallerSmart | `tallersmart` | Auto/autogas repair shops |
+| MecaSoft (antes TallerSmart) | `tallersmart` | Auto/autogas repair shops |
 | CopilotoSmart | `copilotosmart` | Independent rideshare drivers |
 | BarberiaSmart | `barberiasmart` | Barbershops |
 | ControlWash | `controlwash` (old `/software/aquashine` 301-redirects here) | Car wash / lavaderos de autos |
