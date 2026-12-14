@@ -20,6 +20,8 @@ export type Product = {
   secciones?: { eyebrow: string; titulo: string; parrafos: string[] }[];
   // Opcional: ícono cuadrado del producto en /public (PNG de 256 px), junto al nombre en la tarjeta y la ficha.
   logo?: string;
+  // Opcional: el nombre con su letra de marca, en SVG para fondo claro y para fondo oscuro.
+  logoNombre?: { claro: string; oscuro: string; ancho: number; alto: number };
 };
 
 export const products: Product[] = [
@@ -368,6 +370,7 @@ export const products: Product[] = [
     slug: "bodegasmart",
     name: "BodegaSmart",
     logo: "/productos/bodegasmart.png",
+    logoNombre: { claro: "/productos/bodegasmart-nombre-claro.svg", oscuro: "/productos/bodegasmart-nombre-oscuro.svg", ancho: 640, alto: 99 },
     tag: "Producto para bodegas",
     audience: "Bodegas y tiendas de barrio",
     metaTitle: "Sistema para bodegas: ventas e inventario | BodegaSmart",

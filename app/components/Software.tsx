@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { products } from "../lib/products";
 import CtaWhatsApp from "./CtaWhatsApp";
+import NombreProducto from "./NombreProducto";
 
 const easeOut = [0.16, 1, 0.3, 1] as const;
 
@@ -65,7 +66,7 @@ export default function Software() {
                 )}
                 {/* El enlace cubre toda la tarjeta (after:inset-0); el de la demo queda encima con z-10. */}
                 <Link href={`/software/${product.slug}`} className="after:absolute after:inset-0 after:rounded-2xl">
-                  {product.name}
+                  <NombreProducto product={product} className="h-7" />
                 </Link>
               </h3>
               <p className="text-text-soft dark:text-text-dark-soft leading-relaxed mb-6 max-w-[62ch]">{product.description}</p>

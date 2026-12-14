@@ -6,6 +6,7 @@ import Navbar from "../../components/Navbar";
 import WhatsAppIcon from "../../components/WhatsAppIcon";
 import Footer from "../../components/Footer";
 import { products, getProductBySlug } from "../../lib/products";
+import NombreProducto from "../../components/NombreProducto";
 import { getPostBySlug } from "../../lib/posts";
 import { socialMeta, breadcrumbSchema, ORGANIZATION } from "../../lib/seo";
 
@@ -113,7 +114,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               {product.logo ? (
                 <span className="flex items-center gap-4">
                   <Image src={product.logo} alt="" width={64} height={64} priority className="shrink-0 rounded-2xl" />
-                  {product.name}
+                  <NombreProducto product={product} className="h-11 md:h-14" priority />
                 </span>
               ) : (
                 product.name
