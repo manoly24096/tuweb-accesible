@@ -130,6 +130,7 @@ export const products: Product[] = [
   {
     slug: "copilotosmart",
     name: "CopilotoSmart",
+    logo: "/productos/copilotosmart.png",
     tag: "Producto para conductores",
     audience: "Conductores independientes",
     metaTitle: "App para conductores de InDriver y Uber | CopilotoSmart",
@@ -175,6 +176,7 @@ export const products: Product[] = [
   {
     slug: "barberiasmart",
     name: "BarberiaSmart",
+    logo: "/productos/barberiasmart.png",
     tag: "Producto para barberías",
     audience: "Barberías",
     metaTitle: "Sistema y software para barberías en Perú | BarberiaSmart",
