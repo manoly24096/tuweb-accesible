@@ -4,6 +4,8 @@ import { socialMeta, breadcrumbSchema, ORGANIZATION, SITE_URL } from "../lib/seo
 import Navbar from "../components/Navbar";
 import WhatsAppIcon from "../components/WhatsAppIcon";
 import Footer from "../components/Footer";
+import Ejemplos from "../components/Ejemplos";
+import Resenas from "../components/Resenas";
 
 // Página pensada para las búsquedas "diseño web" / "diseño de páginas web"
 // en Lima, Callao y Ventanilla. Mantener la frase exacta en title, H1 y texto.
@@ -133,6 +135,7 @@ export default function DisenoWebPage() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-ubicacion="diseno-web-inicio"
                 className="press inline-flex items-center justify-center gap-2.5 min-h-12 px-6 rounded-2xl bg-wa text-wa-ink font-bold hover:bg-wa-hi shadow-lg shadow-wa/25"
               >
                 <WhatsAppIcon />
@@ -159,10 +162,27 @@ export default function DisenoWebPage() {
                 </div>
               ))}
             </div>
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-ubicacion="diseno-web-incluye"
+                className="press inline-flex items-center justify-center gap-2.5 min-h-12 px-6 rounded-2xl bg-wa text-wa-ink font-bold hover:bg-wa-hi shadow-lg shadow-wa/25"
+              >
+                <WhatsAppIcon />
+                Quiero una web así
+              </a>
+              <span className="text-sm text-text-soft dark:text-text-dark-soft">
+                Le respondemos por WhatsApp y le enviamos una propuesta sin compromiso.
+              </span>
+            </div>
           </div>
         </section>
 
-        <section className="py-20 px-6">
+        <Ejemplos />
+
+        <section className="py-20 px-6 bg-surface-alt dark:bg-surface-alt-dark">
           <div className="max-w-5xl mx-auto [&>*]:max-w-3xl">
             <span className="eyebrow text-primary">Diseño y desarrollo</span>
             <h2 className="text-2xl font-bold text-text dark:text-text-dark mt-3 mb-6">
@@ -189,6 +209,8 @@ export default function DisenoWebPage() {
             </div>
           </div>
         </section>
+
+        <Resenas />
 
         <section className="py-20 px-6 bg-surface-alt dark:bg-surface-alt-dark">
           <div className="max-w-5xl mx-auto">
@@ -248,6 +270,7 @@ export default function DisenoWebPage() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-ubicacion="diseno-web-final"
               className="press inline-flex items-center justify-center gap-2.5 min-h-12 px-6 rounded-2xl bg-wa text-wa-ink font-bold hover:bg-wa-hi shadow-lg shadow-wa/25"
             >
               <WhatsAppIcon />
