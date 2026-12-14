@@ -92,7 +92,7 @@ export const products: Product[] = [
     description:
       "Su taller, bajo control total: recepción, órdenes de trabajo, caja, inventario, rendimiento de mecánicos y reportes en un solo sistema, accesible desde cualquier dispositivo.",
     origin: [
-      "MecaSoft nació como el ERP a medida de Autogas HyM, un taller de conversión y servicio de autogas vehicular. Hoy es un producto propio, listo para cualquier taller mecánico o de autogas que quiera dejar atrás el cuaderno y el Excel.",
+      "MecaSoft es un producto propio, listo para cualquier taller mecánico o de autogas que quiera dejar atrás el cuaderno y el Excel.",
       "El mismo sistema funciona en la recepción del taller y en el celular del mecánico que actualiza el estado de una reparación mientras trabaja, sin duplicar información entre ambos.",
     ],
     features: [
