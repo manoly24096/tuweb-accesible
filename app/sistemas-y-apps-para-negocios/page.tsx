@@ -47,7 +47,7 @@ const incluye = [
   {
     name: "Aplicación móvil",
     detail:
-      "El mismo sistema funciona en la web, en Android y en iPhone, para que usted y su equipo lo usen desde el celular.",
+      "El mismo sistema funciona en la web y como app para Android (próximamente para iPhone), para que usted y su equipo lo usen desde el celular.",
   },
   {
     name: "Reportes del negocio",
@@ -67,7 +67,7 @@ const preguntas = [
   },
   {
     q: "¿El sistema funciona en el celular?",
-    a: "Sí. Funciona en la computadora, la tablet y el celular, en Android y iPhone, con los mismos datos en todos.",
+    a: "Sí. Funciona en la computadora, la tablet y el celular, con los mismos datos en todos. La app es para Android; la versión para iPhone llega próximamente.",
   },
   {
     q: "¿Atienden negocios fuera de Lima y Callao?",
