@@ -12,7 +12,7 @@ import Resenas from "../components/Resenas";
 const PATH = "/sistema-de-ventas-lima-callao";
 const TITLE = "Sistema de ventas y punto de venta en Lima y Callao | Tu Web Accesible";
 const DESCRIPTION =
-  "Sistema de ventas y punto de venta para bodegas y negocios de Lima y Callao: cobre con la cámara del celular, controle su inventario y vea su ganancia real, aunque se caiga el internet.";
+  "Sistema de ventas y punto de venta para bodegas y negocios de Lima y Callao: cobre con la cámara del celular, en efectivo, Yape o Plin, controle su inventario y vea su ganancia real.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -27,7 +27,7 @@ const incluye = [
   {
     name: "Cobro en 2 o 3 toques",
     detail:
-      "La cámara del celular funciona como escáner de código de barras. No necesita comprar una lectora ni una computadora.",
+      "La cámara del celular funciona como escáner de código de barras, y puede cobrar en efectivo, Yape o Plin. No necesita comprar una lectora.",
   },
   {
     name: "Cada vendedora con su celular",
@@ -64,6 +64,14 @@ const preguntas = [
   {
     q: "¿Necesito una lectora de códigos de barras o una computadora?",
     a: "No. La cámara del celular funciona como escáner, y cada vendedora cobra desde su propio celular.",
+  },
+  {
+    q: "¿Funciona en el celular o en la computadora?",
+    a: "En los dos. Funciona en la web, desde el navegador del celular o de la computadora, y si lo prefiere también se lo podemos entregar como app para Android.",
+  },
+  {
+    q: "¿Puedo cobrar con Yape y Plin?",
+    a: "Sí. Puede registrar cobros en efectivo, Yape y Plin, y verlos separados en el cierre de turno.",
   },
   {
     q: "¿Qué pasa si se cae el internet?",
