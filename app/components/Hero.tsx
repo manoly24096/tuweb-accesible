@@ -17,7 +17,7 @@ export default function Hero() {
       <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center">
         <div>
           <h1 className="display text-text dark:text-text-dark max-w-[16ch]">
-            <span className="sr-only">Desarrollo web y software a medida en Perú — </span>
+            <span className="sr-only">Diseño y desarrollo web en Lima y Callao — </span>
             Webs y sistemas para que su negocio venda más
           </h1>
 

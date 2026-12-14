@@ -39,7 +39,7 @@ const servicios: Servicio[] = [
       "Dominio, conexión segura (HTTPS) y publicación listos",
     ],
     ideal: "Negocios que necesitan una web propia que cargue rápido y se encuentre en Google.",
-    link: { label: "Qué debe tener la página web de su negocio", href: "/blog/pagina-web-para-su-negocio" },
+    link: { label: "Diseño de páginas web en Lima y Callao", href: "/diseno-web-lima-callao" },
   },
   {
     name: "Aplicaciones móviles",
