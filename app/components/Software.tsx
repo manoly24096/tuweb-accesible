@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { products } from "../lib/products";
 import CtaWhatsApp from "./CtaWhatsApp";
@@ -58,7 +59,10 @@ export default function Software() {
                 </a>
                 )}
               </div>
-              <h3 className="text-2xl font-bold text-text dark:text-text-dark mb-3 tracking-tight [overflow-wrap:anywhere] group-hover:text-primary transition-colors">
+              <h3 className="flex items-center gap-3 text-2xl font-bold text-text dark:text-text-dark mb-3 tracking-tight [overflow-wrap:anywhere] group-hover:text-primary transition-colors">
+                {product.logo && (
+                  <Image src={product.logo} alt="" width={40} height={40} className="shrink-0 rounded-[10px]" />
+                )}
                 {/* El enlace cubre toda la tarjeta (after:inset-0); el de la demo queda encima con z-10. */}
                 <Link href={`/software/${product.slug}`} className="after:absolute after:inset-0 after:rounded-2xl">
                   {product.name}

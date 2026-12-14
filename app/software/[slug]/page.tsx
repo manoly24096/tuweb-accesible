@@ -110,7 +110,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               {product.tag}
             </span>
             <h1 className="display-sm text-text dark:text-text-dark mb-6 max-w-3xl">
-              {product.name}
+              {product.logo ? (
+                <span className="flex items-center gap-4">
+                  <Image src={product.logo} alt="" width={64} height={64} priority className="shrink-0 rounded-2xl" />
+                  {product.name}
+                </span>
+              ) : (
+                product.name
+              )}
               {/* La búsqueda que la ficha quiere ganar va dentro del H1, en tamaño secundario. */}
               <span className="block text-2xl md:text-3xl font-semibold tracking-tight text-text-soft dark:text-text-dark-soft mt-3">
                 {H1_RUBRO[product.slug] ?? product.tag}

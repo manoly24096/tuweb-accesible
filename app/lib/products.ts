@@ -18,6 +18,8 @@ export type Product = {
   guide?: string;
   // Opcional: secciones de texto propias de la ficha (H2 + párrafos), después de "Origen".
   secciones?: { eyebrow: string; titulo: string; parrafos: string[] }[];
+  // Opcional: ícono cuadrado del producto en /public (PNG de 256 px), junto al nombre en la tarjeta y la ficha.
+  logo?: string;
 };
 
 export const products: Product[] = [
@@ -365,6 +367,7 @@ export const products: Product[] = [
   {
     slug: "bodegasmart",
     name: "BodegaSmart",
+    logo: "/productos/bodegasmart.png",
     tag: "Producto para bodegas",
     audience: "Bodegas y tiendas de barrio",
     metaTitle: "Sistema para bodegas: ventas e inventario | BodegaSmart",
