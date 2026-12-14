@@ -15,7 +15,7 @@ declare global {
 export default function WhatsAppTracker() {
   useEffect(() => {
     function onClick(e: MouseEvent) {
-      const link = (e.target as Element | null)?.closest?.('a[href="/whatsapp"]');
+      const link = (e.target as Element | null)?.closest?.('a[href="/whatsapp"], a[href^="/whatsapp?"]');
       if (!link) return;
       const ubicacion =
         (link as HTMLElement).dataset.ubicacion ||

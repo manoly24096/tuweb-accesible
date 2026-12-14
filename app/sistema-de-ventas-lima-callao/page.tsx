@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   ...socialMeta({ title: TITLE, description: DESCRIPTION, path: PATH }),
 };
 
-const whatsappUrl = "/whatsapp";
+const whatsappUrl = "/whatsapp?tema=ventas";
 
 const incluye = [
   {

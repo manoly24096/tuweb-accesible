@@ -47,6 +47,14 @@ export async function generateMetadata({
   };
 }
 
+// Página de búsqueda local que amplía la ficha (enlace interno para SEO).
+const PAGINA_LOCAL: Record<string, { href: string; label: string }> = {
+  bodegasmart: {
+    href: "/sistema-de-ventas-lima-callao",
+    label: "Sistema de ventas para bodegas y negocios en Lima y Callao",
+  },
+};
+
 const whatsappUrl =
   "/whatsapp";
 
@@ -86,6 +94,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   const others = products.filter((p) => p.slug !== product.slug);
   const guide = product.guide ? getPostBySlug(product.guide) : undefined;
+  const local = PAGINA_LOCAL[product.slug];
 
   return (
     <>
@@ -229,7 +238,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        {(product.faqs?.length || guide) && (
+        {(product.faqs?.length || guide || local) && (
           <section className="py-20 px-6 bg-surface-alt dark:bg-surface-alt-dark">
             <div className="max-w-5xl mx-auto [&>*]:max-w-3xl">
               {product.faqs && product.faqs.length > 0 && (
@@ -262,12 +271,20 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   </Link>
                 </p>
               )}
+              {local && (
+                <p className="text-text-soft dark:text-text-dark-soft mt-4">
+                  Más información:{" "}
+                  <Link href={local.href} className="text-primary font-semibold hover:underline">
+                    {local.label}
+                  </Link>
+                </p>
+              )}
             </div>
           </section>
         )}
 
         {/* Alterna el fondo con la sección anterior (FAQ en gris, o Módulos en blanco). */}
-        <section className={`py-20 px-6 ${product.faqs?.length || guide ? "" : "bg-surface-alt dark:bg-surface-alt-dark"}`}>
+        <section className={`py-20 px-6 ${product.faqs?.length || guide || local ? "" : "bg-surface-alt dark:bg-surface-alt-dark"}`}>
           <div className="max-w-5xl mx-auto">
             <span className="eyebrow text-primary">Otros productos</span>
             <h2 className="text-2xl font-bold text-text dark:text-text-dark mt-3 mb-10">
