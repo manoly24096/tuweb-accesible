@@ -10,14 +10,44 @@ const easeOut = [0.16, 1, 0.3, 1] as const;
 // Portadas en public/ejemplos/<slug>.jpg con el logo y la letra de cada programa (sin marcas de clientes).
 const slugs = ["restaurantsmart", "tallersmart", "barberiasmart", "controlwash"];
 
-// Webs hechas para clientes, con su permiso. Son negocios reales: aquí nunca se presentan como demo.
-const websClientes = [
+// Trabajos hechos para clientes, con su permiso. Son negocios reales: aquí nunca se presentan como demo.
+// Las apps de clientes van sin enlace para entrar (solo capturas y una descripción).
+type TrabajoCliente = {
+  nombre: string;
+  tipo: "web" | "app";
+  rubro: string;
+  lugar?: string;
+  texto: string;
+  url?: string;
+  captura?: { src: string; alt: string };
+  producto: string;
+};
+
+const trabajosClientes: TrabajoCliente[] = [
   {
     nombre: "Adaris Joyería",
+    tipo: "web",
     rubro: "Charms y pulseras · vende por TikTok",
     texto: "Su tienda virtual: catálogo por código, carrito y pago con Yape o Plin. Los pedidos que se hacen ahí son compras reales.",
     url: "https://adaris-joyeria.vercel.app/",
     producto: "/software/tienda-online",
+  },
+  {
+    // NOMBRE POR CONFIRMAR con Manu (¿Taller HS Autogas o Taller Autogas H&M?).
+    nombre: "Taller HS Autogas",
+    tipo: "app",
+    rubro: "Taller mecánico",
+    lugar: "Canta Callao, Callao",
+    texto: "El sistema que usa el taller todos los días, hecho a su medida. De este trabajo nació MecaSoft.",
+    producto: "/software/tallersmart",
+  },
+  {
+    nombre: "Buro Restaurant",
+    tipo: "app",
+    rubro: "Restaurante",
+    // lugar: por confirmar con Manu.
+    texto: "El sistema que usa el restaurante todos los días, hecho a su medida. De este trabajo nació RestaurantSmart.",
+    producto: "/software/restaurantsmart",
   },
 ];
 
@@ -72,39 +102,59 @@ export default function Ejemplos() {
           ))}
         </div>
 
-        {/* Webs creadas para clientes: negocios reales, no demos. Los pedidos que se hacen ahí son de verdad. */}
+        {/* Trabajos para clientes: negocios reales, no demos. */}
         <div className="mt-16">
-          <h3 className="text-2xl font-bold text-text dark:text-text-dark tracking-tight">Webs creadas para clientes</h3>
+          <h3 className="text-2xl font-bold text-text dark:text-text-dark tracking-tight">Hechos para clientes</h3>
           <p className="text-text-soft dark:text-text-dark-soft mt-3 max-w-2xl leading-relaxed">
-            Tiendas y páginas que hicimos para negocios reales y que hoy venden con ellas. No son demos: si quiere probar, use las demos de arriba.
+            Webs y sistemas que hicimos para negocios reales y que hoy trabajan con ellos. No son demos: si quiere probar, use las demos de arriba.
           </p>
-          <div className="grid md:grid-cols-2 gap-6 mt-8">
-            {websClientes.map((w) => (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+            {trabajosClientes.map((w) => (
               <article
-                key={w.url}
-                className="bg-surface-alt dark:bg-surface-alt-dark rounded-2xl border border-border dark:border-border-dark card-shadow p-7 flex flex-col"
+                key={w.nombre}
+                className="bg-surface-alt dark:bg-surface-alt-dark rounded-2xl border border-border dark:border-border-dark card-shadow overflow-hidden flex flex-col"
               >
-                <span className="self-start text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
-                  Web de cliente · tienda real
-                </span>
-                <h4 className="text-2xl font-bold text-text dark:text-text-dark mt-5 mb-2 tracking-tight">{w.nombre}</h4>
-                <p className="text-sm font-semibold text-text-soft dark:text-text-dark-soft">{w.rubro}</p>
-                <p className="text-text-soft dark:text-text-dark-soft leading-relaxed mt-3 mb-6">{w.texto}</p>
-                <div className="grid grid-cols-2 gap-3 mt-auto">
-                  <a
-                    href={w.url}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    className="press inline-flex items-center justify-center gap-1.5 min-h-12 px-4 rounded-xl border border-border dark:border-border-dark text-text dark:text-text-dark font-semibold text-sm hover:bg-surface dark:hover:bg-surface-dark"
-                  >
-                    Visitar la tienda <span aria-hidden>↗</span>
-                  </a>
-                  <Link
-                    href={w.producto}
-                    className="press inline-flex items-center justify-center gap-1.5 min-h-12 px-4 rounded-xl bg-primary text-white dark:text-surface-dark font-semibold text-sm hover:opacity-90"
-                  >
-                    Quiero una así <span aria-hidden>→</span>
-                  </Link>
+                <div className="relative aspect-[16/10] border-b border-border dark:border-border-dark bg-surface dark:bg-surface-dark">
+                  {w.captura ? (
+                    <Image src={w.captura.src} alt={w.captura.alt} fill sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw" className="object-cover object-top" />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center text-sm font-semibold text-text-faint dark:text-text-dark-faint">
+                      Captura pendiente
+                    </div>
+                  )}
+                </div>
+                <div className="p-7 flex flex-col flex-1">
+                  <span className="self-start text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
+                    {w.tipo === "web" ? "Web de cliente · tienda real" : "App de cliente · uso interno"}
+                  </span>
+                  <h4 className="text-2xl font-bold text-text dark:text-text-dark mt-5 mb-2 tracking-tight">{w.nombre}</h4>
+                  <p className="text-sm font-semibold text-text-soft dark:text-text-dark-soft">
+                    {w.rubro}
+                    {w.lugar ? ` · ${w.lugar}` : ""}
+                  </p>
+                  <p className="text-text-soft dark:text-text-dark-soft leading-relaxed mt-3 mb-6">{w.texto}</p>
+                  <div className="grid grid-cols-2 gap-3 mt-auto">
+                    {w.url ? (
+                      <a
+                        href={w.url}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                        className="press inline-flex items-center justify-center gap-1.5 min-h-12 px-4 rounded-xl border border-border dark:border-border-dark text-text dark:text-text-dark font-semibold text-sm hover:bg-surface dark:hover:bg-surface-dark"
+                      >
+                        Visitar la tienda <span aria-hidden>↗</span>
+                      </a>
+                    ) : (
+                      <span className="inline-flex items-center justify-center min-h-12 px-4 rounded-xl border border-dashed border-border dark:border-border-dark text-text-faint dark:text-text-dark-faint font-semibold text-sm text-center">
+                        App privada del cliente
+                      </span>
+                    )}
+                    <Link
+                      href={w.producto}
+                      className="press inline-flex items-center justify-center gap-1.5 min-h-12 px-4 rounded-xl bg-primary text-white dark:text-surface-dark font-semibold text-sm hover:opacity-90"
+                    >
+                      Quiero uno así <span aria-hidden>→</span>
+                    </Link>
+                  </div>
                 </div>
               </article>
             ))}
