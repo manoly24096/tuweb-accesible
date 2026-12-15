@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,6 +10,9 @@ import { products, getProductBySlug } from "../../lib/products";
 import NombreProducto from "../../components/NombreProducto";
 import { getPostBySlug } from "../../lib/posts";
 import { socialMeta, breadcrumbSchema, ORGANIZATION } from "../../lib/seo";
+import { fichas } from "../../lib/fichas";
+import Mockup from "../../components/Mockup";
+import Resenas from "../../components/Resenas";
 
 // Complemento del H1 de cada ficha: la búsqueda del rubro, en palabras del cliente.
 const H1_RUBRO: Record<string, string> = {
@@ -98,6 +102,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const others = products.filter((p) => p.slug !== product.slug);
   const guide = product.guide ? getPostBySlug(product.guide) : undefined;
   const local = PAGINA_LOCAL[product.slug];
+  const ficha = fichas[product.slug];
+  const rubro = H1_RUBRO[product.slug] ?? product.tag;
+  // La palabra clave del H1 va en el color de marca (color sólido, nunca degradado).
+  const corte = ficha?.clave ? rubro.indexOf(ficha.clave) : -1;
+  const acentoVars = ficha
+    ? ({ "--acento": ficha.acento.claro, "--acento-osc": ficha.acento.oscuro } as CSSProperties)
+    : undefined;
+  const acento = "text-(--acento) dark:text-(--acento-osc)";
+  const [primera, ...restoSecciones] = product.secciones ?? [];
 
   return (
     <>
@@ -106,140 +119,168 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         dangerouslySetInnerHTML={{ __html: JSON.stringify([schema, breadcrumbs, ...(faqSchema ? [faqSchema] : [])]) }}
       />
       <Navbar />
-      <main className="bg-surface dark:bg-surface-dark transition-colors duration-300">
-        <section className="pt-28 pb-14 md:pt-36 md:pb-20 px-6">
-          <div className="max-w-5xl mx-auto">
-            <span className="block eyebrow text-primary mb-4">
-              {product.tag}
-            </span>
-            <h1 className="display-sm text-text dark:text-text-dark mb-6 max-w-3xl">
-              {product.logo ? (
-                <span className="flex items-center gap-4">
-                  <Image src={product.logo} alt="" width={64} height={64} priority className="shrink-0 rounded-2xl" />
-                  <NombreProducto product={product} className="h-11 md:h-14 min-w-0 max-w-full object-contain object-left" priority />
-                </span>
-              ) : (
-                product.name
-              )}
-              {/* La búsqueda que la ficha quiere ganar va dentro del H1, en tamaño secundario. */}
-              <span className="block text-2xl md:text-3xl font-semibold tracking-tight text-text-soft dark:text-text-dark-soft mt-3">
-                {H1_RUBRO[product.slug] ?? product.tag}
+      <main style={acentoVars} className="bg-surface dark:bg-surface-dark transition-colors duration-300">
+        {/* 1. Portada: qué es, para quién y la pantalla de ejemplo al lado. */}
+        <section className="pt-28 pb-16 md:pt-36 md:pb-24 px-6">
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-16 items-center">
+            <div className="min-w-0">
+              <span
+                className="inline-flex items-center gap-2 rounded-full border border-border dark:border-border-dark bg-surface-alt dark:bg-surface-alt-dark px-4 py-1.5 eyebrow text-text dark:text-text-dark mb-6"
+              >
+                <span aria-hidden className="w-2 h-2 rounded-full bg-(--acento) dark:bg-(--acento-osc)" />
+                {product.tag}
               </span>
-            </h1>
-            <p className="text-lg md:text-xl text-text-soft dark:text-text-dark-soft leading-relaxed max-w-2xl">
-              {product.description}
-            </p>
-            {/* Un solo botón fuerte: Google Play si la app está publicada; si no, WhatsApp con la demo como secundaria. */}
-            {product.playStoreUrl ? (
-            <>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 mt-10">
-              {/* Insignia oficial de Google Play (guía de marca: sin modificar, enlazada a la ficha). */}
-              <a
-                href={product.playStoreUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="press inline-flex items-center justify-center self-start rounded-xl"
-              >
-                <Image
-                  src="/google-play-badge.png"
-                  alt="Descargar en Google Play"
-                  width={646}
-                  height={250}
-                  className="h-16 w-auto -my-2"
-                  priority
-                />
-              </a>
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="press inline-flex items-center justify-center self-start sm:self-auto gap-2 min-h-12 px-6 rounded-2xl font-semibold text-text dark:text-text-dark border border-border dark:border-border-dark hover:bg-surface-alt dark:hover:bg-surface-alt-dark"
-              >
-                <WhatsAppIcon />
-                Consultas por WhatsApp
-              </a>
-            </div>
-            {product.demoUrl && (
-              <a
-                href={product.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 min-h-12 mt-3 text-primary font-semibold underline-offset-4 hover:underline rounded-lg"
-              >
-                Ver la página de {product.name} <span aria-hidden>↗</span>
-              </a>
-            )}
-            </>
-            ) : (
-            <div className="flex flex-col sm:flex-row gap-3 mt-10">
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="press inline-flex items-center justify-center gap-2.5 min-h-12 px-6 rounded-2xl bg-wa text-wa-ink font-bold hover:bg-wa-hi shadow-lg shadow-wa/25"
-              >
-                <WhatsAppIcon />
-                Pedir una demo por WhatsApp
-              </a>
-              {product.demoUrl && (
-              <a
-                href={product.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="press inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-2xl font-semibold text-text dark:text-text-dark border border-border dark:border-border-dark hover:bg-surface-alt dark:hover:bg-surface-alt-dark"
-              >
-                Ver la demo en vivo <span aria-hidden>↗</span>
-              </a>
+              <h1 className="display-sm text-text dark:text-text-dark mb-6">
+                {product.logo ? (
+                  <span className="flex items-center gap-4">
+                    <Image src={product.logo} alt="" width={64} height={64} priority className="shrink-0 rounded-2xl" />
+                    <NombreProducto product={product} className="h-11 md:h-14 min-w-0 max-w-full object-contain object-left" priority />
+                  </span>
+                ) : (
+                  product.name
+                )}
+                {/* La búsqueda que la ficha quiere ganar va dentro del H1, con su palabra clave en color. */}
+                <span className="block text-2xl md:text-[2.1rem] leading-tight font-bold tracking-tight text-text dark:text-text-dark mt-4">
+                  {corte >= 0 && ficha ? (
+                    <>
+                      {rubro.slice(0, corte)}
+                      <span className={acento}>{ficha.clave}</span>
+                      {rubro.slice(corte + ficha.clave.length)}
+                    </>
+                  ) : (
+                    rubro
+                  )}
+                </span>
+              </h1>
+              <p className="text-lg md:text-xl text-text-soft dark:text-text-dark-soft leading-relaxed max-w-2xl">
+                {product.description}
+              </p>
+              {/* Un solo botón fuerte: Google Play si la app está publicada; si no, WhatsApp con la demo como secundaria. */}
+              {product.playStoreUrl ? (
+                <>
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-4 mt-10">
+                    {/* Insignia oficial de Google Play (guía de marca: sin modificar, enlazada a la ficha). */}
+                    <a
+                      href={product.playStoreUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="press inline-flex items-center justify-center self-start rounded-xl"
+                    >
+                      <Image
+                        src="/google-play-badge.png"
+                        alt="Descargar en Google Play"
+                        width={646}
+                        height={250}
+                        className="h-16 w-auto -my-2"
+                        priority
+                      />
+                    </a>
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="press inline-flex items-center justify-center self-start sm:self-auto gap-2 min-h-12 px-6 rounded-2xl font-semibold text-text dark:text-text-dark border border-border dark:border-border-dark hover:bg-surface-alt dark:hover:bg-surface-alt-dark"
+                    >
+                      <WhatsAppIcon />
+                      Consultas por WhatsApp
+                    </a>
+                  </div>
+                  {product.demoUrl && (
+                    <a
+                      href={product.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 min-h-12 mt-3 text-primary font-semibold underline-offset-4 hover:underline rounded-lg"
+                    >
+                      Ver la página de {product.name} <span aria-hidden>↗</span>
+                    </a>
+                  )}
+                </>
+              ) : (
+                <div className="flex flex-col sm:flex-row gap-3 mt-10">
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="press inline-flex items-center justify-center gap-2.5 min-h-12 px-6 rounded-2xl bg-wa text-wa-ink font-bold hover:bg-wa-hi shadow-lg shadow-wa/25"
+                  >
+                    <WhatsAppIcon />
+                    Pedir una demo por WhatsApp
+                  </a>
+                  {product.demoUrl && (
+                    <a
+                      href={product.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="press inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-2xl font-semibold text-text dark:text-text-dark border border-border dark:border-border-dark hover:bg-surface-alt dark:hover:bg-surface-alt-dark"
+                    >
+                      Ver la demo en vivo <span aria-hidden>↗</span>
+                    </a>
+                  )}
+                </div>
               )}
             </div>
-            )}
+            {ficha && <Mockup mockup={ficha.mockup} />}
           </div>
         </section>
 
-        <section className="py-20 px-6 bg-surface-alt dark:bg-surface-alt-dark">
-          <div className="max-w-5xl mx-auto [&>*]:max-w-3xl">
-            <span className="eyebrow text-primary">Origen</span>
-            <h2 className="text-2xl font-bold text-text dark:text-text-dark mt-3 mb-6">
-              De un negocio real a un producto
-            </h2>
-            <div className="space-y-5">
-              {product.origin.map((p, i) => (
-                <p key={i} className="text-text-soft dark:text-text-dark-soft leading-relaxed text-lg">
-                  {p}
-                </p>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {product.secciones?.map((s, si) => (
-          <section key={s.titulo} className={`py-20 px-6 ${si > 0 ? "border-t border-border dark:border-border-dark" : ""}`}>
-            <div className="max-w-5xl mx-auto [&>*]:max-w-3xl">
-              <span className="eyebrow text-primary">{s.eyebrow}</span>
-              <h2 className="text-2xl font-bold text-text dark:text-text-dark mt-3 mb-6">{s.titulo}</h2>
-              <div className="space-y-5">
-                {s.parrafos.map((p, i) => (
-                  <p key={i} className="text-text-soft dark:text-text-dark-soft leading-relaxed text-lg">
-                    {p}
-                  </p>
+        {/* 2. El problema, en las palabras del dueño del negocio. */}
+        {ficha && (
+          <section className="py-20 md:py-24 px-6 bg-surface-alt dark:bg-surface-alt-dark">
+            <div className="max-w-6xl mx-auto">
+              <span className={`eyebrow ${acento}`}>El problema</span>
+              <h2 className="display-sm text-text dark:text-text-dark mt-3 mb-12 max-w-3xl">{ficha.problema.titulo}</h2>
+              <div className="grid md:grid-cols-3 gap-5">
+                {ficha.problema.items.map((it) => (
+                  <div
+                    key={it.frase}
+                    className="rounded-2xl border border-border dark:border-border-dark bg-surface dark:bg-surface-dark p-7 card-shadow"
+                  >
+                    <h3 className={`text-xl font-bold mb-3 ${acento}`}>{it.frase}</h3>
+                    <p className="text-text-soft dark:text-text-dark-soft leading-relaxed">{it.detalle}</p>
+                  </div>
                 ))}
               </div>
             </div>
           </section>
-        ))}
+        )}
 
-        <section className={`py-20 px-6 ${product.secciones?.length ? "border-t border-border dark:border-border-dark" : ""}`}>
-          <div className="max-w-5xl mx-auto">
-            <span className="eyebrow text-primary">Módulos</span>
-            <h2 className="text-2xl font-bold text-text dark:text-text-dark mt-3 mb-10">
-              Todo lo que incluye {product.name}
-            </h2>
-            <div className="grid sm:grid-cols-2 gap-5">
+        {/* 3. Cómo funciona, en tres pasos. */}
+        {ficha && (
+          <section className="py-20 md:py-24 px-6">
+            <div className="max-w-6xl mx-auto">
+              <span className={`eyebrow ${acento}`}>Cómo funciona</span>
+              <h2 className="display-sm text-text dark:text-text-dark mt-3 mb-12">Tres pasos con {product.name}</h2>
+              <ol className="grid md:grid-cols-3 gap-8">
+                {ficha.pasos.map((p, i) => (
+                  <li key={p.titulo} className="relative">
+                    <span
+                      aria-hidden
+                      className="flex items-center justify-center w-12 h-12 rounded-2xl font-bold text-lg mb-5 text-white dark:text-surface-dark bg-(--acento) dark:bg-(--acento-osc)"
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="text-xl font-bold text-text dark:text-text-dark mb-2">{p.titulo}</h3>
+                    <p className="text-text-soft dark:text-text-dark-soft leading-relaxed">{p.detalle}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        )}
+
+        {/* 4. Funciones. */}
+        <section className="py-20 md:py-24 px-6 bg-surface-alt dark:bg-surface-alt-dark">
+          <div className="max-w-6xl mx-auto">
+            <span className={`eyebrow ${acento}`}>Funciones</span>
+            <h2 className="display-sm text-text dark:text-text-dark mt-3 mb-12">Todo lo que incluye {product.name}</h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {product.features.map((f) => (
                 <div
                   key={f.name}
                   className="rounded-2xl border border-border dark:border-border-dark p-6 bg-surface dark:bg-surface-dark card-shadow"
                 >
+                  <span aria-hidden className="block w-8 h-1 rounded-full mb-4 bg-(--acento) dark:bg-(--acento-osc)" />
                   <h3 className="font-bold text-text dark:text-text-dark mb-2">{f.name}</h3>
                   <p className="text-sm text-text-soft dark:text-text-dark-soft leading-relaxed">{f.detail}</p>
                 </div>
@@ -248,13 +289,61 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
+        {/* 5. En la práctica: el día a día con el sistema, y de dónde salió (al costado). */}
+        <section className="py-20 md:py-24 px-6">
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.2fr_0.8fr] gap-10 lg:gap-14 items-start">
+            <div className="min-w-0">
+              {primera ? (
+                <>
+                  <span className={`eyebrow ${acento}`}>{primera.eyebrow}</span>
+                  <h2 className="display-sm text-text dark:text-text-dark mt-3 mb-6">{primera.titulo}</h2>
+                  <div className="space-y-5">
+                    {primera.parrafos.map((p, i) => (
+                      <p key={i} className="text-text-soft dark:text-text-dark-soft leading-relaxed text-lg">{p}</p>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <span className={`eyebrow ${acento}`}>Origen</span>
+                  <h2 className="display-sm text-text dark:text-text-dark mt-3 mb-6">De un negocio real a un producto</h2>
+                </>
+              )}
+            </div>
+            <aside className="rounded-3xl border border-border dark:border-border-dark bg-surface-alt dark:bg-surface-alt-dark p-8 card-shadow">
+              <span className={`eyebrow ${acento}`}>Origen</span>
+              <h3 className="text-xl font-bold text-text dark:text-text-dark mt-2 mb-4">De un negocio real a un producto</h3>
+              <div className="space-y-4">
+                {product.origin.map((p, i) => (
+                  <p key={i} className="text-text-soft dark:text-text-dark-soft leading-relaxed">{p}</p>
+                ))}
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        {restoSecciones.map((s) => (
+          <section key={s.titulo} className="py-20 md:py-24 px-6 border-t border-border dark:border-border-dark">
+            <div className="max-w-6xl mx-auto [&>*]:max-w-3xl">
+              <span className={`eyebrow ${acento}`}>{s.eyebrow}</span>
+              <h2 className="display-sm text-text dark:text-text-dark mt-3 mb-6">{s.titulo}</h2>
+              <div className="space-y-5">
+                {s.parrafos.map((p, i) => (
+                  <p key={i} className="text-text-soft dark:text-text-dark-soft leading-relaxed text-lg">{p}</p>
+                ))}
+              </div>
+            </div>
+          </section>
+        ))}
+
+        {/* 6. Preguntas frecuentes (mismo origen que el FAQPage de arriba). */}
         {(product.faqs?.length || guide || local) && (
-          <section className="py-20 px-6 bg-surface-alt dark:bg-surface-alt-dark">
-            <div className="max-w-5xl mx-auto [&>*]:max-w-3xl">
+          <section className="py-20 md:py-24 px-6 bg-surface-alt dark:bg-surface-alt-dark">
+            <div className="max-w-6xl mx-auto [&>*]:max-w-3xl">
               {product.faqs && product.faqs.length > 0 && (
                 <>
-                  <span className="eyebrow text-primary">Preguntas frecuentes</span>
-                  <h2 className="text-2xl font-bold text-text dark:text-text-dark mt-3 mb-8">
+                  <span className={`eyebrow ${acento}`}>Preguntas frecuentes</span>
+                  <h2 className="display-sm text-text dark:text-text-dark mt-3 mb-8">
                     Lo que más nos preguntan sobre {product.name}
                   </h2>
                   <div className="space-y-3">
@@ -265,7 +354,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                       >
                         <summary className="cursor-pointer list-none flex items-start justify-between gap-4 font-semibold text-text dark:text-text-dark">
                           <h3 className="text-base">{f.q}</h3>
-                          <span aria-hidden className="text-primary transition-transform group-open:rotate-45 text-xl leading-none">+</span>
+                          <span aria-hidden className={`transition-transform group-open:rotate-45 text-xl leading-none ${acento}`}>+</span>
                         </summary>
                         <p className="mt-3 text-text-soft dark:text-text-dark-soft leading-relaxed">{f.a}</p>
                       </details>
@@ -293,9 +382,36 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </section>
         )}
 
-        {/* Alterna el fondo con la sección anterior (FAQ en gris, o Módulos en blanco). */}
-        <section className={`py-20 px-6 ${product.faqs?.length || guide || local ? "" : "bg-surface-alt dark:bg-surface-alt-dark"}`}>
-          <div className="max-w-5xl mx-auto">
+        {/* 7. Reseñas reales de Google. */}
+        <Resenas />
+
+        {/* 8. Cierre con el botón de WhatsApp de la ficha. */}
+        <section className="px-6 pb-20 md:pb-24">
+          <div
+            className="max-w-6xl mx-auto rounded-3xl p-10 md:p-14 text-center border border-border dark:border-border-dark"
+            style={{ background: "color-mix(in oklch, var(--acento, var(--color-primary)) 9%, transparent)" }}
+          >
+            <h2 className="display-sm text-text dark:text-text-dark max-w-2xl mx-auto">
+              ¿Lo vemos funcionando en su negocio?
+            </h2>
+            <p className="text-lg text-text-soft dark:text-text-dark-soft mt-4 max-w-xl mx-auto">
+              Escríbanos por WhatsApp y le mostramos {product.name} con un caso como el suyo, sin compromiso.
+            </p>
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="press inline-flex items-center justify-center gap-2.5 min-h-12 px-7 mt-8 rounded-2xl bg-wa text-wa-ink font-bold hover:bg-wa-hi shadow-lg shadow-wa/25"
+            >
+              <WhatsAppIcon />
+              Escribir por WhatsApp
+            </a>
+          </div>
+        </section>
+
+        {/* 9. Otros productos. */}
+        <section className="py-20 px-6 bg-surface-alt dark:bg-surface-alt-dark">
+          <div className="max-w-6xl mx-auto">
             <span className="eyebrow text-primary">Otros productos</span>
             <h2 className="text-2xl font-bold text-text dark:text-text-dark mt-3 mb-10">
               También construimos esto
