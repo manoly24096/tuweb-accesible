@@ -12,6 +12,8 @@
 - [Diseño web en Lima y Callao](https://www.tuweb-accesible.com/diseno-web-lima-callao): páginas web para negocios.
 - [Sistemas y apps para negocios](https://www.tuweb-accesible.com/sistemas-y-apps-para-negocios): sistemas que funcionan en la web y en Android.
 - [Sistema de ventas](https://www.tuweb-accesible.com/sistema-de-ventas-lima-callao): punto de venta con cobro por Yape y Plin.
+- [Tienda virtual en Lima y Callao](https://www.tuweb-accesible.com/tienda-virtual-lima-callao): tienda online con pago por Yape y Plin para vender por TikTok y redes.
+- [Tarjetas de presentación NFC](https://www.tuweb-accesible.com/tarjetas-nfc-lima-callao): tarjetas que abren un perfil digital al acercarlas al celular.
 - [Todos los servicios](https://www.tuweb-accesible.com/servicios)
 
 ## Nuestros programas
