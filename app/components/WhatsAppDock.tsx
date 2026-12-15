@@ -9,7 +9,8 @@ import WhatsAppIcon from "./WhatsAppIcon";
 export default function WhatsAppDock() {
   const pathname = usePathname();
   const [show, setShow] = useState(false);
-  const hidden = pathname === "/whatsapp";
+  // En /demos la barra de arriba ya trae su botón de WhatsApp.
+  const hidden = pathname === "/whatsapp" || pathname.startsWith("/demos/");
 
   useEffect(() => {
     if (hidden) return;
