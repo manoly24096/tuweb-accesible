@@ -18,7 +18,7 @@ export function GET() {
         description: p.description,
         features: p.features.map((f) => f.name),
         page: `${SITE}/software/${p.slug}`,
-        demo: p.demoUrl ?? null,
+        demo: p.demoUrl ? new URL(p.demoUrl, SITE).toString() : null,
         playStore: p.playStoreUrl ?? null,
       })),
     },

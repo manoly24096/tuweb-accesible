@@ -164,7 +164,7 @@ export const products: Product[] = [
         ],
       },
     ],
-    demoUrl: "https://tallersmart-landing.vercel.app",
+    demoUrl: "/demos/mecasoft",
     faqs: [
       { q: "¿Qué es MecaSoft?", a: "Es un software para talleres mecánicos y de autogas en Perú que junta en un solo sistema la recepción del vehículo, las órdenes de trabajo, la caja, el inventario de repuestos, el rendimiento de cada mecánico y los reportes del día." },
       { q: "¿Cómo se registra un vehículo al ingresar?", a: "Con un checklist digital desde una tablet o el celular, en el mismo patio: kilometraje, nivel de combustible, daños previos y la firma del cliente. Así queda constancia del estado en que llegó el vehículo y se evitan discusiones al entregarlo." },
@@ -213,7 +213,7 @@ export const products: Product[] = [
         ],
       },
     ],
-    demoUrl: "https://copilotosmart.vercel.app/",
+    demoUrl: "/demos/copilotosmart",
     faqs: [
       { q: "¿Qué es CopilotoSmart?", a: "Es una app para conductores independientes en Perú que junta lo que gana en Uber, Cabify, InDriver y DiDi, descuenta los gastos reales del auto y muestra la ganancia neta del día, la semana o el mes." },
       { q: "¿Funciona si manejo en varias plataformas a la vez?", a: "Sí. Registra por separado el ingreso de cada plataforma y luego lo suma todo, para ver cuánto le deja cada una y cuánto gana en total." },
@@ -260,7 +260,7 @@ export const products: Product[] = [
         ],
       },
     ],
-    demoUrl: "https://barberiasmart.vercel.app/",
+    demoUrl: "/demos/barberiasmart",
     faqs: [
       { q: "¿Qué hace exactamente BarberiaSmart?", a: "Es un software para administrar una barbería: agenda en tiempo real por barbero, cálculo automático de comisiones, registro rápido de clientes sin cita, ranking de desempeño del equipo e historial de liquidaciones por periodo." },
       { q: "¿Sirve si mi barbería tiene un solo barbero?", a: "Sí. Está pensado para barberías con uno o varios barberos trabajando a la vez. Con un solo barbero ordena la agenda y el registro de clientes; con varios, además resuelve las comisiones y las liquidaciones." },
@@ -307,7 +307,7 @@ export const products: Product[] = [
         ],
       },
     ],
-    demoUrl: "https://car-wash-landing.vercel.app/",
+    demoUrl: "/demos/controlwash",
     faqs: [
       { q: "¿Qué es ControlWash?", a: "Es un software de gestión para car wash y lavaderos de autos en Perú: ingreso de vehículos, monitor del patio, comisiones del personal, ventas de mostrador, inventario de insumos, cierre de caja por turno y programa de fidelidad." },
       { q: "¿Cómo se registra un auto que llega?", a: "En segundos: placa, servicio y colaborador asignado. La placa se puede escanear con la cámara del celular, y el auto aparece en el monitor del patio como en proceso o entregado." },
@@ -344,7 +344,7 @@ export const products: Product[] = [
       { name: "PDF y QR normativo", detail: "Comprobante disponible al instante, listo para imprimir o enviar al cliente." },
       { name: "Diccionario de errores SUNAT", detail: "Cada rechazo se clasifica automáticamente para resolverlo sin perder la venta." },
     ],
-    demoUrl: "https://facturacionsmart.vercel.app/",
+    demoUrl: "/demos/facturacionsmart",
     faqs: [
       { q: "¿Dónde emito la factura online 2.1 de SUNAT?", a: "En SUNAT Operaciones en Línea, ingresando con su RUC y clave SOL, en la opción de comprobantes de pago del Sistema de Emisión Electrónica (SEE-SOL). Ahí se llena cada factura a mano y SUNAT la valida al momento. Es gratuito y sirve si emite pocos comprobantes; si factura a diario, un sistema propio como FacturacionSmart la genera sola desde cada venta." },
       { q: "¿Qué diferencia hay entre el portal SOL de SUNAT y un sistema propio?", a: "En el portal SOL cada comprobante se digita uno por uno y no se conecta con sus ventas, su caja ni su inventario. Con un sistema propio la venta genera el comprobante UBL 2.1 automáticamente, se firma con su certificado digital y se envía al webservice de SUNAT, con PDF, QR y CDR guardados en su propio sistema." },
@@ -414,7 +414,7 @@ export const products: Product[] = [
         ],
       },
     ],
-    demoUrl: "https://manoly24096.github.io/yapevoz-descargas/",
+    demoUrl: "/demos/avisapago",
     playStoreUrl: "https://play.google.com/store/apps/details?id=pe.yapevoz",
     faqs: [
       { q: "¿Qué hace AvisaPago?", a: "Dice en voz alta cada pago de Yape o Plin que llega a su negocio, con el nombre de quien pagó y el monto, y lo reenvía cifrado a los celulares de quienes cobran en la caja." },
@@ -473,6 +473,7 @@ export const products: Product[] = [
         ],
       },
     ],
+    demoUrl: "/demos/bodegasmart",
     guide: "cuaderno-excel-o-sistema-para-bodega",
   },
   {
@@ -561,7 +562,7 @@ export const products: Product[] = [
         ],
       },
     ],
-    demoUrl: "https://qolque-landing.vercel.app/",
+    demoUrl: "/demos/qolque",
     faqs: [
       { q: "¿Qué es Qolque?", a: "Es una app Android de finanzas personales hecha en Perú. Lee los avisos de Yape, Plin y su banco y anota solos sus ingresos y gastos en soles; además ordena sus pagos fijos, deudas, presupuestos y metas de ahorro." },
       { q: "¿Tengo que anotar cada gasto?", a: "No. Los pagos por Yape, Plin o el banco se registran solos al llegar el aviso. Solo los gastos en efectivo se anotan, y basta con decirlo en voz alta, por ejemplo «gasté diez soles en el menú»." },
