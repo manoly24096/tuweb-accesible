@@ -69,10 +69,12 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 export default function DemoRestaurantSmart() {
   return (
     <div className={`${serif.variable} ${mono.variable} min-h-screen bg-[#120d0a] text-[#f2ebe1]`}>
+      {/* La barra de Tu Web Accesible y la del programa quedan fijas arriba, igual en todas las demos. */}
+      <div className="sticky top-0 z-50">
       <BarraDemo producto="RestaurantSmart" />
 
-      <header className="border-b border-white/10">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <header className="border-b border-white/10 bg-[#120d0a]/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
           <span className="flex items-center gap-3 font-[family-name:var(--font-demo-serif)] text-xl font-semibold">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/productos/restaurantsmart.png" alt="" width={36} height={36} className="h-9 w-9 rounded-lg" />
@@ -80,6 +82,7 @@ export default function DemoRestaurantSmart() {
           </span>
         </div>
       </header>
+      </div>
 
       <main>
         {/* Portada */}
@@ -154,7 +157,7 @@ export default function DemoRestaurantSmart() {
         </div>
 
         {/* Módulos */}
-        <section id="modulos" className="mx-auto max-w-6xl scroll-mt-8 px-6 py-20">
+        <section id="modulos" className="mx-auto max-w-6xl scroll-mt-28 px-6 py-20">
           <Eyebrow>Todo lo que hoy hacen tres apps distintas</Eyebrow>
           <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-demo-serif)] text-4xl leading-tight md:text-5xl">
             Un panel. <em className={`${naranja} italic`}>Seis módulos</em> que ya trabajan juntos.

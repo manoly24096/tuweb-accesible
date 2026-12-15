@@ -89,10 +89,12 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
 
   return (
     <div style={estilo} className={`${serif.variable} ${mono.variable} min-h-screen bg-[#0e0f14] text-[#eef0f4]`}>
+      {/* La barra de Tu Web Accesible y la del programa quedan fijas arriba, igual en todas las demos. */}
+      <div className="sticky top-0 z-50">
       <BarraDemo producto={product.name} />
 
-      <header className="border-b border-white/10">
-        <div className="mx-auto flex max-w-6xl items-center px-6 py-4">
+      <header className="border-b border-white/10 bg-[#0e0f14]/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center px-6 py-3">
           <span className="flex items-center gap-3 font-[family-name:var(--font-demo-serif)] text-xl font-semibold">
             {product.logo && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -102,6 +104,7 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
           </span>
         </div>
       </header>
+      </div>
 
       <main>
         {/* Portada */}
@@ -159,7 +162,7 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
         </section>
 
         {/* Módulos */}
-        <section id="modulos" className="scroll-mt-8 border-t border-white/10">
+        <section id="modulos" className="scroll-mt-28 border-t border-white/10">
           <div className="mx-auto max-w-6xl px-6 py-20">
             <Eyebrow>Qué incluye</Eyebrow>
             <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-demo-serif)] text-4xl leading-tight md:text-5xl">
