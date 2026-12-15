@@ -21,7 +21,7 @@
     cargo:    'Fundador & CEO | Desarrollador de Software',
     telefono: '+51921773497',          // formato E.164, necesario para wa.me
     correo:   'manuelprado@tuweb-accesible.com',
-    web:      'https://tuweb-accesible.com'
+    web:      'https://www.tuweb-accesible.com'
   };
 
   var MENSAJE_WA =
