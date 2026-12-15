@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { getProductBySlug } from "../lib/products";
+import TarjetaBotones from "./TarjetaBotones";
 
 const easeOut = [0.16, 1, 0.3, 1] as const;
 
@@ -54,24 +55,7 @@ export default function Ejemplos() {
                   {p.logo && <Image src={p.logo} alt="" width={40} height={40} className="shrink-0 rounded-xl" />}
                   <span className="min-w-0 truncate">{p.name}</span>
                 </h3>
-                <div className="flex flex-wrap gap-3 mt-auto">
-                  {(p.playStoreUrl ?? p.demoUrl) && (
-                    <a
-                      href={p.playStoreUrl ?? p.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="press inline-flex items-center gap-2 min-h-12 text-text dark:text-text-dark font-semibold px-5 rounded-xl border border-border dark:border-border-dark hover:bg-surface dark:hover:bg-surface-dark text-sm"
-                    >
-                      {p.playStoreUrl ? "Google Play" : "Ver en vivo"} <span aria-hidden>↗</span>
-                    </a>
-                  )}
-                  <Link
-                    href={`/software/${p.slug}`}
-                    className="inline-flex items-center gap-1.5 min-h-12 px-2 text-primary font-semibold text-sm underline-offset-4 hover:underline rounded-lg"
-                  >
-                    Qué incluye →
-                  </Link>
-                </div>
+                <TarjetaBotones product={p} />
               </div>
             </motion.article>
           ))}
