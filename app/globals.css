@@ -213,3 +213,9 @@ body {
 .grid > * {
   min-width: 0;
 }
+
+/* Banda de frases que corre en las demos (/demos/...). */
+@keyframes demo-banda {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}

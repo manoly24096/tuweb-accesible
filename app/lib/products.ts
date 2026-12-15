@@ -70,7 +70,7 @@ export const products: Product[] = [
         ],
       },
     ],
-    demoUrl: "https://restaurantsmart-six.vercel.app/",
+    demoUrl: "/demos/restaurantsmart",
     faqs: [
       { q: "¿Qué es RestaurantSmart?", a: "Es un sistema de pedidos y gestión para restaurantes en Perú: salón con mesas y sub-cuentas, delivery atendido por un bot de WhatsApp, caja por turno, crédito para clientes corporativos, reportes de ventas y seguimiento de motorizados, todo en un mismo panel." },
       { q: "¿Cómo reciben los pedidos mis clientes?", a: "Por WhatsApp, el canal que ya usan. El bot conversa con el cliente, le muestra el menú del día, arma el pedido con los combos y descuentos correctos, confirma la dirección y el método de pago, y manda la comanda a cocina sin que nadie del equipo tenga que escribir." },
