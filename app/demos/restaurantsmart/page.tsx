@@ -10,11 +10,12 @@ const serif = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], variab
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-demo-mono" });
 
 export const metadata: Metadata = {
-  title: "Demo de RestaurantSmart, el sistema operativo de tu restaurante",
+  title: "RestaurantSmart en vivo: el panel y el bot de WhatsApp | Tu Web Accesible",
   description:
-    "Salón, delivery, caja y cobranzas en un mismo panel, con un agente de WhatsApp que arma el pedido y lo manda a cocina. Demo de Tu Web Accesible.",
+    "Mire RestaurantSmart funcionando con datos de ejemplo: el panel de salón, delivery y caja, y el bot de WhatsApp atendiendo un pedido.",
   alternates: { canonical: "/demos/restaurantsmart" },
-  robots: { index: false, follow: true },
+  // Ya no repite la ficha: aquí va el programa funcionando, así que se indexa.
+  robots: { index: true, follow: true },
 };
 
 const WHATSAPP =
@@ -27,23 +28,6 @@ const CAPTURAS: { titulo: string; src: string | null }[] = [
   { titulo: "Salón y mesas", src: null },
   { titulo: "Delivery y bot de WhatsApp", src: null },
   { titulo: "Caja y reportes", src: null },
-];
-
-const FRASES = [
-  "Sin pedidos de WhatsApp que se pierden en el chat",
-  "Sin cuadernos de comandas a mano",
-  "Sin llamar al motorizado a ciegas",
-  "Sin cierres de caja con calculadora",
-  "Sin cobrar mal el combo del día",
-];
-
-const MODULOS = [
-  { n: "01", t: "Salón", d: "Mesas, sub-cuentas y combos que se calculan solos. “Enviar a cocina” imprime directo en la térmica — sin voces, sin papeles perdidos." },
-  { n: "02", t: "Delivery + Bot de WhatsApp", d: "Un agente conversa con el cliente, arma su pedido del menú del día, calcula el total con descuento de combo, cobra y lo manda a cocina — sin que nadie del equipo escriba una sola palabra." },
-  { n: "03", t: "Caja", d: "Apertura, cierre y arqueo por método de pago. Cada cobro de salón, delivery o cobranza cae solo en el turno correcto." },
-  { n: "04", t: "Crédito corporativo", d: "Empresas con línea de crédito, consumo del mes acumulado y facturación con un clic. Se acabó perseguir Excel de cobranzas." },
-  { n: "05", t: "Reportes", d: "Utilidad, ventas por canal, productos que más se mueven. Los números del día, listos antes de que te los pidan." },
-  { n: "06", t: "Motorizados", d: "Ruta óptima por cercanía, asignación de repartidor y seguimiento en vivo hasta la entrega." },
 ];
 
 const PASOS = [
@@ -89,19 +73,19 @@ export default function DemoRestaurantSmart() {
         <section className="bg-[radial-gradient(ellipse_at_top_left,#2a1a12_0%,transparent_60%)]">
           <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-2 md:items-center md:py-24">
             <div>
-              <Eyebrow>Para restaurantes que ya no caben en un cuaderno</Eyebrow>
+              <Eyebrow>En vivo · datos de ejemplo</Eyebrow>
               <h1 className="mt-6 font-[family-name:var(--font-demo-serif)] text-5xl leading-[1.05] tracking-tight md:text-6xl">
-                El sistema operativo de <em className={`${naranja} italic`}>tu</em> restaurante.
+                Así funciona RestaurantSmart
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#cfc4b8]">
-                Salón, delivery, caja y cobranzas en un mismo panel — y un agente de WhatsApp que conversa con tus clientes, arma el pedido, cobra y lo manda a cocina. Solo.
+                El panel del día, el bot de WhatsApp atendiendo un pedido y los pasos para empezar.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-6">
                 <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full bg-[#c4532a] px-7 py-3.5 font-medium text-white shadow-[0_8px_30px_rgba(196,83,42,0.35)] hover:bg-[#d25e33]">
                   Escríbenos por WhatsApp <Flecha />
                 </a>
-                <a href="#modulos" className="text-[#cfc4b8] underline decoration-white/30 underline-offset-4 hover:text-white">
-                  Ver qué incluye
+                <a href="/software/restaurantsmart" className="text-[#cfc4b8] underline decoration-white/30 underline-offset-4 hover:text-white">
+                  Ver la ficha completa
                 </a>
               </div>
             </div>
@@ -142,34 +126,6 @@ export default function DemoRestaurantSmart() {
                 <p className="mt-1">¡Perfecto! Tu combo sale S/ 12.00. ¿Pagas con Yape, efectivo o tarjeta?</p>
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* Banda de frases */}
-        <div className="overflow-hidden border-y border-white/10 py-4 font-[family-name:var(--font-demo-mono)] text-xs uppercase tracking-[0.25em] text-[#a59a8f]">
-          <div className="flex w-max gap-8 whitespace-nowrap motion-safe:animate-[demo-banda_40s_linear_infinite]">
-            {[...FRASES, ...FRASES].map((f, i) => (
-              <span key={i} className="inline-flex items-center gap-8">
-                {f} <span className={naranja} aria-hidden="true">✦</span>
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Módulos */}
-        <section id="modulos" className="mx-auto max-w-6xl scroll-mt-28 px-6 py-20">
-          <Eyebrow>Todo lo que hoy hacen tres apps distintas</Eyebrow>
-          <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-demo-serif)] text-4xl leading-tight md:text-5xl">
-            Un panel. <em className={`${naranja} italic`}>Seis módulos</em> que ya trabajan juntos.
-          </h2>
-          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {MODULOS.map((m) => (
-              <div key={m.n} className="rounded-2xl border border-white/10 bg-[#1a1410] p-6">
-                <span className={`font-[family-name:var(--font-demo-mono)] text-xs ${naranja}`}>{m.n}</span>
-                <h3 className="mt-3 font-[family-name:var(--font-demo-serif)] text-2xl">{m.t}</h3>
-                <p className="mt-3 leading-relaxed text-[#a59a8f]">{m.d}</p>
-              </div>
-            ))}
           </div>
         </section>
 
@@ -266,6 +222,12 @@ export default function DemoRestaurantSmart() {
             </h2>
             <p className="mt-6 text-lg text-[#cfc4b8]">
               Cuéntanos cómo trabaja tu local hoy y te mostramos RestaurantSmart funcionando con tu propia carta.
+            </p>
+            <p className="mt-4 text-[#a59a8f]">
+              ¿Quieres ver todo lo que incluye?{" "}
+              <a href="/software/restaurantsmart" className="text-[#f2ebe1] underline decoration-white/30 underline-offset-4 hover:text-white">
+                Mira la ficha
+              </a>
             </p>
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#c4532a] px-7 py-3.5 font-medium text-white hover:bg-[#d25e33]">
               Escríbenos por WhatsApp <Flecha />
