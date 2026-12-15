@@ -21,6 +21,9 @@ const WHATSAPP =
   "https://wa.me/51921773497?text=" +
   encodeURIComponent("Hola, quiero saber más sobre RestaurantSmart para mi restaurante.");
 
+// Dirección del programa (la versión de prueba, sin datos de clientes).
+const PROGRAMA_URL = "https://restaurantsmart.tuweb-accesible.com";
+
 // Capturas del programa. Faltan: cada una se muestra como un espacio marcado.
 // Cuando estén, se ponen en /public/demos/restaurantsmart/ y se llena `src`.
 const CAPTURAS: { titulo: string; src: string | null }[] = [
@@ -94,6 +97,9 @@ export default function DemoRestaurantSmart() {
                 Salón, delivery, caja y cobranzas en un mismo panel — y un agente de WhatsApp que conversa con tus clientes, arma el pedido, cobra y lo manda a cocina. Solo.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-6">
+                <a href={PROGRAMA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full bg-[#f2ebe1] px-7 py-3.5 font-medium text-[#120d0a] hover:bg-white">
+                  Abrir el programa <Flecha />
+                </a>
                 <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full bg-[#c4532a] px-7 py-3.5 font-medium text-white shadow-[0_8px_30px_rgba(196,83,42,0.35)] hover:bg-[#d25e33]">
                   Escríbenos por WhatsApp <Flecha />
                 </a>
