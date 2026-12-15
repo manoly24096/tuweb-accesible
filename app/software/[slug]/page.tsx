@@ -140,6 +140,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <section className="pt-28 pb-16 md:pt-36 md:pb-24 px-6">
           <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-16 items-center">
             <div className="min-w-0">
+              <Link
+                href="/#software"
+                className="flex w-fit items-center gap-1.5 min-h-11 mb-4 -ml-1 px-1 text-sm font-semibold text-text-soft dark:text-text-dark-soft hover:text-text dark:hover:text-text-dark"
+              >
+                <span aria-hidden>←</span> Volver a los programas
+              </Link>
               <span
                 className="inline-flex items-center gap-2 rounded-full border border-border dark:border-border-dark bg-surface-alt dark:bg-surface-alt-dark px-4 py-1.5 eyebrow text-text dark:text-text-dark mb-6"
               >
@@ -204,8 +210,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   {product.demoUrl && (
                     <a
                       href={product.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...(product.demoUrl.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
                       className="inline-flex items-center gap-1.5 min-h-12 mt-3 text-primary font-semibold underline-offset-4 hover:underline rounded-lg"
                     >
                       Ver la página de {product.name} <span aria-hidden>↗</span>
@@ -226,8 +231,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   {product.demoUrl && (
                     <a
                       href={product.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...(product.demoUrl.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
                       className="press inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-2xl font-semibold text-text dark:text-text-dark border border-border dark:border-border-dark hover:bg-surface-alt dark:hover:bg-surface-alt-dark"
                     >
                       Ver la demo en vivo <span aria-hidden>↗</span>
