@@ -13,6 +13,7 @@ import { socialMeta, breadcrumbSchema, ORGANIZATION } from "../../lib/seo";
 // Complemento del H1 de cada ficha: la búsqueda del rubro, en palabras del cliente.
 const H1_RUBRO: Record<string, string> = {
   restaurantsmart: "Sistema para restaurantes: salón, delivery y caja",
+  comandachat: "Pedidos por WhatsApp con IA para restaurantes en Lima y Callao",
   tallersmart: "Software para talleres mecánicos y de autogas",
   copilotosmart: "App para conductores de Uber, InDriver y DiDi",
   barberiasmart: "Software para administrar una barbería",
@@ -63,6 +64,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) notFound();
+  const waUrl = product.whatsappTema ? `${whatsappUrl}?tema=${product.whatsappTema}` : whatsappUrl;
 
   const schema = {
     "@context": "https://schema.org",
@@ -148,7 +150,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 />
               </a>
               <a
-                href={whatsappUrl}
+                href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="press inline-flex items-center justify-center self-start sm:self-auto gap-2 min-h-12 px-6 rounded-2xl font-semibold text-text dark:text-text-dark border border-border dark:border-border-dark hover:bg-surface-alt dark:hover:bg-surface-alt-dark"
@@ -171,7 +173,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             ) : (
             <div className="flex flex-col sm:flex-row gap-3 mt-10">
               <a
-                href={whatsappUrl}
+                href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="press inline-flex items-center justify-center gap-2.5 min-h-12 px-6 rounded-2xl bg-wa text-wa-ink font-bold hover:bg-wa-hi shadow-lg shadow-wa/25"

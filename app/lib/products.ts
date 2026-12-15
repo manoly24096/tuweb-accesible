@@ -22,6 +22,8 @@ export type Product = {
   logo?: string;
   // Opcional: el nombre con su letra de marca, en SVG para fondo claro y para fondo oscuro.
   logoNombre?: { claro: string; oscuro: string; ancho: number; alto: number };
+  // Opcional: tema de /whatsapp?tema=... para que el botón abra un mensaje propio de la ficha.
+  whatsappTema?: string;
 };
 
 export const products: Product[] = [
@@ -81,6 +83,51 @@ export const products: Product[] = [
       { q: "¿Puedo verlo funcionando antes de decidir?", a: "Sí. Arriba en esta página está el enlace a la demo en vivo, y por WhatsApp le mostramos cómo se vería con la carta y la operación de su restaurante." },
     ],
     guide: "sistema-para-restaurantes-en-peru",
+  },
+  {
+    slug: "comandachat",
+    name: "ComandaChat",
+    logo: "/productos/comandachat.png",
+    logoNombre: { claro: "/productos/comandachat-nombre-claro.svg", oscuro: "/productos/comandachat-nombre-oscuro.svg", ancho: 665, alto: 106 },
+    whatsappTema: "comandachat",
+    tag: "Producto para restaurantes",
+    audience: "Restaurantes",
+    metaTitle: "Pedidos por WhatsApp con IA para restaurantes | ComandaChat",
+    metaDescription:
+      "Pedidos por WhatsApp con IA para restaurantes en Lima y Callao: el chat envía la carta, toma el pedido y manda la comanda a cocina. Pida su demo.",
+    description:
+      "Un chat con inteligencia artificial que atiende el WhatsApp de su restaurante: conoce su carta, sus precios y su menú, toma el pedido del cliente y manda la comanda a cocina sola. Si el cliente paga con Yape, su captura llega a su panel para que usted la verifique.",
+    origin: [
+      "ComandaChat es un producto propio de Tu Web Accesible, pensado para restaurantes de Lima y Callao que reciben sus pedidos por WhatsApp y hoy los responden uno por uno, a mano.",
+      "Nosotros cargamos la carta, los precios y el menú de su restaurante, y el chat responde con esa información. Su equipo deja de copiar pedidos del celular a un cuaderno y se dedica a cocinar y a atender.",
+    ],
+    features: [
+      { name: "Atiende su WhatsApp", detail: "Lee los mensajes de sus clientes y les responde en el mismo chat que ya usan." },
+      { name: "Conoce su carta", detail: "Trabaja con la carta, los precios y el menú de su restaurante." },
+      { name: "Envía la carta", detail: "Cuando el cliente la pide, se la manda en el momento para que elija." },
+      { name: "Comanda a cocina", detail: "Con el pedido elegido, la comanda llega sola a cocina para que se prepare." },
+      { name: "Pago con Yape", detail: "El cliente manda la captura de su Yape por WhatsApp y llega a su panel." },
+      { name: "Usted verifica", detail: "Desde el panel del administrador revisa cada captura antes de dar el pago por bueno." },
+    ],
+    secciones: [
+      {
+        eyebrow: "Paso a paso",
+        titulo: "Cómo atiende ComandaChat un pedido por WhatsApp",
+        parrafos: [
+          "El cliente escribe al WhatsApp de su restaurante y pide la carta. ComandaChat se la envía en el momento, con los platos y los precios que usted tiene.",
+          "El cliente elige lo que quiere y la comanda llega automáticamente a cocina, sin que nadie del equipo tenga que leer el mensaje ni volver a escribir el pedido.",
+          "Si paga con Yape, el cliente manda la captura por el mismo WhatsApp. La captura aparece en el panel del administrador, y usted la verifica antes de despachar.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "¿Qué es ComandaChat?", a: "Es un chat con inteligencia artificial para el WhatsApp de su restaurante. Conoce su carta, sus precios y su menú, le envía la carta al cliente, toma su pedido y manda la comanda a cocina." },
+      { q: "¿Mis clientes tienen que instalar algo?", a: "No. Escriben al WhatsApp de su restaurante como siempre." },
+      { q: "¿De dónde saca el chat los platos y los precios?", a: "De la carta, los precios y el menú de su restaurante, que nosotros cargamos al empezar." },
+      { q: "¿Cómo llega el pedido a cocina?", a: "Cuando el cliente termina de elegir, la comanda llega sola a cocina para que se prepare." },
+      { q: "¿Cómo se controla el pago con Yape?", a: "El cliente manda la captura de su Yape por WhatsApp, la captura llega al panel del administrador y usted la verifica." },
+      { q: "¿Funciona en mi distrito?", a: "Trabajamos con restaurantes de Lima y Callao. Escríbanos por WhatsApp y le mostramos cómo se vería con la carta de su restaurante." },
+    ],
   },
   {
     slug: "tallersmart",

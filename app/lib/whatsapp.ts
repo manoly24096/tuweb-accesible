@@ -7,6 +7,7 @@ export const WHATSAPP_DIRECT =
 // valor usa el mensaje estándar).
 const MENSAJES: Record<string, string> = {
   ventas: "Hola, quiero ver el sistema de ventas para mi bodega",
+  comandachat: "Hola, quiero ver ComandaChat para los pedidos por WhatsApp de mi restaurante",
 };
 
 export function whatsappDirect(tema?: string): string {
