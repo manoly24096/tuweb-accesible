@@ -21,10 +21,6 @@ const WHATSAPP =
   "https://wa.me/51921773497?text=" +
   encodeURIComponent("Hola, quiero saber más sobre RestaurantSmart para mi restaurante.");
 
-// Enlace para entrar al programa (la plantilla de MesaFlow, sin datos de
-// clientes). Si se deja en null, el botón se muestra como pendiente.
-const PROGRAMA_URL: string | null = "https://mesaflow-plantilla.vercel.app";
-
 // Capturas del programa. Faltan: cada una se muestra como un espacio marcado.
 // Cuando estén, se ponen en /public/demos/restaurantsmart/ y se llena `src`.
 const CAPTURAS: { titulo: string; src: string | null }[] = [
@@ -77,8 +73,10 @@ export default function DemoRestaurantSmart() {
 
       <header className="border-b border-white/10">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <span className="font-[family-name:var(--font-demo-serif)] text-xl font-semibold">
-            Restaurant<span className={naranja}>Smart</span>
+          <span className="flex items-center gap-3 font-[family-name:var(--font-demo-serif)] text-xl font-semibold">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/productos/restaurantsmart.png" alt="" width={36} height={36} className="h-9 w-9 rounded-lg" />
+            <span>Restaurant<span className={naranja}>Smart</span></span>
           </span>
           <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#f2ebe1] px-4 py-2 text-sm font-medium text-[#120d0a]">
             WhatsApp <span className="h-2 w-2 rounded-full bg-[#8fbf6a]" aria-hidden="true" />
@@ -193,17 +191,6 @@ export default function DemoRestaurantSmart() {
                     <span className="font-[family-name:var(--font-demo-serif)] text-xl">{c.titulo}</span>
                   </div>
                 )
-              )}
-            </div>
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              {PROGRAMA_URL ? (
-                <a href={PROGRAMA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full bg-[#f2ebe1] px-7 py-3.5 font-medium text-[#120d0a]">
-                  Abrir el programa <Flecha />
-                </a>
-              ) : (
-                <span aria-disabled="true" className="inline-flex cursor-not-allowed items-center gap-3 rounded-full border-2 border-dashed border-white/25 px-7 py-3.5 font-medium text-[#a59a8f]">
-                  Abrir el programa <span className="font-[family-name:var(--font-demo-mono)] text-[11px] uppercase tracking-[0.15em]">Enlace pendiente</span>
-                </span>
               )}
             </div>
           </div>
