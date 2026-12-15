@@ -28,7 +28,8 @@ export type Product = {
   // Se muestran en la ficha y en la demo, y van en los datos estructurados.
   capturas?: { src: string; alt: string; ancho: number; alto: number }[];
   // Opcional: video corto del programa (MP4 liviano en /public, sin sonido), primero en la fila de capturas.
-  video?: { src: string; poster: string; titulo: string; descripcion: string; subido: string; duracion: string };
+  // ancho y alto: medidas del video; si faltan, es vertical de 720x1280.
+  video?: { src: string; poster: string; titulo: string; descripcion: string; subido: string; duracion: string; ancho?: number; alto?: number };
 };
 
 export const products: Product[] = [
@@ -137,6 +138,26 @@ export const products: Product[] = [
   {
     slug: "tallersmart",
     name: "MecaSoft",
+    video: {
+      src: "/videos/mecasoft.mp4",
+      poster: "/videos/mecasoft-portada.webp",
+      titulo: "MecaSoft por dentro: recorrido por el sistema del taller",
+      descripcion: "Recorrido de 21 segundos por las pantallas de MecaSoft, con datos de ejemplo: dashboard, órdenes de trabajo, detalle de una orden, inventario, recepción de vehículos, mecánicos y reportes.",
+      subido: "2026-12-15",
+      duracion: "PT21S",
+      ancho: 1280,
+      alto: 800,
+    },
+    capturas: [
+      { src: "/capturas/mecasoft/mecasoft-01-dashboard.webp", alt: "MecaSoft: dashboard del taller con órdenes de la semana, pendientes, en proceso, meta del día y balance, con datos de ejemplo", ancho: 1280, alto: 800 },
+      { src: "/capturas/mecasoft/mecasoft-02-ordenes.webp", alt: "MecaSoft: lista de órdenes de trabajo con placa, vehículo, cliente y estado, con datos de ejemplo", ancho: 1280, alto: 800 },
+      { src: "/capturas/mecasoft/mecasoft-03-detalle-orden.webp", alt: "MecaSoft: detalle de una orden de trabajo con diagnóstico, repuestos, mano de obra, mecánico asignado y cronómetro, con datos de ejemplo", ancho: 1280, alto: 800 },
+      { src: "/capturas/mecasoft/mecasoft-04-inventario.webp", alt: "MecaSoft: inventario de repuestos e insumos con stock, precios y alertas de stock bajo, con datos de ejemplo", ancho: 1280, alto: 800 },
+      { src: "/capturas/mecasoft/mecasoft-05-recepcion.webp", alt: "MecaSoft: recepción de vehículos, primer paso con los datos del cliente", ancho: 1280, alto: 800 },
+      { src: "/capturas/mecasoft/mecasoft-06-mecanicos.webp", alt: "MecaSoft: desempeño de mecánicos con ranking, órdenes atendidas, ingresos y tiempo promedio, con datos de ejemplo", ancho: 1280, alto: 800 },
+      { src: "/capturas/mecasoft/mecasoft-07-reportes.webp", alt: "MecaSoft: reportes del taller con el ranking de clientes por facturación, con datos de ejemplo", ancho: 1280, alto: 800 },
+      { src: "/capturas/mecasoft/mecasoft-08-celular-dashboard.webp", alt: "MecaSoft en el celular: dashboard del taller adaptado a pantalla pequeña, con datos de ejemplo", ancho: 500, alto: 900 },
+    ],
     logo: "/productos/mecasoft.png",
     logoNombre: { claro: "/productos/mecasoft-nombre-claro.svg", oscuro: "/productos/mecasoft-nombre-oscuro.svg", ancho: 425, alto: 106 },
     tag: "Producto para talleres",

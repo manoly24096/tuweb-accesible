@@ -193,7 +193,7 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
             {product.capturas?.length ? (
               <>
                 <p className="mt-4 text-[#a3a8b4]">Pantallas reales del programa, con datos de ejemplo.</p>
-                <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
+                <div className={`mt-12 grid gap-4 ${product.capturas[0].ancho > product.capturas[0].alto ? "md:grid-cols-2" : "grid-cols-2 md:grid-cols-4"}`}>
                   {product.capturas.map((c) => (
                     <Image
                       key={c.src}
@@ -201,8 +201,8 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
                       alt={c.alt}
                       width={c.ancho}
                       height={c.alto}
-                      sizes="(min-width: 768px) 25vw, 50vw"
-                      className="h-auto w-full rounded-2xl border border-white/10"
+                      sizes={c.ancho > c.alto ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
+                      className={`h-auto w-full rounded-2xl border border-white/10 ${c.ancho < c.alto && product.capturas![0].ancho > product.capturas![0].alto ? "mx-auto max-w-[16rem]" : ""}`}
                     />
                   ))}
                 </div>

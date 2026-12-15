@@ -318,7 +318,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <p className="text-text-soft dark:text-text-dark-soft mb-10">Pantallas reales del programa, con datos de ejemplo.</p>
               <div className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory">
                 {product.video && (
-                  <figure className="shrink-0 w-56 md:w-64 snap-start">
+                  <figure className={`shrink-0 snap-start ${(product.video.ancho ?? 720) > (product.video.alto ?? 1280) ? "w-[85vw] max-w-xl md:w-[36rem]" : "w-56 md:w-64"}`}>
                     <video
                       src={product.video.src}
                       poster={product.video.poster}
@@ -326,21 +326,21 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                       muted
                       playsInline
                       preload="none"
-                      width={720}
-                      height={1280}
+                      width={product.video.ancho ?? 720}
+                      height={product.video.alto ?? 1280}
                       aria-label={product.video.titulo}
                       className="w-full h-auto rounded-2xl border border-border dark:border-border-dark card-shadow bg-black"
                     />
                   </figure>
                 )}
                 {product.capturas.map((c) => (
-                  <figure key={c.src} className="shrink-0 w-56 md:w-64 snap-start">
+                  <figure key={c.src} className={`shrink-0 snap-start ${c.ancho > c.alto ? "w-[85vw] max-w-xl md:w-[36rem]" : "w-56 md:w-64"}`}>
                     <Image
                       src={c.src}
                       alt={c.alt}
                       width={c.ancho}
                       height={c.alto}
-                      sizes="(min-width: 768px) 256px, 224px"
+                      sizes={c.ancho > c.alto ? "(min-width: 768px) 576px, 85vw" : "(min-width: 768px) 256px, 224px"}
                       className="w-full h-auto rounded-2xl border border-border dark:border-border-dark card-shadow"
                     />
                   </figure>
