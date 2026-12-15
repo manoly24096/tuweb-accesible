@@ -198,7 +198,6 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
                     src={product.video.src}
                     poster={product.video.poster}
                     controls
-                    muted
                     playsInline
                     preload="none"
                     width={product.video.ancho ?? 720}

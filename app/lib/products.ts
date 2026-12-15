@@ -141,10 +141,10 @@ export const products: Product[] = [
     video: {
       src: "/videos/mecasoft.mp4",
       poster: "/videos/mecasoft-portada.webp",
-      titulo: "MecaSoft por dentro: recorrido por el sistema del taller",
-      descripcion: "Recorrido de 21 segundos por las pantallas de MecaSoft, con datos de ejemplo: dashboard, órdenes de trabajo, detalle de una orden, inventario, recepción de vehículos, mecánicos y reportes.",
+      titulo: "Un día en el taller con MecaSoft: del ingreso del carro hasta el cobro",
+      descripcion: "Caso completo de 55 segundos en MecaSoft, con subtítulos y datos de ejemplo: recepción del cliente y su carro, checklist de ingreso, orden de trabajo, repuestos y mano de obra, mecánico asignado, cobro con Yape en caja y dashboard actualizado.",
       subido: "2026-12-15",
-      duracion: "PT21S",
+      duracion: "PT55S",
       ancho: 1280,
       alto: 800,
     },
