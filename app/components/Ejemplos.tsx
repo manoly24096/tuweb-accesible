@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { getProductBySlug } from "../lib/products";
-import NombreProducto from "./NombreProducto";
 
 const easeOut = [0.16, 1, 0.3, 1] as const;
 
@@ -53,7 +52,7 @@ export default function Ejemplos() {
                 <span className="text-sm font-semibold text-primary">{p.audience}</span>
                 <h3 className="text-2xl font-bold text-text dark:text-text-dark mt-2 mb-5 tracking-tight flex items-center gap-3 min-w-0">
                   {p.logo && <Image src={p.logo} alt="" width={40} height={40} className="shrink-0 rounded-xl" />}
-                  <NombreProducto product={p} className="h-7 min-w-0 max-w-full object-contain object-left" />
+                  <span className="min-w-0 truncate">{p.name}</span>
                 </h3>
                 <div className="flex flex-wrap gap-3 mt-auto">
                   {(p.playStoreUrl ?? p.demoUrl) && (
