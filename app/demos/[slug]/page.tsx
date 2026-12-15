@@ -193,6 +193,20 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
             {product.capturas?.length ? (
               <>
                 <p className="mt-4 text-[#a3a8b4]">Pantallas reales del programa, con datos de ejemplo.</p>
+                {product.video && (
+                  <video
+                    src={product.video.src}
+                    poster={product.video.poster}
+                    controls
+                    muted
+                    playsInline
+                    preload="none"
+                    width={product.video.ancho ?? 720}
+                    height={product.video.alto ?? 1280}
+                    aria-label={product.video.titulo}
+                    className={`mt-12 h-auto rounded-2xl border border-white/10 bg-black ${(product.video.ancho ?? 720) > (product.video.alto ?? 1280) ? "w-full max-w-4xl" : "mx-auto w-full max-w-xs"}`}
+                  />
+                )}
                 <div className={`mt-12 grid gap-4 ${product.capturas[0].ancho > product.capturas[0].alto ? "md:grid-cols-2" : "grid-cols-2 md:grid-cols-4"}`}>
                   {product.capturas.map((c) => (
                     <Image
