@@ -4,7 +4,7 @@ import { products } from "./lib/products";
 
 // Bump this when the homepage or blog index content actually changes —
 // `new Date()` on every build made lastmod meaningless for crawlers.
-const SITE_LAST_UPDATED = new Date("2026-12-09");
+const SITE_LAST_UPDATED = new Date("2026-12-15");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -51,8 +51,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: "https://www.tuweb-accesible.com/contacto",
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: "https://www.tuweb-accesible.com/nosotros",
-      lastModified: SITE_LAST_UPDATED,
+      lastModified: new Date("2026-12-09"),
       changeFrequency: "monthly",
       priority: 0.7,
     },

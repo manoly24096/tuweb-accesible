@@ -21,6 +21,7 @@ const links = [
   { href: "/software/comandachat", label: "ComandaChat" },
   { href: "/#dominios", label: "Su dirección web" },
   { href: "/nosotros", label: "Nosotros" },
+  { href: "/contacto", label: "Contacto" },
   { href: "/blog", label: "Blog" },
   { href: "/#faq", label: "Preguntas" },
 ];

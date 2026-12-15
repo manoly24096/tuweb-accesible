@@ -1,3 +1,5 @@
+import { HORARIO_SCHEMA } from "../lib/contacto";
+
 export default function StructuredData() {
   const schema = {
     "@context": "https://schema.org",
@@ -31,6 +33,7 @@ export default function StructuredData() {
       { "@type": "City", name: "Callao" },
     ],
     priceRange: "S/",
+    openingHoursSpecification: HORARIO_SCHEMA,
     serviceType: ["Diseño web", "Desarrollo de aplicaciones móviles", "Software a medida", "Sistemas para negocios", "Facturación electrónica"],
     knowsLanguage: "es",
   };
