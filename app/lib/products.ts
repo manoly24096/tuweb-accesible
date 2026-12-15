@@ -90,6 +90,7 @@ export const products: Product[] = [
     logo: "/productos/comandachat.png",
     logoNombre: { claro: "/productos/comandachat-nombre-claro.svg", oscuro: "/productos/comandachat-nombre-oscuro.svg", ancho: 665, alto: 106 },
     whatsappTema: "comandachat",
+    demoUrl: "/demos/comandachat",
     tag: "Producto para restaurantes",
     audience: "Restaurantes",
     metaTitle: "Pedidos por WhatsApp con IA en Lima y Callao | ComandaChat",
@@ -501,7 +502,7 @@ export const products: Product[] = [
       { name: "Origen de cada venta", detail: "Sabe si el pedido vino de TikTok, un live, Instagram o WhatsApp." },
       { name: "Importación de productos", detail: "Carga del catálogo desde CSV o Excel." },
     ],
-    demoUrl: "https://adaris-joyeria.vercel.app/",
+    demoUrl: "/demos/tienda-online",
     faqs: [
       { q: "¿Qué es Tienda Online?", a: "Es una tienda virtual para negocios en Perú que venden por TikTok, Instagram y WhatsApp: catálogo con búsqueda por código, carrito, pago con Yape o Plin confirmado automáticamente y un panel para empacar y enviar cada pedido." },
       { q: "¿Cómo encuentra la clienta el producto que vio en un video?", a: "Escribe el código que vio en el video o en el live y la tienda le muestra el producto al instante, sin recorrer todo el catálogo." },

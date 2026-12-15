@@ -23,6 +23,16 @@ const DEMOS: Record<string, string> = {
   avisapago: "avisapago",
   bodegasmart: "bodegasmart",
   qolque: "qolque",
+  comandachat: "comandachat",
+  "tienda-online": "tienda-online",
+};
+
+// Aviso propio de una demo, debajo de la descripción de la portada.
+const AVISOS: Record<string, { texto: string; enlace: { href: string; label: string } }> = {
+  comandachat: {
+    texto: "ComandaChat no va solo: viene integrado a RestaurantSmart, nuestro sistema para restaurantes, para que cada pedido de WhatsApp llegue al mismo panel del salón, la cocina y la caja.",
+    enlace: { href: "/demos/restaurantsmart", label: "Ver la demo de RestaurantSmart" },
+  },
 };
 
 const serif = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-demo-serif" });
@@ -78,6 +88,7 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
   const whatsapp =
     "https://wa.me/51921773497?text=" +
     encodeURIComponent(`Hola, vi la demo de ${product.name} y quiero más información.`);
+  const aviso = AVISOS[slug];
   const seccion = product.secciones?.[0];
   const faqs = (product.faqs ?? []).slice(0, 4);
   const capturas = product.features.slice(0, 3).map((f) => f.name);
@@ -116,6 +127,14 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
                 {ficha.problema.titulo}
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#c4c8d2]">{product.description}</p>
+              {aviso && (
+                <p className="mt-4 max-w-xl rounded-2xl border border-white/15 bg-white/[0.04] p-4 leading-relaxed text-[#eef0f4]">
+                  {aviso.texto}{" "}
+                  <a href={aviso.enlace.href} className="font-semibold text-(--acento-osc) underline underline-offset-4">
+                    {aviso.enlace.label}
+                  </a>
+                </p>
+              )}
               <div className="mt-8 flex flex-wrap items-center gap-6">
                 {product.playStoreUrl ? (
                   <a href={product.playStoreUrl} target="_blank" rel="noopener noreferrer" className={boton}>
