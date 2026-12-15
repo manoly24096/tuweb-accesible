@@ -524,7 +524,7 @@ export const products: Product[] = [
       { name: "Origen de cada venta", detail: "Sabe si el pedido vino de TikTok, un live, Instagram o WhatsApp." },
       { name: "Importación de productos", detail: "Carga del catálogo desde CSV o Excel." },
     ],
-    demoUrl: "https://adaris-joyeria.vercel.app/",
+    // Sin demoUrl: la tienda de la clienta no se enlaza en ningún lado (pedido de Manu, 15 dic 2026).
     faqs: [
       { q: "¿Qué es Tienda Online?", a: "Es una tienda virtual para negocios en Perú que venden por TikTok, Instagram y WhatsApp: catálogo con búsqueda por código, carrito, pago con Yape o Plin confirmado automáticamente y un panel para empacar y enviar cada pedido." },
       { q: "¿Cómo encuentra la clienta el producto que vio en un video?", a: "Escribe el código que vio en el video o en el live y la tienda le muestra el producto al instante, sin recorrer todo el catálogo." },

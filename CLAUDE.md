@@ -79,7 +79,7 @@ Products the agency built as bespoke client work and later turned into standalon
 | FacturacionSmart | `facturacionsmart` | Electronic invoicing direct to SUNAT (UBL 2.1, no third-party facturador) |
 | AvisaPago (antes YaLlegó; redirect desde /software/yallego) | `avisapago` | Bodegas/comercios: Android app that announces Yape/Plin payments by voice (demoUrl = GitHub Pages download page) |
 | BodegaSmart | `bodegasmart` | Bodegas: mobile POS + inventory PWA (no public demo — `demoUrl` omitted, so the demo button is hidden) |
-| Tienda Online | `tienda-online` | Online store for social-media sellers; demo = client store adaris-joyeria.vercel.app |
+| Tienda Online | `tienda-online` | Online store for social-media sellers; never link the client store (Adaris); its demo will be /demos/tienda-online |
 | Qolque | `qolque` | Personal finance **Android app** (Kotlin, project `../../Qolque_android`): reads Yape/Plin/bank notifications and logs income/expenses automatically; fixed payments, debts, budgets, savings goals; data stays on the phone, backup to the user's Google Drive. Demo = qolque-landing.vercel.app (the source of truth for claims). The older web app (qolque-web, last updated 2026-09) is abandoned — don't claim receipt scanning, AI assistant, shared expenses or daily projection |
 
 The origin story ("nació como el sistema a medida de...") is real and consistent across the product page, `/nosotros`, and the homepage card — keep new copy consistent with it rather than inventing new claims about these products. When adding a new product, fetch and read its real `demoUrl` landing page first (features, framing, exact claims) rather than inventing plausible-sounding functionality.
