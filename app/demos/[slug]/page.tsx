@@ -46,11 +46,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const d = datos(slug);
   if (!d) return {};
+  const conVideo = d.product.video ? "video, " : "";
   return {
-    title: `Demo de ${d.product.name} | Tu Web Accesible`,
-    description: d.product.metaDescription,
+    title: `${d.product.name} en vivo: ${conVideo}pantallas y pasos | Tu Web Accesible`,
+    description: `Mire ${d.product.name} funcionando con datos de ejemplo: ${conVideo}pantallas reales y cómo se usa en el día a día.`,
     alternates: { canonical: `/demos/${slug}` },
-    robots: { index: false, follow: true },
+    // Ya no repite la ficha: aquí va el programa funcionando, así que se indexa.
+    robots: { index: true, follow: true },
   };
 }
 
@@ -79,10 +81,37 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
   const whatsapp =
     "https://wa.me/51921773497?text=" +
     encodeURIComponent(`Hola, vi la demo de ${product.name} y quiero más información.`);
-  const seccion = product.secciones?.[0];
-  const faqs = (product.faqs ?? []).slice(0, 4);
   const capturas = product.features.slice(0, 3).map((f) => f.name);
-  const frases = ficha.problema.items.map((i) => i.frase);
+  const fichaUrl = `/software/${product.slug}`;
+  const base = "https://www.tuweb-accesible.com";
+
+  // El video y las capturas viven aquí (la ficha solo enlaza a esta página).
+  const esquema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: `${product.name} en vivo`,
+      url: `${base}/demos/${slug}`,
+      about: { "@type": "SoftwareApplication", name: product.name, url: `${base}${fichaUrl}` },
+      ...(product.capturas?.length
+        ? { primaryImageOfPage: `${base}${product.capturas[0].src}`, image: product.capturas.map((c) => `${base}${c.src}`) }
+        : {}),
+    },
+    ...(product.video
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            name: product.video.titulo,
+            description: product.video.descripcion,
+            thumbnailUrl: `${base}${product.video.poster}`,
+            contentUrl: `${base}${product.video.src}`,
+            uploadDate: product.video.subido,
+            duration: product.video.duracion,
+          },
+        ]
+      : []),
+  ];
   const estilo = { "--acento": ficha.acento.claro, "--acento-osc": ficha.acento.oscuro } as CSSProperties;
 
   const boton =
@@ -107,16 +136,19 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
       </header>
       </div>
 
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(esquema) }} />
       <main>
-        {/* Portada */}
+        {/* Portada: casi sin texto; la información completa está en la ficha. */}
         <section>
           <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-2 md:items-center md:py-24">
             <div>
-              <Eyebrow>{product.tag}</Eyebrow>
+              <Eyebrow>En vivo · datos de ejemplo</Eyebrow>
               <h1 className="mt-6 font-[family-name:var(--font-demo-serif)] text-4xl leading-[1.1] tracking-tight md:text-5xl">
-                {ficha.problema.titulo}
+                Así funciona {product.name}
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#c4c8d2]">{product.description}</p>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#c4c8d2]">
+                {product.video ? "Un caso completo en video, las pantallas reales y los pasos del día a día." : "Las pantallas y los pasos del día a día."}
+              </p>
               <div className="mt-8 flex flex-wrap items-center gap-6">
                 {product.playStoreUrl ? (
                   <a href={product.playStoreUrl} target="_blank" rel="noopener noreferrer" className={boton}>
@@ -127,58 +159,13 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
                     Escríbenos por WhatsApp <Flecha />
                   </a>
                 )}
-                <a href="#modulos" className="text-[#c4c8d2] underline decoration-white/30 underline-offset-4 hover:text-white">
-                  Ver qué incluye
+                <a href={fichaUrl} className="text-[#c4c8d2] underline decoration-white/30 underline-offset-4 hover:text-white">
+                  Ver la ficha completa
                 </a>
               </div>
             </div>
             <div className="rounded-3xl bg-white/[0.03] p-4">
               <Mockup mockup={ficha.mockup} />
-            </div>
-          </div>
-        </section>
-
-        {/* Banda de frases */}
-        <div className="overflow-hidden border-y border-white/10 py-4 font-[family-name:var(--font-demo-mono)] text-xs uppercase tracking-[0.25em] text-[#a3a8b4]">
-          <div className="flex w-max gap-8 whitespace-nowrap motion-safe:animate-[demo-banda_40s_linear_infinite]">
-            {[...frases, ...frases, ...frases, ...frases].map((f, i) => (
-              <span key={i} className="inline-flex items-center gap-8">
-                {f} <span className="text-(--acento-osc)" aria-hidden="true">✦</span>
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* El problema */}
-        <section className="mx-auto max-w-6xl px-6 py-20">
-          <Eyebrow>Lo que pasa hoy</Eyebrow>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {ficha.problema.items.map((i) => (
-              <div key={i.frase} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-                <p className="font-[family-name:var(--font-demo-serif)] text-2xl text-(--acento-osc)">{i.frase}</p>
-                <p className="mt-3 leading-relaxed text-[#a3a8b4]">{i.detalle}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Módulos */}
-        <section id="modulos" className="scroll-mt-28 border-t border-white/10">
-          <div className="mx-auto max-w-6xl px-6 py-20">
-            <Eyebrow>Qué incluye</Eyebrow>
-            <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-demo-serif)] text-4xl leading-tight md:text-5xl">
-              Todo lo que hace {product.name}.
-            </h2>
-            <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {product.features.map((f, i) => (
-                <div key={f.name} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-                  <span className="font-[family-name:var(--font-demo-mono)] text-xs text-(--acento-osc)">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-3 font-[family-name:var(--font-demo-serif)] text-2xl">{f.name}</h3>
-                  <p className="mt-3 leading-relaxed text-[#a3a8b4]">{f.detail}</p>
-                </div>
-              ))}
             </div>
           </div>
         </section>
@@ -239,19 +226,6 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
           </div>
         </section>
 
-        {/* El diferencial */}
-        {seccion && (
-          <section className="border-t border-white/10">
-            <div className="mx-auto max-w-3xl px-6 py-20">
-              <Eyebrow>{seccion.eyebrow}</Eyebrow>
-              <h2 className="mt-4 font-[family-name:var(--font-demo-serif)] text-4xl leading-tight md:text-5xl">{seccion.titulo}</h2>
-              {seccion.parrafos.map((p) => (
-                <p key={p} className="mt-6 leading-relaxed text-[#c4c8d2]">{p}</p>
-              ))}
-            </div>
-          </section>
-        )}
-
         {/* Pasos */}
         <section className="border-t border-white/10">
           <div className="mx-auto max-w-6xl px-6 py-20">
@@ -271,23 +245,6 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
           </div>
         </section>
 
-        {/* Preguntas */}
-        {faqs.length > 0 && (
-          <section className="border-t border-white/10">
-            <div className="mx-auto max-w-3xl px-6 py-20">
-              <Eyebrow>Preguntas frecuentes</Eyebrow>
-              <dl className="mt-8 space-y-6">
-                {faqs.map((f) => (
-                  <div key={f.q} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-                    <dt className="font-[family-name:var(--font-demo-serif)] text-xl">{f.q}</dt>
-                    <dd className="mt-2 leading-relaxed text-[#a3a8b4]">{f.a}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </section>
-        )}
-
         {/* Cierre */}
         <section className="border-t border-white/10">
           <div className="mx-auto max-w-3xl px-6 py-24 text-center">
@@ -296,6 +253,12 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
             </h2>
             <p className="mt-6 text-lg text-[#c4c8d2]">
               Cuéntenos cómo trabaja hoy y le mostramos {product.name} funcionando.
+            </p>
+            <p className="mt-4 text-[#a3a8b4]">
+              ¿Quiere saber todo lo que incluye y cómo lo instalamos?{" "}
+              <a href={fichaUrl} className="text-[#eef0f4] underline decoration-white/30 underline-offset-4 hover:text-white">
+                Vea la ficha
+              </a>
             </p>
             <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={`mt-8 ${boton}`}>
               Escríbenos por WhatsApp <Flecha />

@@ -79,23 +79,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     audience: { "@type": "Audience", audienceType: product.audience },
     creator: ORGANIZATION,
     url: `https://www.tuweb-accesible.com/software/${product.slug}`,
-    ...(product.capturas?.length
-      ? { screenshot: product.capturas.map((c) => `https://www.tuweb-accesible.com${c.src}`) }
-      : {}),
   };
 
-  const videoSchema = product.video
-    ? {
-        "@context": "https://schema.org",
-        "@type": "VideoObject",
-        name: product.video.titulo,
-        description: product.video.descripcion,
-        thumbnailUrl: `https://www.tuweb-accesible.com${product.video.poster}`,
-        contentUrl: `https://www.tuweb-accesible.com${product.video.src}`,
-        uploadDate: product.video.subido,
-        duration: product.video.duracion,
-      }
-    : null;
+  // La ficha es para decidir (información); el programa funcionando (video,
+  // capturas, pasos) vive en su página en vivo, para no repetir lo mismo.
+  const enVivo = product.demoUrl?.startsWith("/demos/") ? product.demoUrl : undefined;
 
   const breadcrumbs = breadcrumbSchema([
     { name: "Inicio", path: "/" },
@@ -132,7 +120,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([schema, breadcrumbs, ...(faqSchema ? [faqSchema] : []), ...(videoSchema ? [videoSchema] : [])]) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([schema, breadcrumbs, ...(faqSchema ? [faqSchema] : [])]) }}
       />
       <Navbar />
       <main style={acentoVars} className="bg-surface dark:bg-surface-dark transition-colors duration-300">
@@ -213,7 +201,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                       {...(product.demoUrl.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
                       className="inline-flex items-center gap-1.5 min-h-12 mt-3 text-primary font-semibold underline-offset-4 hover:underline rounded-lg"
                     >
-                      Ver la página de {product.name} <span aria-hidden>↗</span>
+                      Verlo en vivo <span aria-hidden>→</span>
                     </a>
                   )}
                 </>
@@ -240,7 +228,35 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 </div>
               )}
             </div>
-            {ficha && <Mockup mockup={ficha.mockup} />}
+            {enVivo ? (
+              <aside className="rounded-3xl border border-border dark:border-border-dark bg-surface-alt dark:bg-surface-alt-dark p-8 card-shadow">
+                <span className={`eyebrow ${acento}`}>En resumen</span>
+                <dl className="mt-5 space-y-5">
+                  <div>
+                    <dt className="text-sm font-semibold text-text-soft dark:text-text-dark-soft">Para quién es</dt>
+                    <dd className="mt-1 text-text dark:text-text-dark leading-relaxed">{product.audience}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-sm font-semibold text-text-soft dark:text-text-dark-soft">Qué incluye</dt>
+                    <dd className="mt-1 text-text dark:text-text-dark leading-relaxed">
+                      {product.features.length} funciones, explicadas abajo una por una
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-sm font-semibold text-text-soft dark:text-text-dark-soft">Cómo nació</dt>
+                    <dd className="mt-1 text-text dark:text-text-dark leading-relaxed">De un negocio real; le contamos la historia más abajo</dd>
+                  </div>
+                </dl>
+                <Link
+                  href={enVivo}
+                  className="press mt-7 inline-flex w-full items-center justify-center gap-2 min-h-12 px-6 rounded-2xl font-semibold text-white dark:text-surface-dark bg-(--acento) dark:bg-(--acento-osc) hover:brightness-110"
+                >
+                  Verlo funcionando <span aria-hidden>→</span>
+                </Link>
+              </aside>
+            ) : (
+              ficha && <Mockup mockup={ficha.mockup} />
+            )}
           </div>
         </section>
 
@@ -265,8 +281,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </section>
         )}
 
-        {/* 3. Cómo funciona, en tres pasos. */}
-        {ficha && (
+        {/* 3. Cómo funciona, en tres pasos (si tiene página en vivo, los pasos van allá). */}
+        {ficha && !enVivo && (
           <section className="py-20 md:py-24 px-6">
             <div className="max-w-6xl mx-auto">
               <span className={`eyebrow ${acento}`}>Cómo funciona</span>
@@ -309,45 +325,31 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        {/* 4b. Capturas reales del programa, cuando las hay (datos de ejemplo). */}
-        {product.capturas?.length ? (
-          <section className="py-20 md:py-24 px-6">
+        {/* 4b. El programa funcionando está en su página en vivo: aquí solo el enlace. */}
+        {enVivo && (
+          <section className="px-6 pb-4">
             <div className="max-w-6xl mx-auto">
-              <span className={`eyebrow ${acento}`}>Capturas</span>
-              <h2 className="display-sm text-text dark:text-text-dark mt-3 mb-4">Así se ve {product.name} por dentro</h2>
-              <p className="text-text-soft dark:text-text-dark-soft mb-10">Pantallas reales del programa, con datos de ejemplo.</p>
-              <div className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory">
-                {product.video && (
-                  <figure className={`shrink-0 snap-start ${(product.video.ancho ?? 720) > (product.video.alto ?? 1280) ? "w-[85vw] max-w-xl md:w-[36rem]" : "w-56 md:w-64"}`}>
-                    <video
-                      src={product.video.src}
-                      poster={product.video.poster}
-                      controls
-                      playsInline
-                      preload="none"
-                      width={product.video.ancho ?? 720}
-                      height={product.video.alto ?? 1280}
-                      aria-label={product.video.titulo}
-                      className="w-full h-auto rounded-2xl border border-border dark:border-border-dark card-shadow bg-black"
-                    />
-                  </figure>
-                )}
-                {product.capturas.map((c) => (
-                  <figure key={c.src} className={`shrink-0 snap-start ${c.ancho > c.alto ? "w-[85vw] max-w-xl md:w-[36rem]" : "w-56 md:w-64"}`}>
-                    <Image
-                      src={c.src}
-                      alt={c.alt}
-                      width={c.ancho}
-                      height={c.alto}
-                      sizes={c.ancho > c.alto ? "(min-width: 768px) 576px, 85vw" : "(min-width: 768px) 256px, 224px"}
-                      className="w-full h-auto rounded-2xl border border-border dark:border-border-dark card-shadow"
-                    />
-                  </figure>
-                ))}
-              </div>
+              <Link
+                href={enVivo}
+                className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-3xl border border-border dark:border-border-dark p-8 hover:-translate-y-0.5 transition-transform"
+                style={{ background: "color-mix(in oklch, var(--acento, var(--color-primary)) 9%, transparent)" }}
+              >
+                <span>
+                  <span className={`eyebrow ${acento}`}>En vivo</span>
+                  <span className="block text-2xl font-bold text-text dark:text-text-dark mt-2">Mire {product.name} funcionando</span>
+                  <span className="block text-text-soft dark:text-text-dark-soft mt-1">
+                    {product.video || product.capturas?.length
+                      ? "El video de un caso completo, las pantallas reales y los pasos del día a día, con datos de ejemplo."
+                      : "Las pantallas y los pasos del día a día, con datos de ejemplo."}
+                  </span>
+                </span>
+                <span className={`inline-flex items-center gap-2 font-semibold ${acento}`}>
+                  Ver en vivo <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+                </span>
+              </Link>
             </div>
           </section>
-        ) : null}
+        )}
 
         {/* 5. En la práctica: el día a día con el sistema, y de dónde salió (al costado). */}
         <section className="py-20 md:py-24 px-6">
