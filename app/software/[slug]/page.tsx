@@ -114,7 +114,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               {product.logo ? (
                 <span className="flex items-center gap-4">
                   <Image src={product.logo} alt="" width={64} height={64} priority className="shrink-0 rounded-2xl" />
-                  <NombreProducto product={product} className="h-11 md:h-14" priority />
+                  <NombreProducto product={product} className="h-11 md:h-14 min-w-0 max-w-full object-contain object-left" priority />
                 </span>
               ) : (
                 product.name

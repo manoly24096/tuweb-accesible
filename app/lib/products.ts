@@ -28,6 +28,8 @@ export const products: Product[] = [
   {
     slug: "restaurantsmart",
     name: "RestaurantSmart",
+    logo: "/productos/restaurantsmart.png",
+    logoNombre: { claro: "/productos/restaurantsmart-nombre-claro.svg", oscuro: "/productos/restaurantsmart-nombre-oscuro.svg", ancho: 751, alto: 106 },
     tag: "Producto para restaurantes",
     audience: "Restaurantes",
     metaTitle: "Sistema para restaurantes en Perú | RestaurantSmart",
@@ -270,6 +272,8 @@ export const products: Product[] = [
   {
     slug: "facturacionsmart",
     name: "FacturacionSmart",
+    logo: "/productos/facturacionsmart.png",
+    logoNombre: { claro: "/productos/facturacionsmart-nombre-claro.svg", oscuro: "/productos/facturacionsmart-nombre-oscuro.svg", ancho: 1009, alto: 124 },
     tag: "Producto para facturación electrónica",
     audience: "Negocios que emiten facturas y boletas electrónicas",
     metaTitle: "Factura online 2.1 SUNAT: cómo emitirla y una alternativa",
@@ -422,6 +426,8 @@ export const products: Product[] = [
   {
     slug: "tienda-online",
     name: "Tienda Online",
+    logo: "/productos/tienda-online.png",
+    logoNombre: { claro: "/productos/tienda-online-nombre-claro.svg", oscuro: "/productos/tienda-online-nombre-oscuro.svg", ancho: 574, alto: 106 },
     tag: "Producto para tiendas online",
     audience: "Negocios que venden por TikTok, Instagram y WhatsApp",
     metaTitle: "Tienda virtual para vender por TikTok | Tienda Online",

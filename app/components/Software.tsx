@@ -65,8 +65,8 @@ export default function Software() {
                   <Image src={product.logo} alt="" width={40} height={40} className="shrink-0 rounded-[10px]" />
                 )}
                 {/* El enlace cubre toda la tarjeta (after:inset-0); el de la demo queda encima con z-10. */}
-                <Link href={`/software/${product.slug}`} className="after:absolute after:inset-0 after:rounded-2xl">
-                  <NombreProducto product={product} className="h-7" />
+                <Link href={`/software/${product.slug}`} className="min-w-0 after:absolute after:inset-0 after:rounded-2xl">
+                  <NombreProducto product={product} className="h-7 max-w-full object-contain object-left" />
                 </Link>
               </h3>
               <p className="text-text-soft dark:text-text-dark-soft leading-relaxed mb-6 max-w-[62ch]">{product.description}</p>
