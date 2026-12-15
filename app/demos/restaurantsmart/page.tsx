@@ -21,9 +21,9 @@ const WHATSAPP =
   "https://wa.me/51921773497?text=" +
   encodeURIComponent("Hola, quiero saber más sobre RestaurantSmart para mi restaurante.");
 
-// Enlace para descargar el programa. Vacío hasta que Manu lo pase: mientras
-// sea null, el botón se muestra como pendiente y no lleva a ningún lado.
-const DESCARGA_URL: string | null = null;
+// Enlace para entrar al programa (la plantilla de MesaFlow, sin datos de
+// clientes). Si se deja en null, el botón se muestra como pendiente.
+const PROGRAMA_URL: string | null = "https://mesaflow-plantilla.vercel.app";
 
 // Capturas del programa. Faltan: cada una se muestra como un espacio marcado.
 // Cuando estén, se ponen en /public/demos/restaurantsmart/ y se llena `src`.
@@ -196,13 +196,13 @@ export default function DemoRestaurantSmart() {
               )}
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              {DESCARGA_URL ? (
-                <a href={DESCARGA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full bg-[#f2ebe1] px-7 py-3.5 font-medium text-[#120d0a]">
-                  Descargar la app <Flecha />
+              {PROGRAMA_URL ? (
+                <a href={PROGRAMA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full bg-[#f2ebe1] px-7 py-3.5 font-medium text-[#120d0a]">
+                  Abrir el programa <Flecha />
                 </a>
               ) : (
                 <span aria-disabled="true" className="inline-flex cursor-not-allowed items-center gap-3 rounded-full border-2 border-dashed border-white/25 px-7 py-3.5 font-medium text-[#a59a8f]">
-                  Descargar la app <span className="font-[family-name:var(--font-demo-mono)] text-[11px] uppercase tracking-[0.15em]">Enlace pendiente</span>
+                  Abrir el programa <span className="font-[family-name:var(--font-demo-mono)] text-[11px] uppercase tracking-[0.15em]">Enlace pendiente</span>
                 </span>
               )}
             </div>
