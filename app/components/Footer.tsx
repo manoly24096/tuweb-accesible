@@ -15,6 +15,7 @@ const links = [
   { href: "/diseno-web-lima-callao", label: "Diseño web" },
   { href: "/sistemas-y-apps-para-negocios", label: "Sistemas y apps" },
   { href: "/sistema-de-ventas-lima-callao", label: "Sistema de ventas" },
+  { href: "/tarjetas-nfc-lima-callao", label: "Tarjetas NFC" },
   { href: "/#software", label: "Sistemas" },
   { href: "/software/comandachat", label: "ComandaChat" },
   { href: "/#dominios", label: "Su dirección web" },

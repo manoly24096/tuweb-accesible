@@ -103,6 +103,19 @@ const servicios: Servicio[] = [
     ideal: "Negocios que hoy pasan sus ventas a mano de un sistema a otro para emitir comprobantes.",
     link: { label: "Cómo funciona la facturación electrónica en Perú", href: "/blog/facturacion-electronica-directo-a-sunat" },
   },
+  {
+    name: "Tarjetas de presentación NFC",
+    detail:
+      "Tarjetas físicas con chip NFC que, al acercarlas al celular, abren su perfil digital. Con un código QR de respaldo para los celulares sin NFC.",
+    incluye: [
+      "Chip NFC NXP original (NTAG215)",
+      "Tarjeta de PVC impresa a todo color con su diseño",
+      "Perfil digital con WhatsApp, guardar contacto y redes",
+      "Datos que se actualizan sin reimprimir la tarjeta",
+    ],
+    ideal: "Profesionales, equipos de venta y negocios que reparten tarjetas y quieren que el cliente les escriba al momento.",
+    link: { label: "Tarjetas de presentación NFC en Lima y Callao", href: "/tarjetas-nfc-lima-callao" },
+  },
 ];
 
 const proceso = [
@@ -214,7 +227,7 @@ export default function ServiciosPage() {
           <div className="max-w-5xl mx-auto">
             <span className="eyebrow text-primary">Qué hacemos</span>
             <h2 className="text-2xl font-bold text-text dark:text-text-dark mt-3 mb-10">
-              Seis formas de trabajar con nosotros
+              Siete formas de trabajar con nosotros
             </h2>
             <div className="grid sm:grid-cols-2 gap-5">
               {servicios.map((s) => (
