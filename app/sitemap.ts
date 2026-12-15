@@ -45,6 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: "https://www.tuweb-accesible.com/tienda-virtual-lima-callao",
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: "https://www.tuweb-accesible.com/nosotros",
       lastModified: SITE_LAST_UPDATED,
       changeFrequency: "monthly",

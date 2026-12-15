@@ -9,6 +9,7 @@ const MENSAJES: Record<string, string> = {
   ventas: "Hola, quiero ver el sistema de ventas para mi bodega",
   comandachat: "Hola, quiero ver ComandaChat para los pedidos por WhatsApp de mi restaurante",
   tarjetas: "Hola, quiero tarjetas de presentación NFC para mi negocio",
+  tienda: "Hola, quiero una tienda virtual para vender por TikTok y redes",
 };
 
 export function whatsappDirect(tema?: string): string {
