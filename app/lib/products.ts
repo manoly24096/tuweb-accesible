@@ -482,7 +482,7 @@ export const products: Product[] = [
     logoNombre: { claro: "/productos/tienda-online-nombre-claro.svg", oscuro: "/productos/tienda-online-nombre-oscuro.svg", ancho: 574, alto: 106 },
     tag: "Producto para tiendas online",
     audience: "Negocios que venden por TikTok, Instagram y WhatsApp",
-    metaTitle: "Tienda virtual con pago por Yape en Lima y Callao | Tienda Online",
+    metaTitle: "Tienda online para vender por TikTok con Yape | Tienda Online",
     metaDescription:
       "Tienda virtual para negocios de Lima y Callao: catálogo por código, carrito, pedidos con pago por Yape o Plin conciliado automáticamente y panel de envíos.",
     description:
