@@ -84,6 +84,19 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       : {}),
   };
 
+  const videoSchema = product.video
+    ? {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        name: product.video.titulo,
+        description: product.video.descripcion,
+        thumbnailUrl: `https://www.tuweb-accesible.com${product.video.poster}`,
+        contentUrl: `https://www.tuweb-accesible.com${product.video.src}`,
+        uploadDate: product.video.subido,
+        duration: product.video.duracion,
+      }
+    : null;
+
   const breadcrumbs = breadcrumbSchema([
     { name: "Inicio", path: "/" },
     { name: product.name, path: `/software/${product.slug}` },
@@ -119,7 +132,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([schema, breadcrumbs, ...(faqSchema ? [faqSchema] : [])]) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([schema, breadcrumbs, ...(faqSchema ? [faqSchema] : []), ...(videoSchema ? [videoSchema] : [])]) }}
       />
       <Navbar />
       <main style={acentoVars} className="bg-surface dark:bg-surface-dark transition-colors duration-300">
@@ -300,6 +313,22 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <h2 className="display-sm text-text dark:text-text-dark mt-3 mb-4">Así se ve {product.name} por dentro</h2>
               <p className="text-text-soft dark:text-text-dark-soft mb-10">Pantallas reales del programa, con datos de ejemplo.</p>
               <div className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory">
+                {product.video && (
+                  <figure className="shrink-0 w-56 md:w-64 snap-start">
+                    <video
+                      src={product.video.src}
+                      poster={product.video.poster}
+                      controls
+                      muted
+                      playsInline
+                      preload="none"
+                      width={720}
+                      height={1280}
+                      aria-label={product.video.titulo}
+                      className="w-full h-auto rounded-2xl border border-border dark:border-border-dark card-shadow bg-black"
+                    />
+                  </figure>
+                )}
                 {product.capturas.map((c) => (
                   <figure key={c.src} className="shrink-0 w-56 md:w-64 snap-start">
                     <Image

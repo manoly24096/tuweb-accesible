@@ -27,6 +27,8 @@ export type Product = {
   // Opcional: capturas reales del programa (WebP liviano en /public, con datos de ejemplo).
   // Se muestran en la ficha y en la demo, y van en los datos estructurados.
   capturas?: { src: string; alt: string; ancho: number; alto: number }[];
+  // Opcional: video corto del programa (MP4 liviano en /public, sin sonido), primero en la fila de capturas.
+  video?: { src: string; poster: string; titulo: string; descripcion: string; subido: string; duracion: string };
 };
 
 export const products: Product[] = [
@@ -385,6 +387,14 @@ export const products: Product[] = [
   {
     slug: "avisapago",
     name: "AvisaPago",
+    video: {
+      src: "/videos/avisapago.mp4",
+      poster: "/videos/avisapago-portada.webp",
+      titulo: "AvisaPago por dentro: cómo lee en voz alta cada Yape y Plin",
+      descripcion: "Recorrido de 41 segundos por las pantallas de AvisaPago, con datos de ejemplo: pagos del día, modo mostrador, cierre por persona, celulares de caja, ajustes y ayuda.",
+      subido: "2026-12-15",
+      duracion: "PT41S",
+    },
     capturas: [
       { src: "/capturas/avisapago/avisapago-5-inicio-con-pagos.webp", alt: "AvisaPago: inicio con lo recibido hoy, separado en Yape y Plin, con datos de ejemplo", ancho: 720, alto: 1440 },
       { src: "/capturas/avisapago/avisapago-6-detalle.webp", alt: "AvisaPago: lista de pagos del día con la hora, el nombre y el monto de cada Yape y Plin, con datos de ejemplo", ancho: 720, alto: 1440 },
