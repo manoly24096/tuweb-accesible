@@ -34,9 +34,9 @@ export const products: Product[] = [
     logoNombre: { claro: "/productos/restaurantsmart-nombre-claro.svg", oscuro: "/productos/restaurantsmart-nombre-oscuro.svg", ancho: 751, alto: 106 },
     tag: "Producto para restaurantes",
     audience: "Restaurantes",
-    metaTitle: "Sistema para restaurantes en Perú | RestaurantSmart",
+    metaTitle: "Sistema para restaurantes en Lima y Callao | RestaurantSmart",
     metaDescription:
-      "Sistema para restaurantes en Perú: salón con comanda a cocina, delivery con bot de WhatsApp, caja por turno, crédito corporativo y reportes. Pida su demo.",
+      "Sistema para restaurantes en Lima y Callao: salón, delivery con bot de WhatsApp, caja por turno, crédito corporativo y reportes. Pida su demo.",
     description:
       "El sistema operativo de su restaurante: salón, delivery con bot de WhatsApp, caja, crédito corporativo, reportes y motorizados, todo integrado en un solo panel.",
     origin: [
@@ -92,7 +92,7 @@ export const products: Product[] = [
     whatsappTema: "comandachat",
     tag: "Producto para restaurantes",
     audience: "Restaurantes",
-    metaTitle: "Pedidos por WhatsApp con IA para restaurantes | ComandaChat",
+    metaTitle: "Pedidos por WhatsApp con IA en Lima y Callao | ComandaChat",
     metaDescription:
       "Pedidos por WhatsApp con IA para restaurantes en Lima y Callao: el chat envía la carta, toma el pedido y manda la comanda a cocina. Pida su demo.",
     description:
@@ -136,9 +136,9 @@ export const products: Product[] = [
     logoNombre: { claro: "/productos/mecasoft-nombre-claro.svg", oscuro: "/productos/mecasoft-nombre-oscuro.svg", ancho: 425, alto: 106 },
     tag: "Producto para talleres",
     audience: "Talleres mecánicos y de autogas",
-    metaTitle: "Software para talleres mecánicos y autogas | MecaSoft",
+    metaTitle: "Software para talleres mecánicos en Lima y Callao | MecaSoft",
     metaDescription:
-      "Software para talleres mecánicos y de autogas en Perú: checklist de ingreso, órdenes de trabajo, caja con Yape y Plin, inventario de repuestos y reportes.",
+      "Software para talleres mecánicos y de autogas en Lima y Callao: ingreso con checklist, órdenes de trabajo, caja con Yape y Plin, repuestos y reportes.",
     description:
       "Su taller, bajo control total: recepción, órdenes de trabajo, caja, inventario, rendimiento de mecánicos y reportes en un solo sistema, accesible desde cualquier dispositivo.",
     origin: [
@@ -185,9 +185,9 @@ export const products: Product[] = [
     logoNombre: { claro: "/productos/copilotosmart-nombre-claro.svg", oscuro: "/productos/copilotosmart-nombre-oscuro.svg", ancho: 704, alto: 106 },
     tag: "Producto para conductores",
     audience: "Conductores independientes",
-    metaTitle: "App para conductores de InDriver y Uber | CopilotoSmart",
+    metaTitle: "App para conductores de Uber en Lima y Callao | CopilotoSmart",
     metaDescription:
-      "App para conductores de InDriver, Uber, DiDi y Cabify en Perú: junta lo que gana en cada una, descuenta combustible y gastos, y muestra su ganancia real.",
+      "App para conductores de InDriver, Uber, DiDi y Cabify en Lima y Callao: junta sus ganancias, descuenta combustible y gastos, y muestra su ganancia real.",
     description:
       "Controle sus ganancias reales como conductor: junta lo que gana en Uber, Cabify, InDriver y DiDi, descuenta gastos reales de combustible y mantenimiento, y muestra su utilidad neta del día, no solo lo bruto.",
     origin: [
@@ -232,9 +232,9 @@ export const products: Product[] = [
     logoNombre: { claro: "/productos/barberiasmart-nombre-claro.svg", oscuro: "/productos/barberiasmart-nombre-oscuro.svg", ancho: 615, alto: 106 },
     tag: "Producto para barberías",
     audience: "Barberías",
-    metaTitle: "Sistema y software para barberías en Perú | BarberiaSmart",
+    metaTitle: "Sistema para barberías en Lima y Callao | BarberiaSmart",
     metaDescription:
-      "Sistema para administrar su barbería en Perú: agenda por barbero, comisiones automáticas, clientes sin cita y liquidaciones claras. Pida su demo.",
+      "Sistema para barberías en Lima y Callao: agenda por barbero, comisiones automáticas, clientes sin cita y liquidaciones claras. Pida su demo.",
     description:
       "Su barbería, bajo control total: agenda en tiempo real, comisiones automáticas por barbero, registro de clientes sin cita y ranking de desempeño, reemplazando hojas de cálculo y grupos de chat.",
     origin: [
@@ -279,9 +279,9 @@ export const products: Product[] = [
     logoNombre: { claro: "/productos/controlwash-nombre-claro.svg", oscuro: "/productos/controlwash-nombre-oscuro.svg", ancho: 537, alto: 106 },
     tag: "Producto para car wash",
     audience: "Car wash y lavaderos de autos",
-    metaTitle: "Software para car wash y lavaderos en Perú | ControlWash",
+    metaTitle: "Software para car wash en Lima y Callao | ControlWash",
     metaDescription:
-      "Software para car wash y lavaderos de autos en Perú: ingreso por placa, monitor del patio, comisiones, ventas, inventario y cierre de caja por turno.",
+      "Software para car wash y lavaderos en Lima y Callao: ingreso por placa, monitor del patio, comisiones, ventas, inventario y cierre de caja por turno.",
     description:
       "El sistema operativo de su car wash: ingreso y monitor de vehículos, comisiones del personal, ventas de mostrador, inventario, mantenimiento de equipos y cierre de caja por turno, todo en un solo tablero.",
     origin: [
@@ -327,9 +327,9 @@ export const products: Product[] = [
     logoNombre: { claro: "/productos/facturacionsmart-nombre-claro.svg", oscuro: "/productos/facturacionsmart-nombre-oscuro.svg", ancho: 1009, alto: 124 },
     tag: "Producto para facturación electrónica",
     audience: "Negocios que emiten facturas y boletas electrónicas",
-    metaTitle: "Factura online 2.1 SUNAT: cómo emitirla y una alternativa",
+    metaTitle: "Facturación electrónica en Lima y Callao | FacturacionSmart",
     metaDescription:
-      "Cómo emitir la factura online 2.1 en el portal SOL de SUNAT, sus límites, y cómo emitirla automática desde cada venta, con CDR, PDF y QR al instante.",
+      "Facturación electrónica para negocios de Lima y Callao: facturas y boletas UBL 2.1 enviadas directo a SUNAT desde cada venta, con CDR, PDF y QR al instante.",
     description:
       "Su motor propio de facturación electrónica: cada venta se convierte en factura o boleta UBL 2.1, firmada digitalmente y enviada directo a SUNAT, sin pasar por un facturador externo ni pagar comisión por comprobante.",
     origin: [
@@ -386,7 +386,7 @@ export const products: Product[] = [
     logoNombre: { claro: "/productos/avisapago-nombre-claro.svg", oscuro: "/productos/avisapago-nombre-oscuro.svg", ancho: 548, alto: 106 },
     tag: "Producto para bodegas y comercios",
     audience: "Bodegas, puestos de mercado y negocios que cobran con Yape o Plin",
-    metaTitle: "AvisaPago | App que avisa en voz alta cada Yape y Plin",
+    metaTitle: "App que avisa cada Yape y Plin en voz alta en Perú | AvisaPago",
     metaDescription:
       "App Android que anuncia en voz alta cada pago de Yape o Plin y lo reenvía cifrado a los celulares de la caja. Evite Yapes falsos. Descárguela en Google Play.",
     description:
@@ -434,9 +434,9 @@ export const products: Product[] = [
     logoNombre: { claro: "/productos/bodegasmart-nombre-claro.svg", oscuro: "/productos/bodegasmart-nombre-oscuro.svg", ancho: 640, alto: 99 },
     tag: "Producto para bodegas",
     audience: "Bodegas y tiendas de barrio",
-    metaTitle: "Sistema para bodegas: ventas e inventario | BodegaSmart",
+    metaTitle: "Sistema para bodegas en Lima y Callao | BodegaSmart",
     metaDescription:
-      "Cobra en 2 o 3 toques escaneando con la cámara del celular. Inventario, vencimientos, compras, cierre de turno y ganancia neta real para bodegas en Perú.",
+      "Sistema para bodegas en Lima y Callao: cobra en 2 o 3 toques con la cámara del celular, inventario, vencimientos, cierre de turno y ganancia neta real.",
     description:
       "El punto de venta de su bodega en el celular de cada vendedora: cobro en 2 o 3 toques usando la cámara como escáner, inventario de sala y almacén, vencimientos, compras, cierre de turno y la ganancia neta real para la dueña.",
     origin: [
@@ -482,9 +482,9 @@ export const products: Product[] = [
     logoNombre: { claro: "/productos/tienda-online-nombre-claro.svg", oscuro: "/productos/tienda-online-nombre-oscuro.svg", ancho: 574, alto: 106 },
     tag: "Producto para tiendas online",
     audience: "Negocios que venden por TikTok, Instagram y WhatsApp",
-    metaTitle: "Tienda virtual para vender por TikTok | Tienda Online",
+    metaTitle: "Tienda virtual con pago por Yape en Lima y Callao | Tienda Online",
     metaDescription:
-      "Tienda virtual con catálogo por código, carrito, pedidos con pago por Yape o Plin conciliado automáticamente y panel de pedidos y envíos para negocios en Perú.",
+      "Tienda virtual para negocios de Lima y Callao: catálogo por código, carrito, pedidos con pago por Yape o Plin conciliado automáticamente y panel de envíos.",
     description:
       "Su tienda virtual lista para vender desde TikTok y WhatsApp: catálogo con búsqueda por código, carrito, pedidos con pago por Yape o Plin confirmado automáticamente y un panel para empacar y enviar cada pedido.",
     origin: [
@@ -531,7 +531,7 @@ export const products: Product[] = [
     logoNombre: { claro: "/productos/qolque-nombre-claro.svg", oscuro: "/productos/qolque-nombre-oscuro.svg", ancho: 362, alto: 106 },
     tag: "Producto para finanzas personales",
     audience: "Personas y familias que quieren ordenar su dinero",
-    metaTitle: "App de finanzas personales para Perú, en soles | Qolque",
+    metaTitle: "App de finanzas personales en soles para Perú | Qolque",
     metaDescription:
       "App Android de finanzas personales en soles: anota solos sus Yape, Plin y pagos del banco, y ordena pagos fijos, deudas, presupuestos y metas de ahorro.",
     description:

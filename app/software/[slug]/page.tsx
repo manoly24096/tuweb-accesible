@@ -12,17 +12,17 @@ import { socialMeta, breadcrumbSchema, ORGANIZATION } from "../../lib/seo";
 
 // Complemento del H1 de cada ficha: la búsqueda del rubro, en palabras del cliente.
 const H1_RUBRO: Record<string, string> = {
-  restaurantsmart: "Sistema para restaurantes: salón, delivery y caja",
+  restaurantsmart: "Sistema para restaurantes en Lima y Callao: salón, delivery y caja",
   comandachat: "Pedidos por WhatsApp con IA para restaurantes en Lima y Callao",
-  tallersmart: "Software para talleres mecánicos y de autogas",
-  copilotosmart: "App para conductores de Uber, InDriver y DiDi",
-  barberiasmart: "Software para administrar una barbería",
-  controlwash: "Software para car wash y lavaderos de autos",
-  facturacionsmart: "Factura electrónica UBL 2.1 directo a SUNAT",
-  avisapago: "App que avisa en voz alta cada Yape y Plin",
-  bodegasmart: "Punto de venta e inventario para bodegas",
-  "tienda-online": "Tienda virtual con pago por Yape y Plin",
-  qolque: "App de finanzas personales que anota sola sus gastos",
+  tallersmart: "Software para talleres mecánicos y de autogas en Lima y Callao",
+  copilotosmart: "App para conductores de Uber, InDriver y DiDi en Lima y Callao",
+  barberiasmart: "Software para administrar su barbería en Lima y Callao",
+  controlwash: "Software para car wash y lavaderos de autos en Lima y Callao",
+  facturacionsmart: "Facturación electrónica directo a SUNAT en Lima y Callao",
+  avisapago: "App que avisa en voz alta cada Yape y Plin, para negocios de todo el Perú",
+  bodegasmart: "Punto de venta e inventario para bodegas en Lima y Callao",
+  "tienda-online": "Tienda virtual con pago por Yape y Plin en Lima y Callao",
+  qolque: "App de finanzas personales para el Perú que anota sola sus gastos",
 };
 
 export function generateStaticParams() {
