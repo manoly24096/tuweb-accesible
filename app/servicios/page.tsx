@@ -204,7 +204,7 @@ export default function ServiciosPage() {
               Agencia de desarrollo web · Lima, Perú
             </span>
             <h1 className="display-sm text-text dark:text-text-dark mb-6 max-w-3xl">
-              Desarrollo web y software a medida para negocios peruanos
+              Desarrollo web y software a medida para negocios de Lima y Callao
             </h1>
             <p className="text-lg md:text-xl text-text-soft dark:text-text-dark-soft leading-relaxed max-w-2xl">
               Webs y sistemas rápidos y seguros, hechos a la medida de su negocio. Al terminar, la web, el sistema y el código quedan a su nombre.
