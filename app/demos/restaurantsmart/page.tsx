@@ -78,9 +78,6 @@ export default function DemoRestaurantSmart() {
             <img src="/productos/restaurantsmart.png" alt="" width={36} height={36} className="h-9 w-9 rounded-lg" />
             <span>Restaurant<span className={naranja}>Smart</span></span>
           </span>
-          <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#f2ebe1] px-4 py-2 text-sm font-medium text-[#120d0a]">
-            WhatsApp <span className="h-2 w-2 rounded-full bg-[#8fbf6a]" aria-hidden="true" />
-          </a>
         </div>
       </header>
 
