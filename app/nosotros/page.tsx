@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { socialMeta } from "../lib/seo";
+import Image from "next/image";
 import Link from "next/link";
+import NombreProducto from "../components/NombreProducto";
 import Navbar from "../components/Navbar";
 import WhatsAppIcon from "../components/WhatsAppIcon";
 import Footer from "../components/Footer";
@@ -91,7 +93,10 @@ export default function NosotrosPage() {
                   className="block rounded-2xl border border-border dark:border-border-dark p-6 bg-surface-alt dark:bg-surface-alt-dark hover:-translate-y-1 transition-transform"
                 >
                   <span className="text-xs font-semibold text-primary">{p.tag}</span>
-                  <p className="font-bold text-text dark:text-text-dark mt-1 mb-2">{p.name}</p>
+                  <p className="font-bold text-text dark:text-text-dark mt-2 mb-2 flex items-center gap-2.5 min-w-0">
+                    {p.logo && <Image src={p.logo} alt="" width={32} height={32} className="shrink-0 rounded-lg" />}
+                    <NombreProducto product={p} className="h-6 min-w-0 max-w-full object-contain object-left" />
+                  </p>
                   <p className="text-sm text-text-soft dark:text-text-dark-soft leading-relaxed">{p.description}</p>
                 </Link>
               ))}

@@ -3,10 +3,11 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { getProductBySlug } from "../lib/products";
+import NombreProducto from "./NombreProducto";
 
 const easeOut = [0.16, 1, 0.3, 1] as const;
 
-// Capturas en public/ejemplos/<slug>.jpg (copiadas de tuweb-video/public/shots).
+// Portadas en public/ejemplos/<slug>.jpg con el logo y la letra de cada programa (sin marcas de clientes).
 const slugs = ["restaurantsmart", "tallersmart", "barberiasmart", "controlwash"];
 
 export default function Ejemplos() {
@@ -42,7 +43,7 @@ export default function Ejemplos() {
               <div className="relative aspect-[16/10] overflow-hidden border-b border-border dark:border-border-dark">
                 <Image
                   src={`/ejemplos/${p.slug}.jpg`}
-                  alt={`Captura de ${p.name}, ${p.tag.toLowerCase()}`}
+                  alt={`Logo de ${p.name}, ${p.tag.toLowerCase()}`}
                   fill
                   sizes="(min-width: 768px) 560px, 100vw"
                   className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
@@ -50,7 +51,10 @@ export default function Ejemplos() {
               </div>
               <div className="p-7 flex flex-col flex-1">
                 <span className="text-sm font-semibold text-primary">{p.audience}</span>
-                <h3 className="text-2xl font-bold text-text dark:text-text-dark mt-2 mb-5 tracking-tight">{p.name}</h3>
+                <h3 className="text-2xl font-bold text-text dark:text-text-dark mt-2 mb-5 tracking-tight flex items-center gap-3 min-w-0">
+                  {p.logo && <Image src={p.logo} alt="" width={40} height={40} className="shrink-0 rounded-xl" />}
+                  <NombreProducto product={p} className="h-7 min-w-0 max-w-full object-contain object-left" />
+                </h3>
                 <div className="flex flex-wrap gap-3 mt-auto">
                   {(p.playStoreUrl ?? p.demoUrl) && (
                     <a
