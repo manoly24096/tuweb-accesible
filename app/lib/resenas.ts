@@ -11,7 +11,15 @@ export type Resena = {
 };
 
 // Revisadas en Google Maps el 2026-12-08. Brandon Raffo (5★) solo dejó calificación, sin texto.
+// Malena (Adaris Joyería) añadida el 2026-12-15 desde la captura de Google Maps que envió Manu.
 export const resenas: Resena[] = [
+  {
+    autor: "Malena",
+    negocio: "Adaris Joyería",
+    estrellas: 5,
+    texto: "Lo máximo super fácil y dinámico Recomendado",
+    fecha: "diciembre 2026",
+  },
   {
     autor: "vanessa",
     estrellas: 5,
