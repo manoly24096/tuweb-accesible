@@ -33,11 +33,10 @@ const trabajosClientes: TrabajoCliente[] = [
     producto: "/software/tienda-online",
   },
   {
-    // NOMBRE POR CONFIRMAR con Manu (¿Taller HS Autogas o Taller Autogas H&M?).
-    nombre: "Taller HS Autogas",
+    nombre: "Taller Autogas H&M",
     tipo: "app",
     rubro: "Taller mecánico",
-    lugar: "Canta Callao, Callao",
+    lugar: "San Martín de Porres, Lima",
     texto: "El sistema que usa el taller todos los días, hecho a su medida. De este trabajo nació MecaSoft.",
     producto: "/software/tallersmart",
   },
