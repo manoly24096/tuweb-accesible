@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import { Fraunces, JetBrains_Mono } from "next/font/google";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import BarraDemo from "../BarraDemo";
 import Mockup from "../../components/Mockup";
@@ -189,7 +190,25 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
             <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-demo-serif)] text-4xl leading-tight md:text-5xl">
               Así se ve {product.name} en el día a día.
             </h2>
-            {/* Faltan las capturas: cada una se muestra como un espacio marcado. */}
+            {product.capturas?.length ? (
+              <>
+                <p className="mt-4 text-[#a3a8b4]">Pantallas reales del programa, con datos de ejemplo.</p>
+                <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
+                  {product.capturas.map((c) => (
+                    <Image
+                      key={c.src}
+                      src={c.src}
+                      alt={c.alt}
+                      width={c.ancho}
+                      height={c.alto}
+                      sizes="(min-width: 768px) 25vw, 50vw"
+                      className="h-auto w-full rounded-2xl border border-white/10"
+                    />
+                  ))}
+                </div>
+              </>
+            ) : (
+            /* Faltan las capturas: cada una se muestra como un espacio marcado. */
             <div className="mt-12 grid gap-4 md:grid-cols-3">
               {capturas.map((t) => (
                 <div
@@ -203,6 +222,7 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
                 </div>
               ))}
             </div>
+            )}
           </div>
         </section>
 

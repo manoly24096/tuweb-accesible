@@ -24,6 +24,9 @@ export type Product = {
   logoNombre?: { claro: string; oscuro: string; ancho: number; alto: number };
   // Opcional: tema de /whatsapp?tema=... para que el botón abra un mensaje propio de la ficha.
   whatsappTema?: string;
+  // Opcional: capturas reales del programa (WebP liviano en /public, con datos de ejemplo).
+  // Se muestran en la ficha y en la demo, y van en los datos estructurados.
+  capturas?: { src: string; alt: string; ancho: number; alto: number }[];
 };
 
 export const products: Product[] = [
@@ -382,6 +385,16 @@ export const products: Product[] = [
   {
     slug: "avisapago",
     name: "AvisaPago",
+    capturas: [
+      { src: "/capturas/avisapago/avisapago-5-inicio-con-pagos.webp", alt: "AvisaPago: inicio con lo recibido hoy, separado en Yape y Plin, con datos de ejemplo", ancho: 720, alto: 1440 },
+      { src: "/capturas/avisapago/avisapago-6-detalle.webp", alt: "AvisaPago: lista de pagos del día con la hora, el nombre y el monto de cada Yape y Plin, con datos de ejemplo", ancho: 720, alto: 1440 },
+      { src: "/capturas/avisapago/avisapago-8-mostrador.webp", alt: "AvisaPago: modo mostrador que muestra en grande el último pago recibido, con datos de ejemplo", ancho: 720, alto: 1440 },
+      { src: "/capturas/avisapago/avisapago-7-resumen.webp", alt: "AvisaPago: resumen del día con el total por Yape, por Plin y por persona, y el botón para compartir el cierre", ancho: 720, alto: 1440 },
+      { src: "/capturas/avisapago/avisapago-2-celulares-de-caja.webp", alt: "AvisaPago: pantalla Celulares de caja, para que otro celular de la tienda también escuche los pagos de Yape y Plin", ancho: 720, alto: 1440 },
+      { src: "/capturas/avisapago/avisapago-3-ajustes.webp", alt: "AvisaPago: pantalla de ajustes con la cuenta, la voz, los pagos que escucha (Yape y Plin) y la ayuda", ancho: 720, alto: 1440 },
+      { src: "/capturas/avisapago/avisapago-4-ayuda.webp", alt: "AvisaPago: pantalla de ayuda con botón para escribir por WhatsApp y preguntas frecuentes", ancho: 720, alto: 1440 },
+      { src: "/capturas/avisapago/avisapago-1-inicio-vacio.webp", alt: "AvisaPago en un celular Android: pantalla de inicio sin pagos todavía, lista para leer en voz alta el primero que llegue", ancho: 720, alto: 1440 },
+    ],
     logo: "/productos/avisapago.png",
     logoNombre: { claro: "/productos/avisapago-nombre-claro.svg", oscuro: "/productos/avisapago-nombre-oscuro.svg", ancho: 548, alto: 106 },
     tag: "Producto para bodegas y comercios",

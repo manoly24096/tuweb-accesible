@@ -79,6 +79,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     audience: { "@type": "Audience", audienceType: product.audience },
     creator: ORGANIZATION,
     url: `https://www.tuweb-accesible.com/software/${product.slug}`,
+    ...(product.capturas?.length
+      ? { screenshot: product.capturas.map((c) => `https://www.tuweb-accesible.com${c.src}`) }
+      : {}),
   };
 
   const breadcrumbs = breadcrumbSchema([
@@ -288,6 +291,31 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </div>
           </div>
         </section>
+
+        {/* 4b. Capturas reales del programa, cuando las hay (datos de ejemplo). */}
+        {product.capturas?.length ? (
+          <section className="py-20 md:py-24 px-6">
+            <div className="max-w-6xl mx-auto">
+              <span className={`eyebrow ${acento}`}>Capturas</span>
+              <h2 className="display-sm text-text dark:text-text-dark mt-3 mb-4">Así se ve {product.name} por dentro</h2>
+              <p className="text-text-soft dark:text-text-dark-soft mb-10">Pantallas reales del programa, con datos de ejemplo.</p>
+              <div className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory">
+                {product.capturas.map((c) => (
+                  <figure key={c.src} className="shrink-0 w-56 md:w-64 snap-start">
+                    <Image
+                      src={c.src}
+                      alt={c.alt}
+                      width={c.ancho}
+                      height={c.alto}
+                      sizes="(min-width: 768px) 256px, 224px"
+                      className="w-full h-auto rounded-2xl border border-border dark:border-border-dark card-shadow"
+                    />
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         {/* 5. En la práctica: el día a día con el sistema, y de dónde salió (al costado). */}
         <section className="py-20 md:py-24 px-6">
