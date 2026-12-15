@@ -1,0 +1,34 @@
+# Tu Web Accesible
+
+> Creamos apps, sistemas y páginas web para negocios de Lima y Callao, en Perú. Hacemos webs y sistemas rápidos y seguros, y el código queda a nombre del cliente. Nuestras apps son para Android, y para iPhone llegan próximamente.
+
+- Zona: Lima y Callao, Perú
+- Idioma: español
+- Contacto: WhatsApp +51 921 773 497
+- Web: https://www.tuweb-accesible.com
+
+## Servicios
+
+- [Diseño web en Lima y Callao](https://www.tuweb-accesible.com/diseno-web-lima-callao): páginas web para negocios.
+- [Sistemas y apps para negocios](https://www.tuweb-accesible.com/sistemas-y-apps-para-negocios): sistemas que funcionan en la web y en Android.
+- [Sistema de ventas](https://www.tuweb-accesible.com/sistema-de-ventas-lima-callao): punto de venta con cobro por Yape y Plin.
+- [Todos los servicios](https://www.tuweb-accesible.com/servicios)
+
+## Nuestros programas
+
+- [RestaurantSmart](https://www.tuweb-accesible.com/software/restaurantsmart): salón, delivery, caja, reportes y motorizados de un restaurante en un solo panel.
+- [ComandaChat](https://www.tuweb-accesible.com/software/comandachat): chat con inteligencia artificial que atiende el WhatsApp del restaurante, toma el pedido y manda la comanda a cocina.
+- [MecaSoft](https://www.tuweb-accesible.com/software/tallersmart): recepción, órdenes de trabajo, caja e inventario para talleres.
+- [CopilotoSmart](https://www.tuweb-accesible.com/software/copilotosmart): ganancias reales del día para conductores de apps de taxi.
+- [BarberiaSmart](https://www.tuweb-accesible.com/software/barberiasmart): agenda, comisiones por barbero y clientes para barberías.
+- [ControlWash](https://www.tuweb-accesible.com/software/controlwash): vehículos, personal, inventario y cierre de caja para car wash.
+- [FacturacionSmart](https://www.tuweb-accesible.com/software/facturacionsmart): facturas y boletas electrónicas firmadas para SUNAT.
+- [AvisaPago](https://www.tuweb-accesible.com/software/avisapago): app Android que anuncia en voz alta cada Yape o Plin recibido.
+- [BodegaSmart](https://www.tuweb-accesible.com/software/bodegasmart): punto de venta para bodegas en el celular, con la cámara como escáner.
+- [Tienda Online](https://www.tuweb-accesible.com/software/tienda-online): tienda virtual para vender desde TikTok y WhatsApp.
+- [Qolque](https://www.tuweb-accesible.com/software/qolque): app Android de finanzas personales en soles.
+
+## Más
+
+- [Nosotros](https://www.tuweb-accesible.com/nosotros)
+- [Blog](https://www.tuweb-accesible.com/blog)
