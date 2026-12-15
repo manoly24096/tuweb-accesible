@@ -30,7 +30,7 @@ const DEMOS: Record<string, string> = {
 // Aviso propio de una demo, debajo de la descripción de la portada.
 const AVISOS: Record<string, { texto: string; enlace: { href: string; label: string } }> = {
   comandachat: {
-    texto: "ComandaChat no va solo: viene integrado a RestaurantSmart, nuestro sistema para restaurantes, para que cada pedido de WhatsApp llegue al mismo panel del salón, la cocina y la caja.",
+    texto: "ComandaChat funciona solo: el cliente pide por WhatsApp y su restaurante prepara el pedido a mano, como siempre lo ha hecho. Si quiere, también se integra con RestaurantSmart, nuestro sistema para restaurantes, para que el pedido llegue al mismo panel del salón, la cocina y la caja.",
     enlace: { href: "/demos/restaurantsmart", label: "Ver la demo de RestaurantSmart" },
   },
 };
