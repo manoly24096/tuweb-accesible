@@ -15,6 +15,8 @@ const websClientes = [
     url: "https://adaris-joyeria.vercel.app/",
     producto: "/software/tienda-online",
     portada: "/ejemplos/adaris-joyeria.webp",
+    // Su logo tal cual está en su web: el círculo con la A y "Adaris Joyería" con su misma letra.
+    marca: { src: "/ejemplos/logo-adaris.webp", ancho: 468, alto: 176, clase: "h-12 w-auto", fondo: "bg-[#322f2e]", conNombre: false },
   },
 ];
 
@@ -23,8 +25,10 @@ const websClientes = [
 const sistemasClientes = [
   {
     nombre: "Taller Autogas H&M",
-    rubro: "Taller mecánico y de autogas · Canta Callao",
+    rubro: "Taller mecánico y de autogas · San Martín de Porres",
     texto: "El sistema que el taller usa todos los días: órdenes de trabajo, mecánicos, caja y saldos por cobrar. De este trabajo nació MecaSoft.",
+    // Su logo, el mismo que aparece en su programa.
+    marca: { src: "/ejemplos/logo-taller-autogas-hym.webp", ancho: 476, alto: 364, clase: "h-16 w-auto", fondo: "bg-white", conNombre: false },
     demo: "/demos/mecasoft",
     producto: "/software/tallersmart",
     capturas: [
@@ -34,8 +38,10 @@ const sistemasClientes = [
   },
   {
     nombre: "Buro Restaurante",
-    rubro: "Restaurante · menú, delivery y crédito corporativo",
+    rubro: "Restaurante · Cercado de Lima",
     texto: "El sistema que el restaurante usa todos los días: pedidos de salón, delivery, crédito a empresas, caja y platos más vendidos. De este trabajo nació RestaurantSmart.",
+    // Su logo, al costado de su nombre.
+    marca: { src: "/ejemplos/logo-buro.webp", ancho: 256, alto: 256, clase: "h-14 w-14", fondo: "", conNombre: true },
     demo: "/demos/restaurantsmart",
     producto: "/software/restaurantsmart",
     capturas: [
@@ -46,6 +52,19 @@ const sistemasClientes = [
 ];
 
 type Sistema = (typeof sistemasClientes)[number];
+type MarcaCliente = { src: string; ancho: number; alto: number; clase: string; fondo: string; conNombre: boolean };
+
+// El logo del cliente con su nombre. Si el logo ya trae el nombre, el texto queda solo para lectores de pantalla.
+function Marca({ nombre, marca }: { nombre: string; marca: MarcaCliente }) {
+  return (
+    <div className="flex items-center gap-3 mt-5 mb-2">
+      <span className={`inline-flex items-center rounded-xl ${marca.fondo ? `${marca.fondo} px-3 py-2` : ""}`}>
+        <Image src={marca.src} alt={`Logo de ${nombre}`} width={marca.ancho} height={marca.alto} className={`${marca.clase} object-contain`} />
+      </span>
+      <h4 className={marca.conNombre ? "text-2xl font-bold text-text dark:text-text-dark tracking-tight" : "sr-only"}>{nombre}</h4>
+    </div>
+  );
+}
 
 function TarjetaSistema({ s }: { s: Sistema }) {
   const [actual, setActual] = useState(0);
@@ -83,7 +102,7 @@ function TarjetaSistema({ s }: { s: Sistema }) {
         <span className="self-start text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
           Sistema de cliente · en uso diario
         </span>
-        <h4 className="text-2xl font-bold text-text dark:text-text-dark mt-5 mb-2 tracking-tight">{s.nombre}</h4>
+        <Marca nombre={s.nombre} marca={s.marca} />
         <p className="text-sm font-semibold text-text-soft dark:text-text-dark-soft">{s.rubro}</p>
         <p className="text-text-soft dark:text-text-dark-soft leading-relaxed mt-3">{s.texto}</p>
         <p className="text-xs text-text-soft dark:text-text-dark-soft mt-3 mb-6">
@@ -153,7 +172,7 @@ export default function Ejemplos() {
                 <span className="self-start text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
                   Web de cliente · tienda real
                 </span>
-                <h4 className="text-2xl font-bold text-text dark:text-text-dark mt-5 mb-2 tracking-tight">{w.nombre}</h4>
+                <Marca nombre={w.nombre} marca={w.marca} />
                 <p className="text-sm font-semibold text-text-soft dark:text-text-dark-soft">{w.rubro}</p>
                 <p className="text-text-soft dark:text-text-dark-soft leading-relaxed mt-3 mb-6">{w.texto}</p>
                 <div className="grid grid-cols-2 gap-3 mt-auto">
