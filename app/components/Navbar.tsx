@@ -18,14 +18,12 @@ export default function Navbar() {
     "/whatsapp";
 
   const links = [
+    // Cinco entradas fijas: cada programa está dentro de "Programas", ninguno suelto.
     { href: "/servicios", label: "Servicios" },
-    { href: "/diseno-web-lima-callao", label: "Diseño web" },
-    { href: "/#software", label: "Sistemas" },
-    { href: "/software/comandachat", label: "ComandaChat" },
-    { href: "/#dominios", label: "Su dirección web" },
-    { href: "/#metodologia", label: "Cómo trabajamos" },
+    { href: "/#software", label: "Programas" },
+    { href: "/#ejemplos", label: "Trabajos reales" },
     { href: "/blog", label: "Blog" },
-    { href: "/#faq", label: "Preguntas" },
+    { href: "/contacto", label: "Contacto" },
   ];
 
   return (

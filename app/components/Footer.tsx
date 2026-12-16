@@ -2,6 +2,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { GOOGLE_PROFILE } from "../lib/resenas";
+import { products } from "../lib/products";
 import Logo from "./Logo";
 import WhatsAppIcon from "./WhatsAppIcon";
 
@@ -10,21 +11,46 @@ const easeOut = [0.16, 1, 0.3, 1] as const;
 const whatsappUrl =
   "/whatsapp";
 
-const links = [
-  { href: "/servicios", label: "Servicios" },
+// Tres grupos ordenados: lo que hacemos a medida, los programas listos y la empresa.
+const servicios = [
+  { href: "/servicios", label: "Todos los servicios" },
   { href: "/diseno-web-lima-callao", label: "Diseño web" },
-  { href: "/sistemas-y-apps-para-negocios", label: "Sistemas y apps" },
-  { href: "/sistema-de-ventas-lima-callao", label: "Sistema de ventas" },
-  { href: "/tarjetas-nfc-lima-callao", label: "Tarjetas NFC" },
   { href: "/tienda-virtual-lima-callao", label: "Tienda virtual" },
-  { href: "/#software", label: "Sistemas" },
-  { href: "/software/comandachat", label: "ComandaChat" },
+  { href: "/sistema-de-ventas-lima-callao", label: "Sistema de ventas" },
+  { href: "/sistemas-y-apps-para-negocios", label: "Sistemas y apps" },
+  { href: "/tarjetas-nfc-lima-callao", label: "Tarjetas NFC" },
   { href: "/#dominios", label: "Su dirección web" },
+];
+
+const programas = products.map((p) => ({ href: `/software/${p.slug}`, label: p.name }));
+
+const empresa = [
   { href: "/nosotros", label: "Nosotros" },
+  { href: "/#ejemplos", label: "Trabajos reales" },
+  { href: "/#metodologia", label: "Cómo trabajamos" },
   { href: "/contacto", label: "Contacto" },
   { href: "/blog", label: "Blog" },
   { href: "/#faq", label: "Preguntas" },
 ];
+
+const enlace = "inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4";
+
+function Columna({ titulo, items, dos = false }: { titulo: string; items: { href: string; label: string }[]; dos?: boolean }) {
+  return (
+    <nav aria-label={titulo}>
+      <h3 className="text-white font-semibold mb-3">{titulo}</h3>
+      <ul className={dos ? "grid grid-cols-2 gap-x-4" : ""}>
+        {items.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} className={enlace}>
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
 export default function Footer() {
   return (
@@ -63,7 +89,13 @@ export default function Footer() {
           </ul>
         </motion.div>
 
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 text-sm text-navy-ink">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.5fr_1fr] text-sm text-navy-ink mb-12">
+          <Columna titulo="Servicios" items={servicios} />
+          <Columna titulo="Empresa" items={empresa} />
+          <Columna titulo="Programas" items={programas} dos />
+        </div>
+
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 text-sm text-navy-ink border-t border-white/15 pt-12">
           <div>
             <Logo inverted />
             <p className="mt-4 leading-relaxed">
@@ -87,18 +119,6 @@ export default function Footer() {
               </li>
             </ul>
           </div>
-          <nav aria-label="Pie de página">
-            <h3 className="text-white font-semibold mb-3">Páginas</h3>
-            <ul className="grid grid-cols-2 gap-x-4">
-              {links.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
           <div>
             <h3 className="text-white font-semibold mb-3">Síganos</h3>
             <ul className="space-y-1">

@@ -17,9 +17,9 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Ejemplos />
         <Expertise />
         <Software />
+        <Ejemplos />
         <Dominios />
         <Metodologia />
         <Resenas />
