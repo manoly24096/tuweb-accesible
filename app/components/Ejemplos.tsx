@@ -28,7 +28,7 @@ const sistemasClientes = [
     rubro: "Taller mecánico y de autogas · San Martín de Porres",
     texto: "El sistema que el taller usa todos los días: órdenes de trabajo, mecánicos, caja y saldos por cobrar. De este trabajo nació MecaSoft.",
     // Su logo, el mismo que aparece en su programa.
-    marca: { src: "/ejemplos/logo-taller-autogas-hym.webp", ancho: 476, alto: 364, clase: "h-16 w-auto", fondo: "bg-white", conNombre: false },
+    marca: { src: "/ejemplos/logo-taller-autogas-hym.webp", ancho: 476, alto: 364, clase: "h-14 w-auto", fondo: "bg-white", conNombre: true },
     demo: "/demos/mecasoft",
     producto: "/software/tallersmart",
     capturas: [
