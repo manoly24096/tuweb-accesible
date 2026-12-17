@@ -3,6 +3,7 @@
 // El PDF de tarifas está en /public/tarifas-factura-smart.pdf.
 import Image from "next/image";
 import WhatsAppIcon from "./WhatsAppIcon";
+import Logo from "./Logo";
 
 type Plan = { nombre: string; cantidad: string; precio: string };
 
@@ -59,9 +60,16 @@ export default function PreciosFacturaSmart({ waUrl }: { waUrl: string }) {
     <section id="precios" aria-labelledby="precios-titulo" className="py-20 md:py-24 px-6 border-t border-border dark:border-border-dark">
       <div className="max-w-6xl mx-auto">
         <span className={`eyebrow ${acento}`}>Precios</span>
-        <div className="mt-4 flex items-center gap-3">
-          <Image src="/productos/facturacionsmart.png" alt="Logo de FacturaSmart" width={256} height={256} className="h-12 w-12 rounded-xl" />
-          <p className="text-2xl font-bold tracking-tight text-text dark:text-text-dark">FacturaSmart</p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <div className="flex items-center gap-3">
+            <Image src="/productos/facturacionsmart.png" alt="Logo de FacturaSmart" width={256} height={256} className="h-12 w-12 rounded-xl" />
+            <p className="text-2xl font-bold tracking-tight text-text dark:text-text-dark">FacturaSmart</p>
+          </div>
+          <span aria-hidden className="hidden sm:block h-8 w-px bg-border dark:bg-border-dark" />
+          <p className="flex items-center gap-2 text-sm text-text-soft dark:text-text-dark-soft">
+            <span>Un sistema de</span>
+            <Logo />
+          </p>
         </div>
         <h2 id="precios-titulo" className="display-sm text-text dark:text-text-dark mt-4">Precios claros, sin sorpresas</h2>
         <p className="mt-4 max-w-2xl text-lg text-text-soft dark:text-text-dark-soft leading-relaxed">

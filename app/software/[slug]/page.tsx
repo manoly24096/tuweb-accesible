@@ -47,12 +47,21 @@ export async function generateMetadata({
     description: product.metaDescription,
     alternates: { canonical: `/software/${product.slug}` },
     ...socialMeta({
-      title: product.metaTitle,
-      description: product.metaDescription,
+      ...(COMPARTIR[product.slug] ?? { title: product.metaTitle, description: product.metaDescription }),
       path: `/software/${product.slug}`,
     }),
   };
 }
+
+// Vista al compartir propia (WhatsApp, Facebook, X) para fichas que la tienen.
+const COMPARTIR: Record<string, { title: string; description: string; image: { path: string; alt: string } }> = {
+  facturacionsmart: {
+    title: "FacturaSmart: boletas y facturas electrónicas válidas ante SUNAT",
+    description:
+      "Emita boletas y facturas electrónicas desde su celular, directo a SUNAT. Planes para pymes y para el Nuevo RUS. Un sistema de Tu Web Accesible.",
+    image: { path: "/social/facturasmart-og.png", alt: "FacturaSmart, un sistema de Tu Web Accesible" },
+  },
+};
 
 // Página de búsqueda local que amplía la ficha (enlace interno para SEO).
 const PAGINA_LOCAL: Record<string, { href: string; label: string }> = {

@@ -12,8 +12,11 @@ export function socialMeta(opts: {
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
+  image?: { path: string; alt: string };
 }): Pick<Metadata, "openGraph" | "twitter"> {
-  const image = { url: `${SITE_URL}/og-image.png`, width: 1200, height: 630 };
+  const image = opts.image
+    ? { url: `${SITE_URL}${opts.image.path}`, width: 1200, height: 630, alt: opts.image.alt }
+    : { url: `${SITE_URL}/og-image.png`, width: 1200, height: 630 };
   return {
     openGraph: {
       title: opts.title,
