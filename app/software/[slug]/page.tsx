@@ -13,6 +13,7 @@ import { socialMeta, breadcrumbSchema, ORGANIZATION } from "../../lib/seo";
 import { fichas } from "../../lib/fichas";
 import Mockup from "../../components/Mockup";
 import Resenas from "../../components/Resenas";
+import PreciosFacturaSmart from "../../components/PreciosFacturaSmart";
 
 // Complemento del H1 de cada ficha: la búsqueda del rubro, en palabras del cliente.
 const H1_RUBRO: Record<string, string> = {
@@ -397,6 +398,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </div>
           </section>
         ))}
+
+        {/* 5b. Precios: solo en la ficha de FacturacionSmart (pedido de Manu, 17 dic 2026). */}
+        {product.slug === "facturacionsmart" && <PreciosFacturaSmart waUrl={waUrl} />}
 
         {/* 6. Preguntas frecuentes (mismo origen que el FAQPage de arriba). */}
         {(product.faqs?.length || guide || local) && (
