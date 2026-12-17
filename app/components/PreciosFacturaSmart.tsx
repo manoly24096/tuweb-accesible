@@ -76,6 +76,10 @@ export default function PreciosFacturaSmart({ waUrl }: { waUrl: string }) {
           Elija cómo quiere emitir sus comprobantes con FacturaSmart: con su propio certificado digital o sin certificado.
         </p>
 
+        <p className="mt-8 max-w-3xl rounded-2xl border border-(--acento) dark:border-(--acento-osc) bg-surface-alt dark:bg-surface-alt-dark p-5 text-text dark:text-text-dark">
+          <strong>¿Ya usa un sistema que le hicimos?</strong> Conectarlo con FacturaSmart no tiene costo.
+        </p>
+
         <h3 className="mt-12 text-2xl font-bold text-text dark:text-text-dark">Para pymes</h3>
         <div className="mt-6 grid gap-5 md:grid-cols-2">
           <article className={`${tarjeta} border-(--acento) dark:border-(--acento-osc) flex flex-col`}>
