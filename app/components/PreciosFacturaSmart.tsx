@@ -1,6 +1,7 @@
-// Sección de Precios de FacturacionSmart (Factura Smart), solo en su ficha.
+// Sección de Precios de FacturaSmart (así lo escribe Manu), solo en la ficha de FacturacionSmart.
 // Excepción pedida por Manu el 17 dic 2026 a la regla de no mostrar precios en el sitio.
 // El PDF de tarifas está en /public/tarifas-factura-smart.pdf.
+import Image from "next/image";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 type Plan = { nombre: string; cantidad: string; precio: string };
@@ -58,9 +59,13 @@ export default function PreciosFacturaSmart({ waUrl }: { waUrl: string }) {
     <section id="precios" aria-labelledby="precios-titulo" className="py-20 md:py-24 px-6 border-t border-border dark:border-border-dark">
       <div className="max-w-6xl mx-auto">
         <span className={`eyebrow ${acento}`}>Precios</span>
-        <h2 id="precios-titulo" className="display-sm text-text dark:text-text-dark mt-3">Precios claros, sin sorpresas</h2>
+        <div className="mt-4 flex items-center gap-3">
+          <Image src="/productos/facturacionsmart.png" alt="Logo de FacturaSmart" width={256} height={256} className="h-12 w-12 rounded-xl" />
+          <p className="text-2xl font-bold tracking-tight text-text dark:text-text-dark">FacturaSmart</p>
+        </div>
+        <h2 id="precios-titulo" className="display-sm text-text dark:text-text-dark mt-4">Precios claros, sin sorpresas</h2>
         <p className="mt-4 max-w-2xl text-lg text-text-soft dark:text-text-dark-soft leading-relaxed">
-          Elija cómo quiere emitir sus comprobantes: con su propio certificado digital o sin certificado.
+          Elija cómo quiere emitir sus comprobantes con FacturaSmart: con su propio certificado digital o sin certificado.
         </p>
 
         <h3 className="mt-12 text-2xl font-bold text-text dark:text-text-dark">Para pymes</h3>
@@ -98,7 +103,7 @@ export default function PreciosFacturaSmart({ waUrl }: { waUrl: string }) {
         </div>
 
         <p className="mt-8 text-sm text-text-soft dark:text-text-dark-soft">
-          Todos los planes incluyen la conexión a su sistema actual, ayuda con los trámites en SUNAT y soporte por WhatsApp.
+          Todos los planes de FacturaSmart incluyen la conexión a su sistema actual, ayuda con los trámites en SUNAT y soporte por WhatsApp.
         </p>
 
         <div className="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -116,7 +121,7 @@ export default function PreciosFacturaSmart({ waUrl }: { waUrl: string }) {
             download
             className="press inline-flex items-center justify-center min-h-12 px-7 rounded-2xl border border-border dark:border-border-dark bg-surface dark:bg-surface-dark font-bold text-text dark:text-text-dark hover:border-(--acento) dark:hover:border-(--acento-osc)"
           >
-            Descargar tarifas en PDF
+            Descargar tarifas de FacturaSmart (PDF)
           </a>
         </div>
       </div>
