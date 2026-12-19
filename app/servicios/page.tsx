@@ -94,10 +94,10 @@ const servicios: Servicio[] = [
   {
     name: "Facturación electrónica",
     detail:
-      "Conectamos sus ventas directo a SUNAT: factura y boleta electrónica en el formato oficial de SUNAT, firmadas digitalmente y enviadas sin depender de un facturador externo ni pagar comisión por comprobante.",
+      "Conectamos sus ventas con SUNAT: factura y boleta electrónica en el formato oficial, firmadas digitalmente. Con su propio certificado digital, cada comprobante va directo a SUNAT; sin certificado, lo enviamos por un proveedor autorizado por SUNAT.",
     incluye: [
       "Facturas y boletas electrónicas con firma digital",
-      "Envío directo a SUNAT desde su propio sistema de ventas",
+      "Envío a SUNAT desde su propio sistema de ventas, con o sin certificado digital",
       "Integración con su web, punto de venta o sistema de pedidos",
     ],
     ideal: "Negocios que hoy pasan sus ventas a mano de un sistema a otro para emitir comprobantes.",

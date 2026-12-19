@@ -355,7 +355,7 @@ export const products: Product[] = [
     audience: "Negocios que emiten facturas y boletas electrónicas",
     metaTitle: "Facturación electrónica en Lima y Callao | FacturacionSmart",
     metaDescription:
-      "Facturación electrónica para negocios de Lima y Callao: facturas y boletas UBL 2.1 enviadas directo a SUNAT desde cada venta, con CDR, PDF y QR al instante.",
+      "Facturación electrónica para negocios de Lima y Callao: facturas y boletas UBL 2.1 enviadas a SUNAT desde cada venta, con CDR, PDF y QR al instante.",
     description:
       "Su motor propio de facturación electrónica: cada venta se convierte en factura o boleta UBL 2.1, firmada digitalmente y enviada a SUNAT, con su propio certificado digital o sin certificado.",
     origin: [

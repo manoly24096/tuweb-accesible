@@ -23,7 +23,7 @@ const H1_RUBRO: Record<string, string> = {
   copilotosmart: "App para conductores de Uber, InDriver y DiDi en Lima y Callao",
   barberiasmart: "Software para administrar su barbería en Lima y Callao",
   controlwash: "Software para car wash y lavaderos de autos en Lima y Callao",
-  facturacionsmart: "Facturación electrónica directo a SUNAT en Lima y Callao",
+  facturacionsmart: "Facturación electrónica válida ante SUNAT en Lima y Callao",
   avisapago: "App que avisa en voz alta cada Yape y Plin, para negocios de todo el Perú",
   bodegasmart: "Punto de venta e inventario para bodegas en Lima y Callao",
   "tienda-online": "Tienda virtual con pago por Yape y Plin en Lima y Callao",
@@ -58,7 +58,7 @@ const COMPARTIR: Record<string, { title: string; description: string; image: { p
   facturacionsmart: {
     title: "FacturaSmart: boletas y facturas electrónicas válidas ante SUNAT",
     description:
-      "Emita boletas y facturas electrónicas desde su celular, directo a SUNAT. Planes para pymes y para el Nuevo RUS. Un sistema de Tu Web Accesible.",
+      "Emita boletas y facturas electrónicas desde su celular, válidas ante SUNAT. Planes para pymes y para el Nuevo RUS. Un sistema de Tu Web Accesible.",
     image: { path: "/social/facturasmart-og.png", alt: "FacturaSmart, un sistema de Tu Web Accesible" },
   },
 };

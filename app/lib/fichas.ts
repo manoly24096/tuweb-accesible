@@ -199,7 +199,7 @@ export const fichas: Record<string, Ficha> = {
   },
   facturacionsmart: {
     acento: { claro: "#B04800", oscuro: "#FFB400" },
-    clave: "directo a SUNAT",
+    clave: "válida ante SUNAT",
     mockup: {
       tipo: "tablero",
       barra: "Comprobantes · hoy",
@@ -209,10 +209,10 @@ export const fichas: Record<string, Ficha> = {
         { titulo: "Factura F001", detalle: "Respuesta CDR leída", estado: "Con observaciones", tono: "alerta" },
         { titulo: "Boleta B001", detalle: "Firmando", estado: "Enviando", tono: "proceso" },
       ],
-      pie: { etiqueta: "Envío", valor: "Directo a SUNAT" },
+      pie: { etiqueta: "Envío", valor: "A SUNAT" },
     },
     problema: {
-      titulo: "Cada comprobante depende de un facturador que usted no controla.",
+      titulo: "Cada comprobante depende de un sistema aparte que usted no controla.",
       items: [
         { frase: "«¿Ese RUC existe?»", detalle: "Una factura con un RUC errado se cae. El RUC se valida antes de emitirla." },
         { frase: "«¿SUNAT lo aceptó?»", detalle: "La Constancia de Recepción se lee sola: aceptado, con observaciones o rechazado." },
