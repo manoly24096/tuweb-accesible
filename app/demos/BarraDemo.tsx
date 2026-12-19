@@ -12,7 +12,7 @@ export default function BarraDemo({ producto }: { producto: string }) {
       <div className="mx-auto flex min-h-11 max-w-6xl items-center justify-between gap-3 px-4 py-1.5">
         <div className="flex min-w-0 items-center gap-3">
         <Link
-          href="/#software"
+          href="/programas"
           className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/25 px-3 py-1.5 text-sm font-semibold text-white hover:bg-white/10"
         >
           <span aria-hidden>←</span> Volver

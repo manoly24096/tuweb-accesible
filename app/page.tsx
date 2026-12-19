@@ -18,7 +18,7 @@ export default function Home() {
       <main>
         <Hero />
         <Expertise />
-        <Software />
+        <Software soloDestacados />
         <Ejemplos />
         <Dominios />
         <Metodologia />

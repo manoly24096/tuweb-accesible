@@ -17,12 +17,11 @@ export default function Hero() {
       <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center">
         <div>
           <h1 className="display text-text dark:text-text-dark max-w-[16ch]">
-            <span className="sr-only">Diseño y desarrollo web en Lima y Callao — </span>
-            Webs y sistemas para que su negocio venda más
+            Software y webs para negocios en Lima y Callao
           </h1>
 
           <p className="text-lg md:text-xl text-text-soft dark:text-text-dark-soft max-w-xl mt-6 leading-relaxed">
-            Cuéntenos qué necesita y le proponemos una solución a su medida. Al final, la web,
+            Sistemas listos para su rubro y páginas web que venden. Cuéntenos qué necesita y le proponemos una solución a su medida. Al final, la web,
             el sistema y el código quedan a su nombre.
           </p>
 

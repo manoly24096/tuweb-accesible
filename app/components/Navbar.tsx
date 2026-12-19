@@ -20,7 +20,7 @@ export default function Navbar() {
   const links = [
     // Cinco entradas fijas: cada programa está dentro de "Programas", ninguno suelto.
     { href: "/servicios", label: "Servicios" },
-    { href: "/#software", label: "Programas" },
+    { href: "/programas", label: "Programas" },
     { href: "/#ejemplos", label: "Trabajos reales" },
     { href: "/blog", label: "Blog" },
     { href: "/contacto", label: "Contacto" },
