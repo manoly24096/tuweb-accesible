@@ -100,7 +100,7 @@ export default function NosotrosPage() {
                 >
                   <span className="text-xs font-semibold text-primary">{p.tag}</span>
                   <p className="font-bold text-text dark:text-text-dark mt-2 mb-2 flex items-center gap-2.5 min-w-0">
-                    {p.logo && <Image src={p.logo} alt="" width={32} height={32} className="shrink-0 rounded-lg" />}
+                    {p.logo && <Image src={p.logo} alt={`Logo de ${p.name}`} width={32} height={32} className="shrink-0 rounded-lg" />}
                     <NombreProducto product={p} className="h-6 min-w-0 max-w-full object-contain object-left" />
                   </p>
                   <p className="text-sm text-text-soft dark:text-text-dark-soft leading-relaxed">{p.description}</p>

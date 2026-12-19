@@ -58,7 +58,7 @@ export default function Software({ soloDestacados = false, conEncabezado = true 
               </span>
               <h3 className="flex items-center gap-3 text-2xl font-bold text-text dark:text-text-dark mb-3 tracking-tight min-w-0">
                 {product.logo && (
-                  <Image src={product.logo} alt="" width={40} height={40} className="shrink-0 rounded-[10px]" />
+                  <Image src={product.logo} alt={`Logo de ${product.name}`} width={40} height={40} className="shrink-0 rounded-[10px]" />
                 )}
                 <Link href={`/software/${product.slug}`} className="min-w-0 hover:opacity-80">
                   <NombreProducto product={product} className="h-7 max-w-full object-contain object-left" />

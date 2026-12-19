@@ -18,7 +18,7 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: "Software y webs para negocios en Lima y Callao | Tu Web Accesible",
   description:
-    "Sistemas para restaurantes, talleres y car wash, facturación electrónica y páginas web para negocios de Lima y Callao. El código queda a su nombre.",
+    "Sistemas para restaurantes, talleres y car wash, facturación electrónica y webs en Lima y Callao. El código y la base de datos quedan a su nombre.",
   authors: [{ name: "Tu Web Accesible" }],
   metadataBase: new URL("https://www.tuweb-accesible.com"),
   alternates: { canonical: "/" },
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Tu Web Accesible: software y webs para negocios en Lima y Callao",
     description:
-      "Sistemas para restaurantes, talleres y car wash, facturación electrónica y páginas web para negocios de Lima y Callao. El código queda a su nombre.",
+      "Sistemas para restaurantes, talleres y car wash, facturación electrónica y webs en Lima y Callao. El código y la base de datos quedan a su nombre.",
     url: "https://www.tuweb-accesible.com",
     siteName: "Tu Web Accesible",
     type: "website",

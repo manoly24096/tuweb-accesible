@@ -135,7 +135,7 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
           <span className="flex items-center gap-3 font-[family-name:var(--font-demo-serif)] text-xl font-semibold">
             {product.logo && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={product.logo} alt="" width={36} height={36} className="h-9 w-9 rounded-lg" />
+              <img src={product.logo} alt={`Logo de ${product.name}`} width={36} height={36} className="h-9 w-9 rounded-lg" />
             )}
             {product.name}
           </span>

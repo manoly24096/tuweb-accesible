@@ -154,7 +154,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <h1 className="display-sm text-text dark:text-text-dark mb-6">
                 {product.logo ? (
                   <span className="flex items-center gap-4">
-                    <Image src={product.logo} alt="" width={64} height={64} priority className="shrink-0 rounded-2xl" />
+                    <Image src={product.logo} alt={`Logo de ${product.name}`} width={64} height={64} priority className="shrink-0 rounded-2xl" />
                     <NombreProducto product={product} className="h-11 md:h-14 min-w-0 max-w-full object-contain object-left" priority />
                   </span>
                 ) : (
@@ -501,7 +501,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 >
                   <span className="text-xs font-semibold text-primary">{o.tag}</span>
                   <p className="font-bold text-text dark:text-text-dark mt-2 flex items-center gap-2.5 min-w-0">
-                    {o.logo && <Image src={o.logo} alt="" width={32} height={32} className="shrink-0 rounded-lg" />}
+                    {o.logo && <Image src={o.logo} alt={`Logo de ${o.name}`} width={32} height={32} className="shrink-0 rounded-lg" />}
                     <NombreProducto product={o} className="h-6 min-w-0 max-w-full object-contain object-left" />
                   </p>
                 </Link>

@@ -61,7 +61,7 @@ export default function DemoRestaurantSmart() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
           <span className="flex items-center gap-3 font-[family-name:var(--font-demo-serif)] text-xl font-semibold">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/productos/restaurantsmart.png" alt="" width={36} height={36} className="h-9 w-9 rounded-lg" />
+            <img src="/productos/restaurantsmart.png" alt="Logo de RestaurantSmart" width={36} height={36} className="h-9 w-9 rounded-lg" />
             <span>Restaurant<span className={naranja}>Smart</span></span>
           </span>
         </div>
