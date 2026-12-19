@@ -43,7 +43,7 @@ export default function Software({ soloDestacados = false, conEncabezado = true 
         </motion.div>
         )}
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className={`grid md:grid-cols-2 gap-5 ${soloDestacados ? "" : "lg:grid-cols-3"}`}>
           {lista.map((product, i) => (
             <motion.div
               key={product.slug}
