@@ -21,7 +21,7 @@ This is one of two independent projects under the parent `tuweb-accesible/` fold
 - Tagline: *"Tecnología real para negocios de verdad."*
 - Voice: always **"Nosotros" / "Nuestro equipo"** (never "Yo").
 - Audience: Peruvian SME owners.
-- **Never state or imply pricing/costs anywhere on the site** (no "S/ X", "gratis" pricing claims, "sin mensualidad", etc.) — cost conversations happen exclusively over WhatsApp. The FAQ has a dedicated entry for this ("¿Cuánto cuesta mi proyecto?") that redirects to WhatsApp instead of answering. **Only exception (Manu, 17 dic 2026):** the FacturacionSmart ficha (`/software/facturacionsmart`) shows its plans in `PreciosFacturaSmart.tsx` plus the downloadable `public/tarifas-factura-smart.pdf`. Never name the SUNAT sending provider or Manu's own costs there.
+- **Never state or imply pricing/costs anywhere on the site** (no "S/ X", "gratis" pricing claims, "sin mensualidad", etc.) — cost conversations happen exclusively over WhatsApp. The FAQ has a dedicated entry for this ("¿Cuánto cuesta mi proyecto?") that redirects to WhatsApp instead of answering. **Only exception (Manu, 17 dic 2026):** the FacturacionSmart ficha (`/software/facturacionsmart`) shows its plans in `PreciosFacturaSmart.tsx` plus the downloadable `public/tarifas-facturasmart.pdf`. Never name the SUNAT sending provider or Manu's own costs there.
 - Key differentiators: enterprise-grade infrastructure (Vercel/Next.js), full code ownership handed to the client at project end (GitHub, Vercel, Supabase access), and a growing line of in-house products that started as bespoke client work — see "Products" below.
 
 ## Stack

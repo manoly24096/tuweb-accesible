@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
       // YaLlegó pasó a llamarse AvisaPago (ya existía otra app "YaLlegó" en Google Play).
       // 301 explícito (permanent: true daría 308; para Google son equivalentes).
       { source: "/software/yallego", destination: "/software/avisapago", statusCode: 301 },
+      // El PDF de tarifas cambió de nombre (19 dic 2026): los enlaces viejos siguen funcionando.
+      { source: "/tarifas-factura-smart.pdf", destination: "/tarifas-facturasmart.pdf", permanent: true },
     ];
   },
   async rewrites() {

@@ -1,6 +1,6 @@
 // Sección de Precios de FacturaSmart (así lo escribe Manu), solo en la ficha de FacturacionSmart.
 // Excepción pedida por Manu el 17 dic 2026 a la regla de no mostrar precios en el sitio.
-// El PDF de tarifas está en /public/tarifas-factura-smart.pdf.
+// El PDF de tarifas está en /public/tarifas-facturasmart.pdf (título del documento: Tarifas FacturaSmart).
 import Image from "next/image";
 import WhatsAppIcon from "./WhatsAppIcon";
 import Logo from "./Logo";
@@ -91,10 +91,10 @@ export default function PreciosFacturaSmart({ waUrl }: { waUrl: string }) {
             <ul className="mt-4 space-y-2 text-text-soft dark:text-text-dark-soft">
               <Check>Comprobantes sin límite, enviados directo a SUNAT</Check>
               <Check>El certificado no tiene costo: lo pide a SUNAT con su RUC</Check>
-              <Check>Configuramos su usuario en SUNAT y su certificado en la app</Check>
+              <Check>Configuramos su usuario en SUNAT y su certificado</Check>
             </ul>
             <p className="mt-6 rounded-2xl bg-surface dark:bg-surface-dark p-4 text-sm text-text-soft dark:text-text-dark-soft">
-              <strong className="text-text dark:text-text-dark">Su certificado es suyo.</strong> Queda en su celular, protegido con su clave, y nosotros nunca lo tenemos.
+              <strong className="text-text dark:text-text-dark">Su certificado es suyo.</strong> Con la app sola, queda en su celular, protegido con su clave. Cuando se integra a su sistema, se guarda cifrado en el servidor de FacturaSmart.
             </p>
           </article>
 
@@ -129,8 +129,8 @@ export default function PreciosFacturaSmart({ waUrl }: { waUrl: string }) {
             Consultar por WhatsApp
           </a>
           <a
-            href="/tarifas-factura-smart.pdf"
-            download
+            href="/tarifas-facturasmart.pdf"
+            download="Tarifas-FacturaSmart.pdf"
             className="press inline-flex items-center justify-center min-h-12 px-7 rounded-2xl border border-border dark:border-border-dark bg-surface dark:bg-surface-dark font-bold text-text dark:text-text-dark hover:border-(--acento) dark:hover:border-(--acento-osc)"
           >
             Descargar tarifas de FacturaSmart (PDF)
