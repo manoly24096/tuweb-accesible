@@ -86,5 +86,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    // Páginas en vivo de cada programa (se indexan desde el 15 dic 2026).
+    ...products
+      .filter((product) => product.demoUrl)
+      .map((product) => ({
+        url: `https://www.tuweb-accesible.com${product.demoUrl}`,
+        lastModified: SITE_LAST_UPDATED,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      })),
   ];
 }
