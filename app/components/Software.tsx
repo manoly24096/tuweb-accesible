@@ -9,10 +9,19 @@ import TarjetaBotones from "./TarjetaBotones";
 
 const easeOut = [0.16, 1, 0.3, 1] as const;
 
-export default function Software() {
+// En el inicio solo van los programas destacados (pedido de Manu, 19 dic 2026, tras el
+// diagnóstico SEO): los que ya usan clientes reales y la facturación, que sirve a cualquier rubro.
+// La lista completa vive en /programas.
+export const DESTACADOS = ["restaurantsmart", "tallersmart", "controlwash", "facturacionsmart"];
+
+export default function Software({ soloDestacados = false, conEncabezado = true }: { soloDestacados?: boolean; conEncabezado?: boolean }) {
+  const lista = soloDestacados
+    ? DESTACADOS.map((s) => products.find((p) => p.slug === s)!).filter(Boolean)
+    : products;
   return (
     <section id="software" className="py-24 md:py-32 px-6 bg-surface dark:bg-surface-dark transition-colors duration-300">
       <div className="max-w-6xl mx-auto">
+        {conEncabezado && (
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -32,9 +41,10 @@ export default function Software() {
             <Link href="/blog/agentes-ia-whatsapp" className="text-primary font-semibold hover:underline">agente de IA para WhatsApp</Link>, empiece por nuestras guías.
           </p>
         </motion.div>
+        )}
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {products.map((product, i) => (
+          {lista.map((product, i) => (
             <motion.div
               key={product.slug}
               initial={{ opacity: 0, y: 8 }}
@@ -60,7 +70,15 @@ export default function Software() {
           ))}
         </div>
 
-        <div className="mt-10">
+        <div className="mt-10 flex flex-col sm:flex-row gap-4">
+          {soloDestacados && (
+            <Link
+              href="/programas"
+              className="press inline-flex items-center justify-center min-h-14 px-7 rounded-2xl border border-border dark:border-border-dark text-text dark:text-text-dark text-lg font-bold hover:border-primary hover:text-primary"
+            >
+              Ver los {products.length} programas
+            </Link>
+          )}
           <CtaWhatsApp label="Pedir una demo por WhatsApp" />
         </div>
       </div>

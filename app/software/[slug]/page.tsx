@@ -87,6 +87,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   const breadcrumbs = breadcrumbSchema([
     { name: "Inicio", path: "/" },
+    { name: "Programas", path: "/programas" },
     { name: product.name, path: `/software/${product.slug}` },
   ]);
 
@@ -129,7 +130,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-16 items-center">
             <div className="min-w-0">
               <Link
-                href="/#software"
+                href="/programas"
                 className="flex w-fit items-center gap-1.5 min-h-11 mb-4 -ml-1 px-1 text-sm font-semibold text-text-soft dark:text-text-dark-soft hover:text-text dark:hover:text-text-dark"
               >
                 <span aria-hidden>←</span> Volver a los programas

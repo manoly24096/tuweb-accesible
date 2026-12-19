@@ -16,18 +16,18 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Tu Web Accesible | Apps, sistemas y webs en Lima y Callao",
+  title: "Software y webs para negocios en Lima y Callao | Tu Web Accesible",
   description:
-    "Creamos apps, sistemas y páginas web para negocios de Lima y Callao, desde Ventanilla. El código queda a su nombre. Escríbanos por WhatsApp.",
+    "Sistemas para restaurantes, talleres y car wash, facturación electrónica y páginas web para negocios de Lima y Callao. El código queda a su nombre.",
   authors: [{ name: "Tu Web Accesible" }],
   metadataBase: new URL("https://www.tuweb-accesible.com"),
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   verification: { google: "KfZGF6FcBtawWi94gtHRKUhftgd1EBt4JfzAobqgmZM" },
   openGraph: {
-    title: "Tu Web Accesible: apps, sistemas y webs para negocios en Lima y Callao",
+    title: "Tu Web Accesible: software y webs para negocios en Lima y Callao",
     description:
-      "Creamos apps, sistemas y páginas web para negocios de Lima y Callao, desde Ventanilla. El código queda a su nombre. Escríbanos por WhatsApp.",
+      "Sistemas para restaurantes, talleres y car wash, facturación electrónica y páginas web para negocios de Lima y Callao. El código queda a su nombre.",
     url: "https://www.tuweb-accesible.com",
     siteName: "Tu Web Accesible",
     type: "website",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tu Web Accesible: apps, sistemas y webs para negocios en Lima y Callao",
+    title: "Tu Web Accesible: software y webs para negocios en Lima y Callao",
     description: "Tecnología real para negocios de verdad.",
   },
   icons: {

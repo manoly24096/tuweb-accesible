@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { socialMeta } from "../lib/seo";
+import { breadcrumbSchema, socialMeta } from "../lib/seo";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import WhatsAppIcon from "../components/WhatsAppIcon";
@@ -189,12 +189,17 @@ const faqSchema = {
   })),
 };
 
+const breadcrumbs = breadcrumbSchema([
+  { name: "Inicio", path: "/" },
+  { name: "Servicios", path: "/servicios" },
+]);
+
 export default function ServiciosPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([faqSchema, breadcrumbs]) }}
       />
       <Navbar />
       <main className="bg-surface dark:bg-surface-dark transition-colors duration-300">

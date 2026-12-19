@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import BarraDemo from "../BarraDemo";
 import Mockup from "../../components/Mockup";
 import { getProductBySlug } from "../../lib/products";
+import { breadcrumbSchema } from "../../lib/seo";
 import { fichas } from "../../lib/fichas";
 
 // Demos de los programas dentro de nuestra web, con el mismo formato que
@@ -87,6 +88,12 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
 
   // El video y las capturas viven aquí (la ficha solo enlaza a esta página).
   const esquema = [
+    breadcrumbSchema([
+      { name: "Inicio", path: "/" },
+      { name: "Programas", path: "/programas" },
+      { name: product.name, path: fichaUrl },
+      { name: "En vivo", path: `/demos/${slug}` },
+    ]),
     {
       "@context": "https://schema.org",
       "@type": "WebPage",

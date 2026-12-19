@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { socialMeta } from "../lib/seo";
+import { breadcrumbSchema, socialMeta } from "../lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import NombreProducto from "../components/NombreProducto";
@@ -22,9 +22,15 @@ export const metadata: Metadata = {
 const whatsappUrl =
   "/whatsapp";
 
+const breadcrumbs = breadcrumbSchema([
+  { name: "Inicio", path: "/" },
+  { name: "Nosotros", path: "/nosotros" },
+]);
+
 export default function NosotrosPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
       <Navbar />
       <main className="bg-surface dark:bg-surface-dark transition-colors duration-300">
         <section className="pt-28 pb-14 md:pt-36 md:pb-20 px-6">

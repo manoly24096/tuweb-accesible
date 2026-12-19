@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { socialMeta } from "../lib/seo";
+import { breadcrumbSchema, socialMeta } from "../lib/seo";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -24,9 +24,15 @@ function formatDate(iso: string) {
   return `${d} ${MESES[m - 1]} ${y}`;
 }
 
+const breadcrumbs = breadcrumbSchema([
+  { name: "Inicio", path: "/" },
+  { name: "Blog", path: "/blog" },
+]);
+
 export default function BlogPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
       <Navbar />
       <main className="pt-28 pb-24 md:pt-36 md:pb-32 px-6 bg-surface-alt dark:bg-surface-alt-dark transition-colors duration-300 min-h-screen">
         <div className="max-w-6xl mx-auto">
