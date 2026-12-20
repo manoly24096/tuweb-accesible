@@ -360,7 +360,7 @@ export const products: Product[] = [
     slug: "facturacionsmart",
     name: "FacturacionSmart",
     logo: "/productos/facturacionsmart.png",
-    logoNombre: { claro: "/productos/facturacionsmart-nombre-claro.svg", oscuro: "/productos/facturacionsmart-nombre-oscuro.svg", ancho: 1009, alto: 124 },
+    logoNombre: { claro: "/productos/facturasmart-nombre-claro.svg", oscuro: "/productos/facturasmart-nombre-oscuro.svg", ancho: 587, alto: 106 },
     tag: "Producto para facturación electrónica",
     audience: "Negocios que emiten facturas y boletas electrónicas",
     metaTitle: "Factura online 2.1 válida ante SUNAT | FacturaSmart",
