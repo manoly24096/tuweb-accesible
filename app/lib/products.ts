@@ -287,7 +287,7 @@ export const products: Product[] = [
       },
       {
         eyebrow: "Guía rápida",
-        titulo: "Cómo administrar una barbería: agenda, comisiones y caja",
+        titulo: "Lo básico para administrar una barbería en Lima y Callao",
         parrafos: [
           "Administrar una barbería es, sobre todo, ordenar tres cosas que cambian todo el día: quién atiende a quién y a qué hora, cuánto le toca a cada barbero y cuánto entró al cerrar. Cuando eso vive en un cuaderno, en notas del celular o en un grupo de chat, los choques de horario y las diferencias en las comisiones aparecen recién al final de la semana.",
           "Lo primero es una agenda por barbero que todo el equipo vea igual, con las citas y también con los clientes que llegan sin cita a cualquier hora. Lo segundo es fijar una sola vez el porcentaje de cada barbero, para que la comisión se calcule sola con lo que realmente atendió.",
