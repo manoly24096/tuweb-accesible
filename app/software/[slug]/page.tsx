@@ -23,7 +23,7 @@ const H1_RUBRO: Record<string, string> = {
   copilotosmart: "App para conductores de Uber, InDriver y DiDi en Lima y Callao",
   barberiasmart: "Software para administrar su barbería en Lima y Callao",
   controlwash: "Software para car wash y lavaderos de autos en Lima y Callao",
-  facturacionsmart: "Facturación electrónica válida ante SUNAT en Lima y Callao",
+  facturacionsmart: "Factura electrónica online 2.1 válida ante SUNAT",
   avisapago: "App que avisa en voz alta cada Yape y Plin, para negocios de todo el Perú",
   bodegasmart: "Punto de venta e inventario para bodegas en Lima y Callao",
   "tienda-online": "Tienda virtual con pago por Yape y Plin en Lima y Callao",

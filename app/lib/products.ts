@@ -353,9 +353,9 @@ export const products: Product[] = [
     logoNombre: { claro: "/productos/facturacionsmart-nombre-claro.svg", oscuro: "/productos/facturacionsmart-nombre-oscuro.svg", ancho: 1009, alto: 124 },
     tag: "Producto para facturación electrónica",
     audience: "Negocios que emiten facturas y boletas electrónicas",
-    metaTitle: "Facturación electrónica en Lima y Callao | FacturacionSmart",
+    metaTitle: "Factura online 2.1 válida ante SUNAT | FacturaSmart",
     metaDescription:
-      "Facturación electrónica para negocios de Lima y Callao: facturas y boletas UBL 2.1 enviadas a SUNAT desde cada venta, con CDR, PDF y QR al instante.",
+      "Emita su factura online 2.1 (formato UBL 2.1) desde el celular: facturas y boletas válidas ante SUNAT, con PDF, QR y CDR al instante. Desde S/ 35 al mes.",
     description:
       "Su motor propio de facturación electrónica: cada venta se convierte en factura o boleta UBL 2.1, firmada digitalmente y enviada a SUNAT, con su propio certificado digital o sin certificado.",
     origin: [
