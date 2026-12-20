@@ -644,14 +644,14 @@ export const posts: Post[] = [
   },
   {
     slug: "agentes-ia-whatsapp",
-    title: "Agente de IA para WhatsApp: qué es y cómo funciona en su negocio",
-    seoTitle: "Agente de IA para WhatsApp que responde mensajes 24/7",
+    title: "Agente de IA para WhatsApp: qué es un agente de mensajes y cómo funciona",
+    seoTitle: "Agente de IA para WhatsApp: qué es un agente de mensajes",
     category: "Automatización",
     date: "2026-08-17",
-    updated: "2026-12-07",
+    updated: "2026-12-20",
     readTime: "10 min",
     excerpt:
-      "Un agente de IA responde los mensajes de WhatsApp de su negocio 24/7: atiende consultas, toma pedidos y agenda citas. Qué es y cómo empezar en Perú.",
+      "Qué es un agente de mensajes con IA para WhatsApp, qué consultas responde, en qué se diferencia de un chatbot y cómo se implementa en un negocio de Lima.",
     content: [
       "## Qué es un agente de IA para WhatsApp",
       "Un agente de mensajes es un asistente construido sobre un modelo de inteligencia artificial que conversa con sus clientes por escrito, en WhatsApp o en el chat de su web, como lo haría una persona del equipo. Entiende la pregunta tal como la escribe el cliente, responde con la información real del negocio y sabe cuándo pasarle la conversación a un humano.",
