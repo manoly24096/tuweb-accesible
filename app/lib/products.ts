@@ -258,9 +258,9 @@ export const products: Product[] = [
     logoNombre: { claro: "/productos/barberiasmart-nombre-claro.svg", oscuro: "/productos/barberiasmart-nombre-oscuro.svg", ancho: 615, alto: 106 },
     tag: "Producto para barberías",
     audience: "Barberías",
-    metaTitle: "Sistema para barberías en Lima y Callao | BarberiaSmart",
+    metaTitle: "Software para administrar barberías en Lima | BarberiaSmart",
     metaDescription:
-      "Sistema para barberías en Lima y Callao: agenda por barbero, comisiones automáticas, clientes sin cita y liquidaciones claras. Pida su demo.",
+      "Software para administrar su barbería en Lima y Callao: agenda por barbero, clientes sin cita, comisiones automáticas y liquidaciones claras. Vea la demo.",
     description:
       "Su barbería, bajo control total: agenda en tiempo real, comisiones automáticas por barbero, registro de clientes sin cita y ranking de desempeño, reemplazando hojas de cálculo y grupos de chat.",
     origin: [
@@ -285,6 +285,15 @@ export const products: Product[] = [
           "Al completar cada cita, la comisión se calcula con el porcentaje de ese barbero y queda registrada. Al cerrar el periodo, el dueño liquida a cada barbero con el historial de lo pendiente y lo ya pagado, sin sumar a mano en un cuaderno o una hoja de cálculo.",
         ],
       },
+      {
+        eyebrow: "Guía rápida",
+        titulo: "Cómo administrar una barbería: agenda, comisiones y caja",
+        parrafos: [
+          "Administrar una barbería es, sobre todo, ordenar tres cosas que cambian todo el día: quién atiende a quién y a qué hora, cuánto le toca a cada barbero y cuánto entró al cerrar. Cuando eso vive en un cuaderno, en notas del celular o en un grupo de chat, los choques de horario y las diferencias en las comisiones aparecen recién al final de la semana.",
+          "Lo primero es una agenda por barbero que todo el equipo vea igual, con las citas y también con los clientes que llegan sin cita a cualquier hora. Lo segundo es fijar una sola vez el porcentaje de cada barbero, para que la comisión se calcule sola con lo que realmente atendió.",
+          "Lo tercero es cerrar cada periodo de pago con un historial claro de lo pendiente y lo ya pagado. BarberiaSmart junta las tres cosas en un solo sistema para barberías de Lima y Callao: el dueño ve la barbería completa y cada barbero ve solo lo suyo.",
+        ],
+      },
     ],
     demoUrl: "/demos/barberiasmart",
     faqs: [
@@ -305,9 +314,9 @@ export const products: Product[] = [
     logoNombre: { claro: "/productos/controlwash-nombre-claro.svg", oscuro: "/productos/controlwash-nombre-oscuro.svg", ancho: 537, alto: 106 },
     tag: "Producto para car wash",
     audience: "Car wash y lavaderos de autos",
-    metaTitle: "Software para car wash en Lima y Callao | ControlWash",
+    metaTitle: "Software para car wash y lavaderos en Lima | ControlWash",
     metaDescription:
-      "Software para car wash y lavaderos en Lima y Callao: ingreso por placa, monitor del patio, comisiones, ventas, inventario y cierre de caja por turno.",
+      "Software para car wash, lavadero de autos o autolavado en Lima y Callao: ingreso por placa, comisiones, ventas, inventario y cierre de caja por turno.",
     description:
       "El sistema operativo de su car wash: ingreso y monitor de vehículos, comisiones del personal, ventas de mostrador, inventario, mantenimiento de equipos y cierre de caja por turno, todo en un solo tablero.",
     origin: [
@@ -342,6 +351,7 @@ export const products: Product[] = [
       { q: "¿Puedo cerrar caja más de una vez al día?", a: "Sí. Cada cierre se calcula desde el turno anterior, no desde la medianoche, así un car wash con turno de día y de noche cierra cada uno por separado sin duplicar ni perder ventas." },
       { q: "¿Me avisa cuando se están acabando los insumos?", a: "Sí. El inventario registra las compras y el ingreso de stock, y muestra alertas de insumos por agotarse. También lleva una bitácora de mantenimiento de cada equipo." },
       { q: "¿Puedo premiar a los clientes frecuentes?", a: "Sí. Trae un programa de fidelidad que se activa con un interruptor, por ejemplo la sexta lavada del mes gratis." },
+      { q: "¿Sirve igual para un lavadero de autos o un autolavado?", a: "Sí. Car wash, lavadero de autos y autolavado son nombres del mismo negocio. ControlWash cubre su día a día: ingreso por placa, monitor del patio, comisiones del personal, ventas de mostrador, inventario y cierre de caja por turno." },
       { q: "¿Necesito instalar algo?", a: "No hace falta una tienda de apps: se instala como app desde el navegador del celular. También avisa al cliente con un ticket de entrega que se comparte por WhatsApp." },
     ],
     guide: "sistema-para-car-wash",

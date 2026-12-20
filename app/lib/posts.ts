@@ -566,13 +566,13 @@ export const posts: Post[] = [
   {
     slug: "posicionamiento-seo-para-su-negocio",
     title: "SEO para negocios en Lima y Callao: cómo aparecer en Google",
-    seoTitle: "SEO para negocios en Lima y Callao: guía práctica",
+    seoTitle: "Posicionamiento web (SEO) para negocios en Lima y Callao",
     category: "SEO",
     date: "2026-08-19",
-    updated: "2026-12-07",
+    updated: "2026-12-20",
     readTime: "9 min",
     excerpt:
-      "Guía de SEO para negocios en Lima y Callao: cómo aparecer en Google y en Maps de su distrito, qué medir en Search Console y por dónde empezar.",
+      "Guía de posicionamiento web (SEO) para pymes de Lima y Callao: cómo aparecer en Google y en Maps de su distrito, qué medir y por dónde empezar.",
     content: [
       "Cuando alguien en Ventanilla, el Callao o Lima necesita un restaurante, un taller o una barbería, lo busca en Google desde el celular: \"taller mecánico en Ventanilla\", \"pollería cerca de mí\". El SEO, o posicionamiento de páginas web, es lo que hace que su negocio aparezca en esas búsquedas y en el mapa de su distrito, sin pagar por cada clic. Esta guía explica cómo funciona y por dónde empezar, pensada para negocios de Lima y Callao.",
       "## Qué es el posicionamiento web (y qué no es)",
