@@ -409,7 +409,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </section>
         ))}
 
-        {/* 5b. Precios: solo en la ficha de FacturacionSmart (pedido de Manu, 17 dic 2026). */}
+        {/* 5b. Precios: solo en la ficha de FacturaSmart (pedido de Manu, 17 dic 2026). */}
         {product.slug === "facturacionsmart" && <PreciosFacturaSmart waUrl={waUrl} />}
 
         {/* 6. Preguntas frecuentes (mismo origen que el FAQPage de arriba). */}

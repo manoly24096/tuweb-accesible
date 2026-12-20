@@ -24,7 +24,7 @@
 - [CopilotoSmart](https://www.tuweb-accesible.com/software/copilotosmart): ganancias reales del día para conductores de apps de taxi.
 - [BarberiaSmart](https://www.tuweb-accesible.com/software/barberiasmart): agenda, comisiones por barbero y clientes para barberías.
 - [ControlWash](https://www.tuweb-accesible.com/software/controlwash): vehículos, personal, inventario y cierre de caja para car wash.
-- [FacturacionSmart](https://www.tuweb-accesible.com/software/facturacionsmart): facturas y boletas electrónicas firmadas para SUNAT.
+- [FacturaSmart](https://www.tuweb-accesible.com/software/facturacionsmart): facturas y boletas electrónicas firmadas para SUNAT.
 - [AvisaPago](https://www.tuweb-accesible.com/software/avisapago): app Android que anuncia en voz alta cada Yape o Plin recibido.
 - [BodegaSmart](https://www.tuweb-accesible.com/software/bodegasmart): punto de venta para bodegas en el celular, con la cámara como escáner.
 - [Tienda Online](https://www.tuweb-accesible.com/software/tienda-online): tienda virtual para vender desde TikTok y WhatsApp.

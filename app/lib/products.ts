@@ -358,7 +358,7 @@ export const products: Product[] = [
   },
   {
     slug: "facturacionsmart",
-    name: "FacturacionSmart",
+    name: "FacturaSmart",
     logo: "/productos/facturacionsmart.png",
     logoNombre: { claro: "/productos/facturasmart-nombre-claro.svg", oscuro: "/productos/facturasmart-nombre-oscuro.svg", ancho: 587, alto: 106 },
     tag: "Producto para facturación electrónica",
@@ -369,7 +369,7 @@ export const products: Product[] = [
     description:
       "Su motor propio de facturación electrónica: cada venta se convierte en factura o boleta UBL 2.1, firmada digitalmente y enviada a SUNAT, con su propio certificado digital o sin certificado.",
     origin: [
-      "FacturacionSmart nació como el motor de facturación electrónica que construimos para que las ventas que ya se generaban en sistemas como RestaurantSmart salgan como comprobantes válidos ante SUNAT. Hoy es un producto propio, disponible para cualquier negocio que necesite emitir comprobantes electrónicos.",
+      "FacturaSmart nació como el motor de facturación electrónica que construimos para que las ventas que ya se generaban en sistemas como RestaurantSmart salgan como comprobantes válidos ante SUNAT. Hoy es un producto propio, disponible para cualquier negocio que necesite emitir comprobantes electrónicos.",
       "Cada venta (de salón, delivery o corporativa) se convierte en el comprobante correspondiente sin digitar nada de nuevo en otro sistema, con el mismo cálculo reflejado tanto en el XML como en el PDF y el QR que recibe el cliente.",
     ],
     features: [
@@ -382,9 +382,9 @@ export const products: Product[] = [
     ],
     demoUrl: "/demos/facturacionsmart",
     faqs: [
-      { q: "¿Dónde emito la factura online 2.1 de SUNAT?", a: "En SUNAT Operaciones en Línea, ingresando con su RUC y clave SOL, en la opción de comprobantes de pago del Sistema de Emisión Electrónica (SEE-SOL). Ahí se llena cada factura a mano y SUNAT la valida al momento. Es gratuito y sirve si emite pocos comprobantes; si factura a diario, un sistema propio como FacturacionSmart la genera sola desde cada venta." },
+      { q: "¿Dónde emito la factura online 2.1 de SUNAT?", a: "En SUNAT Operaciones en Línea, ingresando con su RUC y clave SOL, en la opción de comprobantes de pago del Sistema de Emisión Electrónica (SEE-SOL). Ahí se llena cada factura a mano y SUNAT la valida al momento. Es gratuito y sirve si emite pocos comprobantes; si factura a diario, un sistema propio como FacturaSmart la genera sola desde cada venta." },
       { q: "¿Qué diferencia hay entre el portal SOL de SUNAT y un sistema propio?", a: "En el portal SOL cada comprobante se digita uno por uno y no se conecta con sus ventas, su caja ni su inventario. Con un sistema propio la venta genera el comprobante UBL 2.1 automáticamente, se firma digitalmente y se envía a SUNAT, con PDF, QR y CDR guardados en su propio sistema." },
-      { q: "¿Qué es la factura electrónica UBL 2.1?", a: "Es el formato estándar (Universal Business Language, versión 2.1) en el que SUNAT recibe las facturas y boletas electrónicas en Perú: un archivo XML con los datos del emisor y del cliente, los productos, el IGV y los totales. FacturacionSmart arma ese XML, lo firma digitalmente y lo envía a SUNAT." },
+      { q: "¿Qué es la factura electrónica UBL 2.1?", a: "Es el formato estándar (Universal Business Language, versión 2.1) en el que SUNAT recibe las facturas y boletas electrónicas en Perú: un archivo XML con los datos del emisor y del cliente, los productos, el IGV y los totales. FacturaSmart arma ese XML, lo firma digitalmente y lo envía a SUNAT." },
       { q: "¿Necesito contratar otro servicio de facturación?", a: "No. Si tiene su propio certificado digital, FacturaSmart firma cada comprobante y lo envía directo a SUNAT. Si no lo tiene, elige un plan sin certificado y nosotros nos encargamos del envío por un proveedor autorizado por SUNAT. En los dos casos usted no contrata nada más." },
       { q: "¿Qué comprobantes puedo emitir?", a: "Factura electrónica para clientes con RUC, con validación del RUC antes de emitir, y boleta electrónica para el consumidor final." },
       { q: "¿Qué necesito para empezar a facturar?", a: "Su acceso SOL de SUNAT y, si elige el plan con su propio certificado, el certificado digital de su empresa. Con un plan sin certificado no necesita tramitarlo. Le acompañamos en la configuración inicial para que la primera factura salga correctamente." },
@@ -400,7 +400,7 @@ export const products: Product[] = [
         parrafos: [
           "UBL 2.1 (Universal Business Language, versión 2.1) es el formato estándar en el que SUNAT recibe los comprobantes electrónicos en Perú. Cada factura o boleta es un archivo XML con una estructura fija: datos del emisor y del cliente, ítems, IGV, totales y la firma digital de la empresa.",
           "Por eso, cuando se habla de factura online 2.1, el comprobante real no es el PDF: es ese XML firmado, junto con la Constancia de Recepción (CDR) que SUNAT devuelve al aceptarlo. El PDF con código QR que recibe su cliente es la representación impresa de ese XML.",
-          "FacturacionSmart arma el XML UBL 2.1 con el mismo cálculo que después aparece en el PDF y el QR, para que nunca haya dos montos distintos para la misma venta, y guarda el XML firmado y el CDR de cada comprobante en su propio sistema.",
+          "FacturaSmart arma el XML UBL 2.1 con el mismo cálculo que después aparece en el PDF y el QR, para que nunca haya dos montos distintos para la misma venta, y guarda el XML firmado y el CDR de cada comprobante en su propio sistema.",
         ],
       },
       {
@@ -409,7 +409,7 @@ export const products: Product[] = [
         parrafos: [
           "SUNAT ofrece un emisor gratuito dentro de SUNAT Operaciones en Línea: se ingresa con el RUC y la clave SOL, se entra a la opción de comprobantes de pago del Sistema de Emisión Electrónica (SEE-SOL), se completan los datos del cliente, los productos y el IGV, y se emite. SUNAT valida la factura en el momento y permite descargar el XML y el PDF.",
           "Funciona bien para quien emite pocas facturas al mes. El límite aparece cuando el negocio vende todos los días: cada comprobante se digita a mano, uno por uno, fuera del sistema donde se registró la venta, y cualquier diferencia entre lo cobrado y lo facturado se descubre tarde.",
-          "FacturacionSmart elimina ese doble trabajo: la venta registrada genera sola su factura o boleta UBL 2.1, la firma digitalmente y la envía a SUNAT, con el PDF, el QR y el CDR guardados en su propio sistema.",
+          "FacturaSmart elimina ese doble trabajo: la venta registrada genera sola su factura o boleta UBL 2.1, la firma digitalmente y la envía a SUNAT, con el PDF, el QR y el CDR guardados en su propio sistema.",
         ],
       },
     ],

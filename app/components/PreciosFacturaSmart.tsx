@@ -1,4 +1,4 @@
-// Sección de Precios de FacturaSmart (así lo escribe Manu), solo en la ficha de FacturacionSmart.
+// Sección de Precios de FacturaSmart (así lo escribe Manu), solo en la ficha de FacturaSmart.
 // Excepción pedida por Manu el 17 dic 2026 a la regla de no mostrar precios en el sitio.
 // El PDF de tarifas está en /public/tarifas-facturasmart.pdf (título del documento: Tarifas FacturaSmart).
 import Image from "next/image";
