@@ -33,25 +33,46 @@ function linkifyProducts(text: string, keyPrefix: string): React.ReactNode[] {
 
 // Admite enlaces explícitos estilo markdown, [texto](url), dentro de un párrafo.
 // El texto de un enlace explícito no se vuelve a enlazar como producto.
+// Admite **negrita** dentro de un párrafo, y dentro de ella enlaces y nombres de producto.
 function renderParagraph(text: string): React.ReactNode[] {
+  return text.split(/\*\*(.+?)\*\*/g).flatMap((part, i) =>
+    i % 2 === 1
+      ? [<strong key={`b${i}`} className="font-semibold text-text dark:text-text-dark">{renderLinks(part, `b${i}`)}</strong>]
+      : renderLinks(part, `n${i}`)
+  );
+}
+
+function renderLinks(text: string, k: string): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
   const mdLink = /\[([^\]]+)\]\(([^)\s]+)\)/g;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = mdLink.exec(text))) {
-    nodes.push(...linkifyProducts(text.slice(last, m.index), `t${last}`));
+    nodes.push(...linkifyProducts(text.slice(last, m.index), `${k}t${last}`));
     const [, label, href] = m;
     nodes.push(
       href.startsWith("/") ? (
-        <Link key={`l${m.index}`} href={href} className={linkClass}>{label}</Link>
+        <Link key={`${k}l${m.index}`} href={href} className={linkClass}>{label}</Link>
       ) : (
-        <a key={`l${m.index}`} href={href} target="_blank" rel="noopener" className={linkClass}>{label}</a>
+        <a key={`${k}l${m.index}`} href={href} target="_blank" rel="noopener" className={linkClass}>{label}</a>
       )
     );
     last = m.index + m[0].length;
   }
-  nodes.push(...linkifyProducts(text.slice(last), `t${last}`));
+  nodes.push(...linkifyProducts(text.slice(last), `${k}t${last}`));
   return nodes;
+}
+
+// Junta las líneas seguidas que empiezan con "- " o "1. " en una sola lista.
+function agruparListas(content: string[]): (string | string[])[] {
+  const out: (string | string[])[] = [];
+  for (const c of content) {
+    const tipo = c.startsWith("- ") ? "ul" : /^\d+\. /.test(c) ? "ol" : null;
+    const prev = out[out.length - 1];
+    if (tipo && Array.isArray(prev) && (/^\d+\. /.test(prev[0]) ? "ol" : "ul") === tipo) prev.push(c);
+    else out.push(tipo ? [c] : c);
+  }
+  return out;
 }
 
 // Tabla escrita en el contenido como markdown: "| A | B |\n|---|---|\n| a | b |".
@@ -125,7 +146,7 @@ function BlogTable({ source }: { source: string }) {
 function faqPageSchema(content: string[]) {
   const start = content.findIndex((c) => /^## Preguntas frecuentes/.test(c));
   if (start === -1) return null;
-  const plain = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+  const plain = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*/g, "");
   const items: { q: string; a: string }[] = [];
   for (let i = start + 1; i < content.length; i++) {
     const c = content[i];
@@ -235,8 +256,18 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <h1 className="display-sm text-text dark:text-text-dark mb-10">{post.title}</h1>
 
           <div className="space-y-6">
-            {post.content.map((paragraph, i) =>
-              paragraph.startsWith("|") ? (
+            {agruparListas(post.content).map((paragraph, i) =>
+              Array.isArray(paragraph) ? (
+                /^\d+\. /.test(paragraph[0]) ? (
+                  <ol key={i} className="list-decimal pl-6 space-y-3 text-lg text-text-soft dark:text-text-dark-soft leading-relaxed marker:font-semibold marker:text-primary">
+                    {paragraph.map((li, j) => <li key={j} className="pl-1">{renderParagraph(li.replace(/^\d+\. /, ""))}</li>)}
+                  </ol>
+                ) : (
+                  <ul key={i} className="list-disc pl-6 space-y-3 text-lg text-text-soft dark:text-text-dark-soft leading-relaxed marker:text-primary">
+                    {paragraph.map((li, j) => <li key={j} className="pl-1">{renderParagraph(li.slice(2))}</li>)}
+                  </ul>
+                )
+              ) : paragraph.startsWith("|") ? (
                 <BlogTable key={i} source={paragraph} />
               ) : paragraph.startsWith("### ") ? (
                 <h3 key={i} className="font-bold text-lg md:text-xl text-text dark:text-text-dark pt-2">
