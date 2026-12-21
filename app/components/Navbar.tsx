@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Logo from "./Logo";
 import WhatsAppIcon from "./WhatsAppIcon";
+import { serviciosMenu } from "../lib/servicios-menu";
 
 export default function Navbar() {
   // resolvedTheme: con el tema "system" theme vale "system", no "dark"/"light".
@@ -98,17 +99,36 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8, transition: { duration: 0.15, ease: [0.16, 1, 0.3, 1] } }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden max-w-6xl mx-auto px-4 pb-4 pt-1 flex flex-col gap-1 text-sm font-medium text-text-soft dark:text-text-dark-soft"
+            className="lg:hidden max-w-6xl mx-auto px-4 pb-4 pt-1 flex flex-col gap-1 max-h-[calc(100dvh-4rem)] overflow-y-auto text-sm font-medium text-text-soft dark:text-text-dark-soft"
           >
             {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="px-4 min-h-12 flex items-center rounded-xl text-base hover:bg-surface-alt dark:hover:bg-surface-alt-dark hover:text-text dark:hover:text-text-dark transition-colors"
-              >
-                {link.label}
-              </Link>
+              <div key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="px-4 min-h-12 flex items-center rounded-xl text-base hover:bg-surface-alt dark:hover:bg-surface-alt-dark hover:text-text dark:hover:text-text-dark transition-colors"
+                >
+                  {link.label}
+                </Link>
+                {/* En el celular, Servicios muestra debajo los mismos servicios que el pie de página. */}
+                {link.href === "/servicios" && (
+                  <ul className="ml-4 mb-1 border-l border-border dark:border-border-dark">
+                    {serviciosMenu
+                      .filter((s) => s.href !== "/servicios")
+                      .map((s) => (
+                        <li key={s.href}>
+                          <Link
+                            href={s.href}
+                            onClick={() => setMenuOpen(false)}
+                            className="pl-4 pr-4 min-h-11 flex items-center rounded-r-xl text-[15px] hover:bg-surface-alt dark:hover:bg-surface-alt-dark hover:text-text dark:hover:text-text-dark transition-colors"
+                          >
+                            {s.label}
+                          </Link>
+                        </li>
+                      ))}
+                  </ul>
+                )}
+              </div>
             ))}
             <a
               href={whatsappUrl}
