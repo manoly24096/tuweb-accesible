@@ -470,6 +470,7 @@ export const products: Product[] = [
     ],
     demoUrl: "/demos/avisapago",
     playStoreUrl: "https://play.google.com/store/apps/details?id=pe.yapevoz",
+    guide: "aviso-de-pago-por-voz-yape-plin",
     faqs: [
       { q: "¿Qué hace AvisaPago?", a: "Dice en voz alta cada pago de Yape o Plin que llega a su negocio, con el nombre de quien pagó y el monto, y lo reenvía cifrado a los celulares de quienes cobran en la caja." },
       { q: "¿Sirve para detectar Yapes falsos?", a: "Sí, ese es su objetivo: si el celular no anuncia el pago, el pago no llegó. Así no depende de una captura de pantalla que el cliente le muestra." },

@@ -254,6 +254,21 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             )}
           </div>
 
+          {post.cta && (
+            <div className="mt-10 rounded-2xl border border-border dark:border-border-dark p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              {post.cta.nota && <p className="text-text-soft dark:text-text-dark-soft">{post.cta.nota}</p>}
+              {post.cta.href.startsWith("/") ? (
+                <Link href={post.cta.href} className="press inline-flex items-center justify-center min-h-12 px-6 rounded-2xl bg-primary text-primary-ink font-bold hover:opacity-90 shrink-0">
+                  {post.cta.label} <span aria-hidden className="ml-2">→</span>
+                </Link>
+              ) : (
+                <a href={post.cta.href} target="_blank" rel="noopener" className="press inline-flex items-center justify-center min-h-12 px-6 rounded-2xl bg-primary text-primary-ink font-bold hover:opacity-90 shrink-0">
+                  {post.cta.label} <span aria-hidden className="ml-2">↗</span>
+                </a>
+              )}
+            </div>
+          )}
+
           <p className="text-text-soft dark:text-text-dark-soft mt-10">
             Conozca el detalle de todo lo que hacemos en nuestra{" "}
             <Link href="/servicios" className="text-primary font-semibold hover:underline">
