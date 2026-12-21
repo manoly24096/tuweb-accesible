@@ -91,7 +91,7 @@ export default function PreciosFacturaSmart({ waUrl }: { waUrl: string }) {
             <h4 className="mt-1 text-xl font-bold text-text dark:text-text-dark">Sin límite</h4>
             <p className="mt-4 text-5xl font-bold text-text dark:text-text-dark">S/ 35</p>
             <p className="text-text-soft dark:text-text-dark-soft">al mes</p>
-            <p className="mt-4 font-semibold text-text dark:text-text-dark">Instalación: S/ 100, un solo pago</p>
+            <p className="mt-4 font-semibold text-text dark:text-text-dark">Configuración: S/ 100, un solo pago</p>
             <ul className="mt-4 space-y-2 text-text-soft dark:text-text-dark-soft">
               <Check>Comprobantes sin límite, enviados directo a SUNAT</Check>
               <Check>El certificado no tiene costo: lo pide a SUNAT con su RUC</Check>
