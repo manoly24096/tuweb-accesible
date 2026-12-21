@@ -6,6 +6,7 @@ import { products, type Product } from "../lib/products";
 import NombreProducto from "./NombreProducto";
 import Logo from "./Logo";
 import WhatsAppIcon from "./WhatsAppIcon";
+import { serviciosMenu } from "../lib/servicios-menu";
 
 const easeOut = [0.16, 1, 0.3, 1] as const;
 
@@ -13,15 +14,7 @@ const whatsappUrl =
   "/whatsapp";
 
 // Tres grupos ordenados: lo que hacemos a medida, los programas listos y la empresa.
-const servicios = [
-  { href: "/servicios", label: "Todos los servicios" },
-  { href: "/diseno-web-lima-callao", label: "Diseño web" },
-  { href: "/tienda-virtual-lima-callao", label: "Tienda virtual" },
-  { href: "/sistema-de-ventas-lima-callao", label: "Sistema de ventas" },
-  { href: "/sistemas-y-apps-para-negocios", label: "Sistemas y apps" },
-  { href: "/tarjetas-nfc-lima-callao", label: "Tarjetas NFC" },
-  { href: "/#dominios", label: "Su dirección web" },
-];
+const servicios = serviciosMenu;
 
 const programas = products.map((p) => ({ href: `/software/${p.slug}`, label: p.name, product: p }));
 
