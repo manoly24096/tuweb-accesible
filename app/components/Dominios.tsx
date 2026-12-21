@@ -49,7 +49,7 @@ export default function Dominios() {
           transition={{ duration: 0.22, ease: easeOut }}
           className="max-w-2xl mb-12"
         >
-          <span className="eyebrow text-primary">Su dirección web</span>
+          <span className="eyebrow text-primary">Dominio propio (.com o .pe)</span>
           <h2 className="display-sm text-text dark:text-text-dark mt-3">¿Con qué dirección quiere que lo encuentren?</h2>
           <p className="text-text-soft dark:text-text-dark-soft text-lg mt-5 leading-relaxed">
             Su web es la misma en los dos casos: misma velocidad, misma seguridad y el código a su nombre. Solo cambia la dirección que escriben sus clientes.
