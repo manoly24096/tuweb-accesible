@@ -47,7 +47,12 @@ export async function generateMetadata({
     description: product.metaDescription,
     alternates: { canonical: `/software/${product.slug}` },
     ...socialMeta({
-      ...(COMPARTIR[product.slug] ?? { title: product.metaTitle, description: product.metaDescription }),
+      ...(COMPARTIR[product.slug] ?? {
+        title: product.metaTitle,
+        description: product.metaDescription,
+        // Imagen propia de cada programa para WhatsApp y redes (public/social/<slug>-og.png).
+        image: { path: `/social/${product.slug}-og.png`, alt: `${product.name}, un sistema de Tu Web Accesible` },
+      }),
       path: `/software/${product.slug}`,
     }),
   };
