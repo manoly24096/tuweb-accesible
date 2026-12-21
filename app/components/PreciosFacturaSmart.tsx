@@ -81,7 +81,7 @@ export default function PreciosFacturaSmart({ waUrl }: { waUrl: string }) {
         </p>
 
         <p className="mt-8 max-w-3xl rounded-2xl border border-(--acento) dark:border-(--acento-osc) bg-surface-alt dark:bg-surface-alt-dark p-5 text-text dark:text-text-dark">
-          <strong>¿Ya usa un sistema que le hicimos?</strong> Le integramos FacturaSmart a ese sistema. Solo paga la configuración única de S/ 100 del plan con su propio certificado, en la que dejamos su cuenta de SUNAT lista para emitir con el programa.
+          <strong>¿Ya usa un sistema que le hicimos?</strong> Le conectamos FacturaSmart dentro de ese mismo sistema. Usted paga una sola vez S/ 100 por la configuración, en la que dejamos su cuenta de SUNAT y su certificado listos para emitir, y luego el plan mensual.
         </p>
 
         <h3 className="mt-12 text-2xl font-bold text-text dark:text-text-dark">Para pymes</h3>
