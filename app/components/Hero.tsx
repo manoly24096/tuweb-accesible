@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { GOOGLE_PROFILE } from "../lib/resenas";
 import WhatsAppIcon from "./WhatsAppIcon";
+import CompartirWhatsApp from "./CompartirWhatsApp";
 
 const whatsappUrl =
   "/whatsapp";
@@ -56,6 +57,7 @@ export default function Hero() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </Link>
+            <CompartirWhatsApp texto="Software y webs para negocios en Lima y Callao:" url="https://www.tuweb-accesible.com" />
           </div>
 
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-6 text-sm font-medium text-text-faint dark:text-text-dark-faint">

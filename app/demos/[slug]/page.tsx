@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import BarraDemo from "../BarraDemo";
 import Mockup from "../../components/Mockup";
 import { getProductBySlug } from "../../lib/products";
-import { breadcrumbSchema } from "../../lib/seo";
+import { breadcrumbSchema, socialMeta } from "../../lib/seo";
 import { fichas } from "../../lib/fichas";
 import NombreProducto from "../../components/NombreProducto";
 
@@ -49,10 +49,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const d = datos(slug);
   if (!d) return {};
   const conVideo = d.product.video ? "video, " : "";
+  const title = `${d.product.name} en vivo: ${conVideo}pantallas y pasos | Tu Web Accesible`;
+  const description = `Mire ${d.product.name} funcionando con datos de ejemplo: ${conVideo}pantallas reales y cómo se usa en el día a día.`;
+  const imagen = d.product.slug === "facturacionsmart" ? "/social/facturasmart-og.png" : `/social/${d.product.slug}-og.png`;
   return {
-    title: `${d.product.name} en vivo: ${conVideo}pantallas y pasos | Tu Web Accesible`,
-    description: `Mire ${d.product.name} funcionando con datos de ejemplo: ${conVideo}pantallas reales y cómo se usa en el día a día.`,
+    title,
+    description,
     alternates: { canonical: `/demos/${slug}` },
+    ...socialMeta({ title, description, path: `/demos/${slug}`, image: { path: imagen, alt: `${d.product.name}, un sistema de Tu Web Accesible` } }),
     // Ya no repite la ficha: aquí va el programa funcionando, así que se indexa.
     robots: { index: true, follow: true },
   };

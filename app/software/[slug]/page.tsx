@@ -14,6 +14,7 @@ import { fichas } from "../../lib/fichas";
 import Mockup from "../../components/Mockup";
 import Resenas from "../../components/Resenas";
 import PreciosFacturaSmart from "../../components/PreciosFacturaSmart";
+import CompartirWhatsApp from "../../components/CompartirWhatsApp";
 
 // Complemento del H1 de cada ficha: la búsqueda del rubro, en palabras del cliente.
 const H1_RUBRO: Record<string, string> = {
@@ -243,6 +244,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   )}
                 </div>
               )}
+              <CompartirWhatsApp
+                className="mt-4"
+                texto={`${product.name}, un sistema de Tu Web Accesible:`}
+                url={`https://www.tuweb-accesible.com/software/${product.slug}`}
+              />
             </div>
             {enVivo ? (
               <aside className="rounded-3xl border border-border dark:border-border-dark bg-surface-alt dark:bg-surface-alt-dark p-8 card-shadow">

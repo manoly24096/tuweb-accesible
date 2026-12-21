@@ -3,6 +3,7 @@ import { Fraunces, JetBrains_Mono } from "next/font/google";
 import BarraDemo from "../BarraDemo";
 import NombreProducto from "../../components/NombreProducto";
 import { getProductBySlug } from "../../lib/products";
+import { socialMeta } from "../../lib/seo";
 
 const rs = getProductBySlug("restaurantsmart");
 
@@ -18,6 +19,12 @@ export const metadata: Metadata = {
   description:
     "Mire RestaurantSmart funcionando con datos de ejemplo: el panel de salón, delivery y caja, y el bot de WhatsApp atendiendo un pedido.",
   alternates: { canonical: "/demos/restaurantsmart" },
+  ...socialMeta({
+    title: "RestaurantSmart en vivo: el panel y el bot de WhatsApp | Tu Web Accesible",
+    description: "Mire RestaurantSmart funcionando con datos de ejemplo: el panel de salón, delivery y caja, y el bot de WhatsApp atendiendo un pedido.",
+    path: "/demos/restaurantsmart",
+    image: { path: "/social/restaurantsmart-og.png", alt: "RestaurantSmart, un sistema de Tu Web Accesible" },
+  }),
   // Ya no repite la ficha: aquí va el programa funcionando, así que se indexa.
   robots: { index: true, follow: true },
 };
