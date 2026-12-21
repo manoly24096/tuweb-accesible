@@ -35,7 +35,7 @@ function linkifyProducts(text: string, keyPrefix: string): React.ReactNode[] {
 // El texto de un enlace explícito no se vuelve a enlazar como producto.
 // Admite **negrita** dentro de un párrafo, y dentro de ella enlaces y nombres de producto.
 function renderParagraph(text: string): React.ReactNode[] {
-  return text.split(/\*\*(.+?)\*\*/g).flatMap((part, i) =>
+  return text.split(/\*\*(.+?)\*\*/g).flatMap((part, i): React.ReactNode[] =>
     i % 2 === 1
       ? [<strong key={`b${i}`} className="font-semibold text-text dark:text-text-dark">{renderLinks(part, `b${i}`)}</strong>]
       : renderLinks(part, `n${i}`)
