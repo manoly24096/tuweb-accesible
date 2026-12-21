@@ -534,7 +534,7 @@ export const products: Product[] = [
     slug: "tienda-online",
     name: "Tienda Online",
     logo: "/productos/tienda-online.png",
-    logoNombre: { claro: "/productos/tienda-online-nombre-claro.svg", oscuro: "/productos/tienda-online-nombre-oscuro.svg", ancho: 574, alto: 106 },
+    logoNombre: { claro: "/productos/tiendaonline-nombre-claro.svg", oscuro: "/productos/tiendaonline-nombre-oscuro.svg", ancho: 590, alto: 106 },
     tag: "Producto para tiendas online",
     audience: "Negocios que venden por TikTok, Instagram y WhatsApp",
     metaTitle: "Tienda online para vender por TikTok con Yape | Tienda Online",
