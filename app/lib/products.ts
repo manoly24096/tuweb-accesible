@@ -505,6 +505,7 @@ export const products: Product[] = [
       { name: "Compras", detail: "Factura del proveedor con el margen resultante en vivo." },
       { name: "Cierre de turno", detail: "Arqueo por vendedora, sin tocar los turnos de las demás." },
       { name: "Panel de la dueña", detail: "Ganancia neta, rentabilidad y qué reponer, oculto para las vendedoras." },
+      { name: "Fiados", detail: "Lo que cada cliente debe queda anotado a su nombre, sin hojas sueltas." },
       { name: "Boleta y modo sin internet", detail: "Boleta por WhatsApp, PDF o impresora térmica; ventas guardadas sin conexión." },
     ],
     faqs: [
@@ -515,6 +516,7 @@ export const products: Product[] = [
       { q: "¿Cómo registro lo que le compro al proveedor?", a: "Desde el módulo de compras, con la factura del proveedor. Al cargarla, el sistema muestra en vivo el margen que le queda en cada producto, para decidir el precio de venta con datos." },
       { q: "¿Puedo separar el stock de la sala y del almacén?", a: "Sí. El stock se lleva por ubicación, con un semáforo de lo que se está acabando, y pasar productos del almacén a la sala toma 2 toques." },
       { q: "¿Las vendedoras ven las ganancias del negocio?", a: "No. El panel de la dueña, con ganancia neta, rentabilidad y qué reponer, está oculto para las vendedoras. Cada una ve y cierra solo su propio turno." },
+      { q: "¿Puedo llevar los fiados?", a: "Sí. BodegaSmart lleva los fiados de cada cliente, a su nombre, para que no dependan de una hoja suelta ni de la memoria." },
       { q: "¿Cómo entrego el comprobante al cliente?", a: "Puede enviar la boleta por WhatsApp, descargarla en PDF o imprimirla en una impresora térmica." },
     ],
     secciones: [
