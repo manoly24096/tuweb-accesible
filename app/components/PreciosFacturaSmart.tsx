@@ -4,6 +4,10 @@
 import Image from "next/image";
 import WhatsAppIcon from "./WhatsAppIcon";
 import Logo from "./Logo";
+import NombreProducto from "./NombreProducto";
+import { getProductBySlug } from "../lib/products";
+
+const factura = getProductBySlug("facturacionsmart");
 
 type Plan = { nombre: string; cantidad: string; precio: string };
 
@@ -63,7 +67,7 @@ export default function PreciosFacturaSmart({ waUrl }: { waUrl: string }) {
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
           <div className="flex items-center gap-3">
             <Image src="/productos/facturacionsmart.png" alt="Logo de FacturaSmart" width={256} height={256} className="h-12 w-12 rounded-xl" />
-            <p className="text-2xl font-bold tracking-tight text-text dark:text-text-dark">FacturaSmart</p>
+            <p className="text-2xl font-bold tracking-tight text-text dark:text-text-dark">{factura ? <NombreProducto product={factura} className="h-8 max-w-full" /> : "FacturaSmart"}</p>
           </div>
           <span aria-hidden className="hidden sm:block h-8 w-px bg-border dark:bg-border-dark" />
           <p className="flex items-center gap-2 text-sm text-text-soft dark:text-text-dark-soft">

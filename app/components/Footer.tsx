@@ -2,7 +2,8 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { GOOGLE_PROFILE } from "../lib/resenas";
-import { products } from "../lib/products";
+import { products, type Product } from "../lib/products";
+import NombreProducto from "./NombreProducto";
 import Logo from "./Logo";
 import WhatsAppIcon from "./WhatsAppIcon";
 
@@ -22,7 +23,7 @@ const servicios = [
   { href: "/#dominios", label: "Su dirección web" },
 ];
 
-const programas = products.map((p) => ({ href: `/software/${p.slug}`, label: p.name }));
+const programas = products.map((p) => ({ href: `/software/${p.slug}`, label: p.name, product: p }));
 
 const empresa = [
   { href: "/nosotros", label: "Nosotros" },
@@ -35,7 +36,7 @@ const empresa = [
 
 const enlace = "inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4";
 
-function Columna({ titulo, items, dos = false }: { titulo: string; items: { href: string; label: string }[]; dos?: boolean }) {
+function Columna({ titulo, items, dos = false }: { titulo: string; items: { href: string; label: string; product?: Product }[]; dos?: boolean }) {
   return (
     <nav aria-label={titulo}>
       <h3 className="text-white font-semibold mb-3">{titulo}</h3>
@@ -43,7 +44,7 @@ function Columna({ titulo, items, dos = false }: { titulo: string; items: { href
         {items.map((l) => (
           <li key={l.href}>
             <Link href={l.href} className={enlace}>
-              {l.label}
+              {l.product ? <NombreProducto product={l.product} soloOscuro className="h-4 max-w-full" /> : l.label}
             </Link>
           </li>
         ))}

@@ -8,6 +8,7 @@ import Mockup from "../../components/Mockup";
 import { getProductBySlug } from "../../lib/products";
 import { breadcrumbSchema } from "../../lib/seo";
 import { fichas } from "../../lib/fichas";
+import NombreProducto from "../../components/NombreProducto";
 
 // Demos de los programas dentro de nuestra web, con el mismo formato que
 // /demos/restaurantsmart: barra de Tu Web Accesible arriba, portada, módulos,
@@ -137,7 +138,7 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
               // eslint-disable-next-line @next/next/no-img-element
               <img src={product.logo} alt={`Logo de ${product.name}`} width={36} height={36} className="h-9 w-9 rounded-lg" />
             )}
-            {product.name}
+            <NombreProducto product={product} soloOscuro className="h-6 md:h-7 max-w-full" />
           </span>
         </div>
       </header>
@@ -276,7 +277,7 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
 
       <footer className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-6 py-8 text-center">
-          <span className="font-[family-name:var(--font-demo-serif)] text-lg font-semibold">{product.name}</span>
+          <span className="font-[family-name:var(--font-demo-serif)] text-lg font-semibold"><NombreProducto product={product} soloOscuro className="h-6 max-w-full" /></span>
           <p className="font-[family-name:var(--font-demo-mono)] text-xs tracking-[0.2em] text-[#a3a8b4]">
             HECHO EN PERÚ POR TU WEB ACCESIBLE · 2026
           </p>

@@ -7,13 +7,23 @@ export default function NombreProducto({
   product,
   className = "",
   priority = false,
+  soloOscuro = false,
 }: {
   product: Product;
   className?: string;
   priority?: boolean;
+  // Para fondos siempre oscuros (pie de página, demos): usa solo la versión oscura.
+  soloOscuro?: boolean;
 }) {
   if (!product.logoNombre) return <>{product.name}</>;
   const { claro, oscuro, ancho, alto } = product.logoNombre;
+  if (soloOscuro)
+    return (
+      <>
+        <span className="sr-only">{product.name}</span>
+        <Image src={oscuro} alt="" aria-hidden width={ancho} height={alto} unoptimized priority={priority} className={`inline-block w-auto ${className}`} />
+      </>
+    );
   return (
     <>
       <span className="sr-only">{product.name}</span>

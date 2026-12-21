@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Fraunces, JetBrains_Mono } from "next/font/google";
 import BarraDemo from "../BarraDemo";
+import NombreProducto from "../../components/NombreProducto";
+import { getProductBySlug } from "../../lib/products";
+
+const rs = getProductBySlug("restaurantsmart");
 
 // Demo de RestaurantSmart: copia de la página que antes vivía en
 // restaurantsmart-six.vercel.app, ahora dentro de nuestra web. Es solo una
@@ -62,7 +66,7 @@ export default function DemoRestaurantSmart() {
           <span className="flex items-center gap-3 font-[family-name:var(--font-demo-serif)] text-xl font-semibold">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/productos/restaurantsmart.png" alt="Logo de RestaurantSmart" width={36} height={36} className="h-9 w-9 rounded-lg" />
-            <span>Restaurant<span className={naranja}>Smart</span></span>
+            {rs && <NombreProducto product={rs} soloOscuro className="h-6 md:h-7 max-w-full" />}
           </span>
         </div>
       </header>
@@ -239,7 +243,7 @@ export default function DemoRestaurantSmart() {
       <footer className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-6 py-8 text-center">
           <span className="font-[family-name:var(--font-demo-serif)] text-lg font-semibold">
-            Restaurant<span className={naranja}>Smart</span>
+            {rs && <NombreProducto product={rs} soloOscuro className="h-6 max-w-full" />}
           </span>
           <p className="font-[family-name:var(--font-demo-mono)] text-xs tracking-[0.2em] text-[#a59a8f]">HECHO PARA RESTAURANTES PERUANOS · 2026</p>
         </div>
