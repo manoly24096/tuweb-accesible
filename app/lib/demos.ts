@@ -163,4 +163,55 @@ export const textosDemo: Record<string, TextoDemo> = {
       { q: "¿Los movimientos de este ejemplo son reales?", a: "No, son inventados para mostrar cómo trabaja la app. Los suyos se guardan en su propio celular y nosotros no los vemos." },
     ],
   },
+  facturacionsmart: {
+    descripcion:
+      "Siga una factura de ejemplo en FacturaSmart: se valida el RUC, se firma el XML 2.1, se envía a SUNAT y llega la respuesta con el PDF y su QR.",
+    dia: {
+      titulo: "Tres comprobantes, de la venta a la respuesta de SUNAT",
+      intro: "Un caso de ejemplo en un restaurante, con montos y clientes inventados.",
+      momentos: [
+        { hora: "13:05", titulo: "Una boleta en hora punta", texto: "Una mesa paga su almuerzo. La venta ya está en el sistema, así que la boleta sale de ahí, sin digitar los platos otra vez." },
+        { hora: "13:40", titulo: "Una empresa pide factura", texto: "El cajero escribe el RUC y el sistema lo valida antes de emitir. El consumo es de S/ 118: S/ 100 de valor de venta y S/ 18 de IGV, igual en el XML que en el PDF." },
+        { hora: "13:41", titulo: "Responde SUNAT", texto: "El comprobante se firma, se envía y vuelve la Constancia de Recepción (CDR). La factura queda como «aceptada» y el PDF con su QR está listo para el cliente." },
+        { hora: "16:20", titulo: "SUNAT no contesta", texto: "Otra boleta sale justo cuando el servicio está caído. El sistema reintenta solo, hasta 5 veces, con el mismo XML ya firmado. El negocio sigue vendiendo." },
+      ],
+    },
+    mirar: [
+      { titulo: "El estado de cada comprobante", texto: "Aceptado, con observaciones o rechazado. Es la diferencia entre creer que se envió y saber que SUNAT lo recibió." },
+      { titulo: "La validación del RUC", texto: "Ocurre antes de emitir, cuando todavía se puede corregir. Un número mal copiado no llega a convertirse en una factura rechazada." },
+      { titulo: "El motivo de un rechazo", texto: "En vez de un código suelto, el error aparece clasificado, para saber qué dato corregir y volver a emitir." },
+      { titulo: "El XML y el PDF", texto: "El comprobante que vale ante SUNAT es el XML firmado en formato UBL 2.1. El PDF con QR es lo que ve su cliente. Compruebe que los montos coinciden." },
+    ],
+    preguntas: [
+      { q: "¿Los comprobantes que se ven aquí son reales?", a: "No. Las series, los estados y los montos de esta página son de ejemplo y no corresponden a ninguna empresa." },
+      { q: "¿Es lo mismo que emitir en el portal de SUNAT?", a: "El comprobante tiene la misma validez. Cambia el trabajo: en el portal se llena cada factura a mano y aquí sale de la venta que ya registró." },
+      { q: "¿El ejemplo es con certificado digital propio o sin él?", a: "Los pasos que usted ve son los mismos. Con su certificado, el envío va directo a SUNAT; sin certificado, lo enviamos por un proveedor autorizado por SUNAT." },
+    ],
+  },
+  bodegasmart: {
+    descripcion:
+      "Cómo se usa BodegaSmart en un día de ejemplo: cobrar con la cámara, recibir al proveedor, anotar un fiado y cerrar el turno con la ganancia real.",
+    dia: {
+      titulo: "Un viernes en la bodega, con dos vendedoras",
+      intro: "Un caso de ejemplo, con productos y montos inventados.",
+      momentos: [
+        { hora: "7:15", titulo: "La cola del desayuno", texto: "Las dos vendedoras cobran a la vez, cada una con su celular. Apuntan la cámara al código, eligen cómo paga el cliente y sigue el siguiente." },
+        { hora: "10:30", titulo: "Llega el proveedor", texto: "La dueña registra la factura de gaseosas. Si cada una le cuesta S/ 2.00 y la vende a S/ 2.80, ve en el momento que le deja S/ 0.80." },
+        { hora: "16:00", titulo: "Se va el internet", texto: "Se sigue vendiendo igual. Las ventas quedan guardadas en el celular y se sincronizan solas al volver la conexión, sin duplicarse." },
+        { hora: "18:45", titulo: "«Apúntemelo, vecina»", texto: "Un cliente de siempre se lleva pan y leche fiados. La deuda queda a su nombre y no en una hoja que se pierde." },
+        { hora: "22:00", titulo: "Cada una cierra lo suyo", texto: "Cada vendedora hace el arqueo de su turno. La dueña abre su panel y ve la ganancia neta del día y qué toca reponer." },
+      ],
+    },
+    mirar: [
+      { titulo: "Los toques para cobrar", texto: "Cuéntelos: son 2 o 3. Si cobrar fuera más lento que hacerlo al ojo, en hora punta nadie usaría el sistema." },
+      { titulo: "El semáforo del stock", texto: "Muestra por separado lo que hay en la sala y en el almacén. Así sabe si algo se acabó en el anaquel o en toda la bodega." },
+      { titulo: "Lo que vence esta semana", texto: "Los lotes que vencen en los próximos 7 días aparecen con tiempo para venderlos primero. Lo que se pierde se registra como merma." },
+      { titulo: "Lo que no ven las vendedoras", texto: "La ganancia y la rentabilidad están solo en el panel de la dueña. Cada vendedora ve lo necesario para cobrar y cerrar su turno." },
+    ],
+    preguntas: [
+      { q: "¿Los productos y montos del ejemplo son reales?", a: "No. Son inventados para mostrar cómo se usa. En su bodega trabajaría con sus productos y sus precios." },
+      { q: "¿Cuántas personas pueden cobrar a la vez?", a: "Cada vendedora cobra desde su propio celular, así que no hacen cola en una sola lectora. En el ejemplo son dos." },
+      { q: "¿Puedo verlo antes de cambiar mi cuaderno?", a: "Sí. Escríbanos por WhatsApp, cuéntenos cómo cobra hoy y le mostramos BodegaSmart funcionando. No tiene que dejar el cuaderno de golpe." },
+    ],
+  },
 };

@@ -221,7 +221,7 @@ export const fichas: Record<string, Ficha> = {
     },
     pasos: [
       { titulo: "Registra la venta", detalle: "Factura o boleta electrónica, con el RUC validado antes de emitir." },
-      { titulo: "Se firma y se envía", detalle: "Firma digital del comprobante y envío directo al servicio oficial de SUNAT." },
+      { titulo: "Se firma y se envía", detalle: "Firma digital del comprobante y envío a SUNAT, con su certificado o sin él." },
       { titulo: "Recibe la respuesta", detalle: "La respuesta de SUNAT leída y el PDF con su QR listo para el cliente." },
     ],
   },
