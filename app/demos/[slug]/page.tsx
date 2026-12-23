@@ -8,12 +8,14 @@ import Mockup from "../../components/Mockup";
 import { getProductBySlug } from "../../lib/products";
 import { breadcrumbSchema, socialMeta } from "../../lib/seo";
 import { fichas } from "../../lib/fichas";
+import { textosDemo } from "../../lib/demos";
+import { getPostBySlug } from "../../lib/posts";
 import NombreProducto from "../../components/NombreProducto";
 
 // Demos de los programas dentro de nuestra web, con el mismo formato que
 // /demos/restaurantsmart: barra de Tu Web Accesible arriba, portada, módulos,
 // capturas, cómo funciona y cierre por WhatsApp. Todo el texto sale de
-// products.ts y fichas.ts (sin precios ni nombres de clientes). Son páginas
+// products.ts, fichas.ts y demos.ts (sin precios ni nombres de clientes). Son páginas
 // informativas: no tienen formularios ni se conectan a ninguna base de datos.
 
 // Dirección de la demo -> slug del producto.
@@ -49,8 +51,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const d = datos(slug);
   if (!d) return {};
   const conVideo = d.product.video ? "video, " : "";
-  const title = `${d.product.name} en vivo: ${conVideo}pantallas y pasos | Tu Web Accesible`;
-  const description = `Mire ${d.product.name} funcionando con datos de ejemplo: ${conVideo}pantallas reales y cómo se usa en el día a día.`;
+  // Solo promete pantallas si el producto ya tiene capturas.
+  const conPantallas = Boolean(d.product.capturas?.length);
+  const title = `${d.product.name} en vivo: ${conPantallas ? `${conVideo}pantallas y pasos` : "cómo se usa"} | Tu Web Accesible`;
+  const description =
+    textosDemo[d.product.slug]?.descripcion ??
+    `Mire cómo se usa ${d.product.name} en el día a día, paso a paso y con datos de ejemplo${conPantallas ? `: ${conVideo}pantallas reales del programa` : ""}.`;
   const imagen = d.product.slug === "facturacionsmart" ? "/social/facturasmart-og.png" : `/social/${d.product.slug}-og.png`;
   return {
     title,
@@ -87,7 +93,8 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
   const whatsapp =
     "https://wa.me/51921773497?text=" +
     encodeURIComponent(`Hola, vi la demo de ${product.name} y quiero más información.`);
-  const capturas = product.features.slice(0, 3).map((f) => f.name);
+  const textos = textosDemo[product.slug];
+  const guia = product.guide ? getPostBySlug(product.guide) : undefined;
   const fichaUrl = `/software/${product.slug}`;
   const base = "https://www.tuweb-accesible.com";
 
@@ -120,6 +127,19 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
             contentUrl: `${base}${product.video.src}`,
             uploadDate: product.video.subido,
             duration: product.video.duracion,
+          },
+        ]
+      : []),
+    ...(textos
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: textos.preguntas.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
           },
         ]
       : []),
@@ -159,7 +179,7 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
                 Así funciona {product.name}
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#c4c8d2]">
-                {product.video ? "Un caso completo en video, las pantallas reales y los pasos del día a día." : "Las pantallas y los pasos del día a día."}
+                {product.video ? "Un caso completo en video, las pantallas reales y los pasos del día a día." : "Cómo se usa en el día a día, paso a paso."}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-6">
                 {product.playStoreUrl ? (
@@ -182,15 +202,14 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
           </div>
         </section>
 
-        {/* Capturas */}
+        {/* Capturas: la sección aparece solo cuando el producto ya las tiene. */}
+        {product.capturas?.length ? (
         <section className="border-t border-white/10">
           <div className="mx-auto max-w-6xl px-6 py-20">
             <Eyebrow>Míralo por dentro</Eyebrow>
             <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-demo-serif)] text-4xl leading-tight md:text-5xl">
               Así se ve {product.name} en el día a día.
             </h2>
-            {product.capturas?.length ? (
-              <>
                 <p className="mt-4 text-[#a3a8b4]">Pantallas reales del programa, con datos de ejemplo.</p>
                 {product.video && (
                   <video
@@ -218,25 +237,33 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
                     />
                   ))}
                 </div>
-              </>
-            ) : (
-            /* Faltan las capturas: cada una se muestra como un espacio marcado. */
-            <div className="mt-12 grid gap-4 md:grid-cols-3">
-              {capturas.map((t) => (
-                <div
-                  key={t}
-                  className="flex aspect-[9/16] w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-white/20 bg-white/[0.03] p-6 text-center"
-                >
-                  <span className="font-[family-name:var(--font-demo-mono)] text-xs uppercase tracking-[0.2em] text-[#a3a8b4]">
-                    Captura pendiente
-                  </span>
-                  <span className="font-[family-name:var(--font-demo-serif)] text-xl">{t}</span>
-                </div>
-              ))}
-            </div>
-            )}
           </div>
         </section>
+        ) : null}
+
+        {/* Un día de ejemplo */}
+        {textos && (
+          <section className="border-t border-white/10">
+            <div className="mx-auto max-w-6xl px-6 py-20">
+              <Eyebrow>Un día con {product.name}</Eyebrow>
+              <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-demo-serif)] text-4xl leading-tight md:text-5xl">
+                {textos.dia.titulo}
+              </h2>
+              <p className="mt-4 text-[#a3a8b4]">{textos.dia.intro}</p>
+              <ol className="mt-12 max-w-3xl space-y-10">
+                {textos.dia.momentos.map((m) => (
+                  <li key={m.hora} className="grid gap-2 md:grid-cols-[6rem_1fr] md:gap-6">
+                    <span className="font-[family-name:var(--font-demo-mono)] text-sm text-(--acento-osc) md:pt-1.5">{m.hora}</span>
+                    <div>
+                      <h3 className="font-[family-name:var(--font-demo-serif)] text-2xl">{m.titulo}</h3>
+                      <p className="mt-2 leading-relaxed text-[#c4c8d2]">{m.texto}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        )}
 
         {/* Pasos */}
         <section className="border-t border-white/10">
@@ -256,6 +283,53 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
             </div>
           </div>
         </section>
+
+        {/* Qué mirar y preguntas sobre la demo */}
+        {textos && (
+          <section className="border-t border-white/10">
+            <div className="mx-auto max-w-6xl px-6 py-20">
+              <Eyebrow>Qué mirar</Eyebrow>
+              <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-demo-serif)] text-4xl leading-tight md:text-5xl">
+                En qué fijarse al verlo.
+              </h2>
+              <div className="mt-12 grid gap-10 md:grid-cols-2">
+                {textos.mirar.map((m) => (
+                  <div key={m.titulo}>
+                    <h3 className="font-[family-name:var(--font-demo-serif)] text-2xl">{m.titulo}</h3>
+                    <p className="mt-2 leading-relaxed text-[#c4c8d2]">{m.texto}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {textos && (
+          <section className="border-t border-white/10">
+            <div className="mx-auto max-w-6xl px-6 py-20">
+              <Eyebrow>Preguntas</Eyebrow>
+              <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-demo-serif)] text-4xl leading-tight md:text-5xl">
+                Sobre esta demo.
+              </h2>
+              <dl className="mt-12 max-w-3xl space-y-8">
+                {textos.preguntas.map((f) => (
+                  <div key={f.q}>
+                    <dt className="text-lg font-semibold">{f.q}</dt>
+                    <dd className="mt-2 leading-relaxed text-[#c4c8d2]">{f.a}</dd>
+                  </div>
+                ))}
+              </dl>
+              {guia && (
+                <p className="mt-12 text-[#a3a8b4]">
+                  Guía relacionada:{" "}
+                  <a href={`/blog/${guia.slug}`} className="text-[#eef0f4] underline decoration-white/30 underline-offset-4 hover:text-white">
+                    {guia.title}
+                  </a>
+                </p>
+              )}
+            </div>
+          </section>
+        )}
 
         {/* Cierre */}
         <section className="border-t border-white/10">

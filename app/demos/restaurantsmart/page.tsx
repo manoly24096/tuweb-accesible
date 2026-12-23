@@ -140,7 +140,8 @@ export default function DemoRestaurantSmart() {
           </div>
         </section>
 
-        {/* Capturas y descarga */}
+        {/* Capturas: la sección aparece solo cuando ya hay imágenes. */}
+        {CAPTURAS.some((c) => c.src) && (
         <section className="border-t border-white/10">
           <div className="mx-auto max-w-6xl px-6 py-20">
             <Eyebrow>Míralo por dentro</Eyebrow>
@@ -152,16 +153,12 @@ export default function DemoRestaurantSmart() {
                 c.src ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img key={c.titulo} src={c.src} alt={`Captura de RestaurantSmart: ${c.titulo}`} className="aspect-[9/16] w-full rounded-2xl border border-white/10 object-cover" />
-                ) : (
-                  <div key={c.titulo} className="flex aspect-[9/16] w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-white/20 bg-[#1a1410] p-6 text-center">
-                    <span className="font-[family-name:var(--font-demo-mono)] text-xs uppercase tracking-[0.2em] text-[#a59a8f]">Captura pendiente</span>
-                    <span className="font-[family-name:var(--font-demo-serif)] text-xl">{c.titulo}</span>
-                  </div>
-                )
+                ) : null
               )}
             </div>
           </div>
         </section>
+        )}
 
         {/* El diferencial */}
         <section className="border-t border-white/10">
