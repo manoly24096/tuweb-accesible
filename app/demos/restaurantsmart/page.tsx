@@ -36,12 +36,11 @@ const WHATSAPP =
   "https://wa.me/51921773497?text=" +
   encodeURIComponent("Hola, quiero saber más sobre RestaurantSmart para mi restaurante.");
 
-// Capturas del programa. Faltan: cada una se muestra como un espacio marcado.
-// Cuando estén, se ponen en /public/demos/restaurantsmart/ y se llena `src`.
+// Capturas del programa con datos de ejemplo (WebP en /public/capturas/restaurantsmart/).
 const CAPTURAS: { titulo: string; src: string | null }[] = [
-  { titulo: "Salón y mesas", src: null },
-  { titulo: "Delivery y bot de WhatsApp", src: null },
-  { titulo: "Caja y reportes", src: null },
+  { titulo: "Salón y mesas", src: "/capturas/restaurantsmart/restaurantsmart-01-salon.webp" },
+  { titulo: "Pedidos de delivery", src: "/capturas/restaurantsmart/restaurantsmart-02-delivery.webp" },
+  { titulo: "Caja del turno", src: "/capturas/restaurantsmart/restaurantsmart-03-caja.webp" },
 ];
 
 const PASOS = [
@@ -170,11 +169,12 @@ export default function DemoRestaurantSmart() {
             <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-demo-serif)] text-4xl leading-tight md:text-5xl">
               Así se ve RestaurantSmart en el día a día.
             </h2>
+            <p className="mt-4 text-sm opacity-70">Pantallas reales del programa, con datos de ejemplo.</p>
             <div className="mt-12 grid gap-4 md:grid-cols-3">
               {CAPTURAS.map((c) =>
                 c.src ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img key={c.titulo} src={c.src} alt={`Captura de RestaurantSmart: ${c.titulo}`} className="aspect-[9/16] w-full rounded-2xl border border-white/10 object-cover" />
+                  <img key={c.titulo} src={c.src} alt={`Captura de RestaurantSmart: ${c.titulo}, con datos de ejemplo`} className="aspect-[9/16] w-full rounded-2xl border border-white/10 object-cover" />
                 ) : null
               )}
             </div>

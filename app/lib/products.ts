@@ -239,6 +239,12 @@ export const products: Product[] = [
         ],
       },
     ],
+    capturas: [
+      { src: "/capturas/copilotosmart/copilotosmart-01-inicio.webp", alt: "CopilotoSmart: meta semanal con la ganancia neta, las jornadas y los kilómetros, con datos de ejemplo", ancho: 720, alto: 1440 },
+      { src: "/capturas/copilotosmart/copilotosmart-02-ganancias.webp", alt: "CopilotoSmart: ganancia neta de la semana con ingresos, egresos y promedio por jornada, con datos de ejemplo", ancho: 720, alto: 1440 },
+      { src: "/capturas/copilotosmart/copilotosmart-03-combustible.webp", alt: "CopilotoSmart: gasto en combustible del mes, costo por kilómetro y detalle por semana, con datos de ejemplo", ancho: 720, alto: 1440 },
+      { src: "/capturas/copilotosmart/copilotosmart-04-alertas.webp", alt: "CopilotoSmart: avisos de mantenimiento con los kilómetros que faltan para cada servicio, con datos de ejemplo", ancho: 720, alto: 1440 },
+    ],
     demoUrl: "/demos/copilotosmart",
     faqs: [
       { q: "¿Qué es CopilotoSmart?", a: "Es una app para conductores independientes en Perú que junta lo que gana en Uber, Cabify, InDriver y DiDi, descuenta los gastos reales del auto y muestra la ganancia neta del día, la semana o el mes." },
@@ -295,6 +301,12 @@ export const products: Product[] = [
         ],
       },
     ],
+    capturas: [
+      { src: "/capturas/barberiasmart/barberiasmart-01-agenda.webp", alt: "BarberiaSmart: agenda del día con las citas, el servicio, el barbero y su estado, con datos de ejemplo", ancho: 1280, alto: 800 },
+      { src: "/capturas/barberiasmart/barberiasmart-02-barberos.webp", alt: "BarberiaSmart: comisión de cada barbero, saldo pendiente e historial de liquidaciones, con datos de ejemplo", ancho: 1280, alto: 800 },
+      { src: "/capturas/barberiasmart/barberiasmart-03-stats.webp", alt: "BarberiaSmart: estadísticas del mes con ingresos por día, citas y ticket medio, con datos de ejemplo", ancho: 1280, alto: 800 },
+      { src: "/capturas/barberiasmart/barberiasmart-04-inicio.webp", alt: "BarberiaSmart: resumen del día con ingresos, comisiones y próximas citas, con datos de ejemplo", ancho: 1280, alto: 800 },
+    ],
     demoUrl: "/demos/barberiasmart",
     faqs: [
       { q: "¿Qué hace exactamente BarberiaSmart?", a: "Es un software para administrar una barbería: agenda en tiempo real por barbero, cálculo automático de comisiones, registro rápido de clientes sin cita, ranking de desempeño del equipo e historial de liquidaciones por periodo." },
@@ -342,6 +354,12 @@ export const products: Product[] = [
         ],
       },
     ],
+    capturas: [
+      { src: "/capturas/controlwash/controlwash-01-monitor.webp", alt: "ControlWash: monitor con los autos en proceso, el tiempo, el servicio y la comisión del colaborador, con datos de ejemplo", ancho: 1280, alto: 800 },
+      { src: "/capturas/controlwash/controlwash-02-dashboard.webp", alt: "ControlWash: lo vendido en el día, separado en servicios y productos, con datos de ejemplo", ancho: 1280, alto: 800 },
+      { src: "/capturas/controlwash/controlwash-03-cierre-caja.webp", alt: "ControlWash: cierre de caja con ventas por categoría, método de pago y efectivo esperado, con datos de ejemplo", ancho: 1280, alto: 800 },
+      { src: "/capturas/controlwash/controlwash-04-personal.webp", alt: "ControlWash: comisiones por pagar a cada colaborador, con datos de ejemplo", ancho: 1280, alto: 800 },
+    ],
     demoUrl: "/demos/controlwash",
     faqs: [
       { q: "¿Qué es ControlWash?", a: "Es un software de gestión para car wash y lavaderos de autos en Perú: ingreso de vehículos, monitor del patio, comisiones del personal, ventas de mostrador, inventario de insumos, cierre de caja por turno y programa de fidelidad." },
@@ -379,6 +397,12 @@ export const products: Product[] = [
       { name: "Respuesta CDR", detail: "Lectura automática de la Constancia de Recepción: aceptado, con observaciones o rechazado." },
       { name: "PDF y QR normativo", detail: "Comprobante disponible al instante, listo para imprimir o enviar al cliente." },
       { name: "Diccionario de errores SUNAT", detail: "Cada rechazo se clasifica automáticamente para resolverlo sin perder la venta." },
+    ],
+    capturas: [
+      { src: "/capturas/facturasmart/facturasmart-01-panel.webp", alt: "FacturaSmart: ventas del mes, IGV y últimos comprobantes con su estado en SUNAT, con datos de ejemplo", ancho: 1280, alto: 800 },
+      { src: "/capturas/facturasmart/facturasmart-02-emitir.webp", alt: "FacturaSmart: nueva boleta con el cliente y los productos, con datos de ejemplo", ancho: 1280, alto: 800 },
+      { src: "/capturas/facturasmart/facturasmart-03-comprobantes.webp", alt: "FacturaSmart: historial de boletas y facturas con filtros por tipo, estado y fecha, con datos de ejemplo", ancho: 1280, alto: 800 },
+      { src: "/capturas/facturasmart/facturasmart-04-reportes.webp", alt: "FacturaSmart: reporte del mes con base, IGV y registro de ventas en Excel para el contador, con datos de ejemplo", ancho: 1280, alto: 800 },
     ],
     demoUrl: "/demos/facturacionsmart",
     faqs: [
@@ -530,6 +554,12 @@ export const products: Product[] = [
         ],
       },
     ],
+    capturas: [
+      { src: "/capturas/bodegasmart/bodegasmart-01-pos.webp", alt: "BodegaSmart: pantalla de venta con los productos más vendidos y el total por cobrar, con datos de ejemplo", ancho: 720, alto: 1440 },
+      { src: "/capturas/bodegasmart/bodegasmart-02-panel.webp", alt: "BodegaSmart: panel del día con ganancia neta, ventas y productos por pedir, con datos de ejemplo", ancho: 720, alto: 1440 },
+      { src: "/capturas/bodegasmart/bodegasmart-03-vencimientos.webp", alt: "BodegaSmart: productos por vencer, ordenados por urgencia, con datos de ejemplo", ancho: 720, alto: 1440 },
+      { src: "/capturas/bodegasmart/bodegasmart-04-credito.webp", alt: "BodegaSmart: fiados con lo que debe cada cliente y desde cuándo, con datos de ejemplo", ancho: 720, alto: 1440 },
+    ],
     demoUrl: "/demos/bodegasmart",
     guide: "cuaderno-excel-o-sistema-para-bodega",
   },
@@ -618,6 +648,12 @@ export const products: Product[] = [
           "No le pide la clave de su banco ni de sus tarjetas, y la app no tiene publicidad.",
         ],
       },
+    ],
+    capturas: [
+      { src: "/capturas/qolque/qolque-01-inicio.webp", alt: "Qolque: inicio con lo que queda para gastar en el mes, el saldo de las cuentas y los últimos movimientos, con datos de ejemplo", ancho: 720, alto: 1440 },
+      { src: "/capturas/qolque/qolque-02-movimientos.webp", alt: "Qolque: ingresos y gastos del mes anotados solos desde Yape y Plin, con datos de ejemplo", ancho: 720, alto: 1440 },
+      { src: "/capturas/qolque/qolque-03-pagos.webp", alt: "Qolque: pagos del mes con lo pagado, lo pendiente y la fecha de vencimiento, con datos de ejemplo", ancho: 720, alto: 1440 },
+      { src: "/capturas/qolque/qolque-04-presupuestos.webp", alt: "Qolque: presupuesto por categoría con lo gastado y lo que queda, con datos de ejemplo", ancho: 720, alto: 1440 },
     ],
     demoUrl: "/demos/qolque",
     faqs: [

@@ -206,7 +206,7 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
         {product.capturas?.length ? (
         <section className="border-t border-white/10">
           <div className="mx-auto max-w-6xl px-6 py-20">
-            <Eyebrow>Míralo por dentro</Eyebrow>
+            <Eyebrow>Mírelo por dentro</Eyebrow>
             <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-demo-serif)] text-4xl leading-tight md:text-5xl">
               Así se ve {product.name} en el día a día.
             </h2>
