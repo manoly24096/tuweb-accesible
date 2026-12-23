@@ -3,9 +3,13 @@ import { Fraunces, JetBrains_Mono } from "next/font/google";
 import BarraDemo from "../BarraDemo";
 import NombreProducto from "../../components/NombreProducto";
 import { getProductBySlug } from "../../lib/products";
-import { socialMeta } from "../../lib/seo";
+import { textosDemo } from "../../lib/demos";
+import { getPostBySlug } from "../../lib/posts";
+import { breadcrumbSchema, socialMeta } from "../../lib/seo";
 
 const rs = getProductBySlug("restaurantsmart");
+const textos = textosDemo.restaurantsmart;
+const guia = rs?.guide ? getPostBySlug(rs.guide) : undefined;
 
 // Demo de RestaurantSmart: copia de la página que antes vivía en
 // restaurantsmart-six.vercel.app, ahora dentro de nuestra web. Es solo una
@@ -15,13 +19,12 @@ const serif = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], variab
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-demo-mono" });
 
 export const metadata: Metadata = {
-  title: "RestaurantSmart en vivo: el panel y el bot de WhatsApp | Tu Web Accesible",
-  description:
-    "Mire RestaurantSmart funcionando con datos de ejemplo: el panel de salón, delivery y caja, y el bot de WhatsApp atendiendo un pedido.",
+  title: "RestaurantSmart en vivo: panel y bot | Tu Web Accesible",
+  description: textos.descripcion,
   alternates: { canonical: "/demos/restaurantsmart" },
   ...socialMeta({
-    title: "RestaurantSmart en vivo: el panel y el bot de WhatsApp | Tu Web Accesible",
-    description: "Mire RestaurantSmart funcionando con datos de ejemplo: el panel de salón, delivery y caja, y el bot de WhatsApp atendiendo un pedido.",
+    title: "RestaurantSmart en vivo: panel y bot | Tu Web Accesible",
+    description: textos.descripcion,
     path: "/demos/restaurantsmart",
     image: { path: "/social/restaurantsmart-og.png", alt: "RestaurantSmart, un sistema de Tu Web Accesible" },
   }),
@@ -42,9 +45,27 @@ const CAPTURAS: { titulo: string; src: string | null }[] = [
 ];
 
 const PASOS = [
-  { n: "1", t: "Nos escribes", d: "Nos cuentas cómo trabaja tu restaurante hoy — salón, delivery, o ambos." },
-  { n: "2", t: "Configuramos tu carta", d: "Cargamos tu menú, tus combos y tu flujo de cocina. Sin curva de aprendizaje rara." },
-  { n: "3", t: "Tu equipo lo usa hoy mismo", d: "Meseros, cocina y caja operando en el mismo panel el mismo día." },
+  { n: "1", t: "Nos escribe", d: "Nos cuenta cómo trabaja su restaurante hoy: salón, delivery o ambos." },
+  { n: "2", t: "Configuramos su carta", d: "Cargamos su menú, sus combos y su flujo de cocina." },
+  { n: "3", t: "Su equipo empieza a usarlo", d: "Meseros, cocina y caja trabajan en el mismo panel." },
+];
+
+const ESQUEMA = [
+  breadcrumbSchema([
+    { name: "Inicio", path: "/" },
+    { name: "Programas", path: "/programas" },
+    { name: "RestaurantSmart", path: "/software/restaurantsmart" },
+    { name: "En vivo", path: "/demos/restaurantsmart" },
+  ]),
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: textos.preguntas.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
 ];
 
 const naranja = "text-[#ee7a4c]";
@@ -79,13 +100,14 @@ export default function DemoRestaurantSmart() {
       </header>
       </div>
 
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ESQUEMA) }} />
       <main>
         {/* Portada */}
         <section className="bg-[radial-gradient(ellipse_at_top_left,#2a1a12_0%,transparent_60%)]">
           <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-2 md:items-center md:py-24">
             <div>
               <Eyebrow>En vivo · datos de ejemplo</Eyebrow>
-              <h1 className="mt-6 font-[family-name:var(--font-demo-serif)] text-5xl leading-[1.05] tracking-tight md:text-6xl">
+              <h1 className="mt-6 font-[family-name:var(--font-demo-serif)] text-4xl leading-[1.05] tracking-tight md:text-6xl">
                 Así funciona RestaurantSmart
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#cfc4b8]">
@@ -93,7 +115,7 @@ export default function DemoRestaurantSmart() {
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-6">
                 <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full bg-[#c4532a] px-7 py-3.5 font-medium text-white shadow-[0_8px_30px_rgba(196,83,42,0.35)] hover:bg-[#d25e33]">
-                  Escríbenos por WhatsApp <Flecha />
+                  Escríbanos por WhatsApp <Flecha />
                 </a>
                 <a href="/software/restaurantsmart" className="text-[#cfc4b8] underline decoration-white/30 underline-offset-4 hover:text-white">
                   Ver la ficha completa
@@ -134,7 +156,7 @@ export default function DemoRestaurantSmart() {
               </div>
               <div className="absolute -bottom-8 -left-2 max-w-[15rem] rounded-xl bg-[#f2ebe1] p-3 text-sm text-[#120d0a] shadow-xl md:-left-8">
                 <p className="text-xs font-semibold text-[#c4532a]">RestaurantSmart Bot 🤖</p>
-                <p className="mt-1">¡Perfecto! Tu combo sale S/ 12.00. ¿Pagas con Yape, efectivo o tarjeta?</p>
+                <p className="mt-1">¡Perfecto! Su combo sale S/ 12.00. ¿Paga con Yape, efectivo o tarjeta?</p>
               </div>
             </div>
           </div>
@@ -144,7 +166,7 @@ export default function DemoRestaurantSmart() {
         {CAPTURAS.some((c) => c.src) && (
         <section className="border-t border-white/10">
           <div className="mx-auto max-w-6xl px-6 py-20">
-            <Eyebrow>Míralo por dentro</Eyebrow>
+            <Eyebrow>Mírelo por dentro</Eyebrow>
             <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-demo-serif)] text-4xl leading-tight md:text-5xl">
               Así se ve RestaurantSmart en el día a día.
             </h2>
@@ -166,14 +188,14 @@ export default function DemoRestaurantSmart() {
             <div>
               <Eyebrow>El diferencial</Eyebrow>
               <h2 className="mt-4 font-[family-name:var(--font-demo-serif)] text-4xl leading-tight md:text-5xl">
-                Tu mesero más rápido <em className={`${naranja} italic`}>no descansa</em>, <em className={`${naranja} italic`}>no se equivoca</em> en la cuenta.
+                Su mesero más rápido <em className={`${naranja} italic`}>no descansa</em>, <em className={`${naranja} italic`}>no se equivoca</em> en la cuenta.
               </h2>
               <p className="mt-6 leading-relaxed text-[#cfc4b8]">
-                El cliente escribe por WhatsApp como si hablara con una persona. El bot pregunta su dirección, muestra el menú del día, arma el combo con el descuento correcto, confirma el método de pago y manda la comanda a cocina — antes de que alguien de tu equipo lea el mensaje.
+                El cliente escribe por WhatsApp como si hablara con una persona. El bot pregunta su dirección, muestra el menú del día, arma el combo con el descuento correcto, confirma el método de pago y manda la comanda a cocina, antes de que alguien de su equipo lea el mensaje.
               </p>
               <ul className="mt-6 space-y-3 text-[#cfc4b8]">
                 {[
-                  "Calcula el total real — nunca cobra de más ni de menos por el combo",
+                  "Calcula el total real: nunca cobra de más ni de menos por el combo",
                   "Guarda nombre, dirección y ubicación del cliente para la próxima vez",
                   "Imprime directo en la cocina, sin que nadie transcriba nada",
                 ].map((t) => (
@@ -195,11 +217,31 @@ export default function DemoRestaurantSmart() {
               </div>
               <div className="mt-4 space-y-3 text-sm">
                 <p className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-sm bg-[#3a4a2a] px-3 py-2">Hola! quiero pedir el menú del día</p>
-                <p className="w-fit max-w-[80%] rounded-2xl rounded-bl-sm bg-[#f2ebe1] px-3 py-2 text-[#120d0a]">¡Hola, Rosa! 😊 ¿Te llevamos el pedido a Jr. Las Begonias 214 como la última vez?</p>
+                <p className="w-fit max-w-[80%] rounded-2xl rounded-bl-sm bg-[#f2ebe1] px-3 py-2 text-[#120d0a]">¡Hola, Rosa! 😊 ¿Le llevamos el pedido a Jr. Las Begonias 214 como la última vez?</p>
                 <p className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-sm bg-[#3a4a2a] px-3 py-2">Sí, porfa</p>
-                <p className="w-fit max-w-[80%] rounded-2xl rounded-bl-sm bg-[#f2ebe1] px-3 py-2 text-[#120d0a]">🍽️ Combo: 1 entrada + 1 fondo por S/ 12.00. ¿Cuál te provoca?</p>
+                <p className="w-fit max-w-[80%] rounded-2xl rounded-bl-sm bg-[#f2ebe1] px-3 py-2 text-[#120d0a]">🍽️ Combo: 1 entrada + 1 fondo por S/ 12.00. ¿Cuál le provoca?</p>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Un día de ejemplo */}
+        <section className="border-t border-white/10">
+          <div className="mx-auto max-w-6xl px-6 py-20">
+            <Eyebrow>Un día con RestaurantSmart</Eyebrow>
+            <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-demo-serif)] text-4xl leading-tight md:text-5xl">{textos.dia.titulo}</h2>
+            <p className="mt-4 text-[#a59a8f]">{textos.dia.intro}</p>
+            <ol className="mt-12 max-w-3xl space-y-10">
+              {textos.dia.momentos.map((m) => (
+                <li key={m.hora} className="grid gap-2 md:grid-cols-[6rem_1fr] md:gap-6">
+                  <span className={`font-[family-name:var(--font-demo-mono)] text-sm md:pt-1.5 ${naranja}`}>{m.hora}</span>
+                  <div>
+                    <h3 className="font-[family-name:var(--font-demo-serif)] text-2xl">{m.titulo}</h3>
+                    <p className="mt-2 leading-relaxed text-[#cfc4b8]">{m.texto}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
@@ -222,23 +264,62 @@ export default function DemoRestaurantSmart() {
           </div>
         </section>
 
+        {/* Qué mirar y preguntas sobre la demo */}
+        <section className="border-t border-white/10">
+          <div className="mx-auto max-w-6xl px-6 py-20">
+            <Eyebrow>Qué mirar</Eyebrow>
+            <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-demo-serif)] text-4xl leading-tight md:text-5xl">En qué fijarse al verlo.</h2>
+            <div className="mt-12 grid gap-10 md:grid-cols-2">
+              {textos.mirar.map((m) => (
+                <div key={m.titulo}>
+                  <h3 className="font-[family-name:var(--font-demo-serif)] text-2xl">{m.titulo}</h3>
+                  <p className="mt-2 leading-relaxed text-[#cfc4b8]">{m.texto}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-white/10">
+          <div className="mx-auto max-w-6xl px-6 py-20">
+            <Eyebrow>Preguntas</Eyebrow>
+            <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-demo-serif)] text-4xl leading-tight md:text-5xl">Sobre esta demo.</h2>
+            <dl className="mt-12 max-w-3xl space-y-8">
+              {textos.preguntas.map((f) => (
+                <div key={f.q}>
+                  <dt className="text-lg font-semibold">{f.q}</dt>
+                  <dd className="mt-2 leading-relaxed text-[#cfc4b8]">{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+            {guia && (
+              <p className="mt-12 text-[#a59a8f]">
+                Guía relacionada:{" "}
+                <a href={`/blog/${guia.slug}`} className="text-[#f2ebe1] underline decoration-white/30 underline-offset-4 hover:text-white">
+                  {guia.title}
+                </a>
+              </p>
+            )}
+          </div>
+        </section>
+
         {/* Cierre */}
         <section className="border-t border-white/10 bg-[radial-gradient(ellipse_at_center,#2a1a12_0%,transparent_70%)]">
           <div className="mx-auto max-w-3xl px-6 py-24 text-center">
             <h2 className="font-[family-name:var(--font-demo-serif)] text-4xl leading-tight md:text-5xl">
-              Deja de operar tu restaurante <em className={`${naranja} italic`}>a ciegas</em>.
+              Deje de operar su restaurante <em className={`${naranja} italic`}>a ciegas</em>.
             </h2>
             <p className="mt-6 text-lg text-[#cfc4b8]">
-              Cuéntanos cómo trabaja tu local hoy y te mostramos RestaurantSmart funcionando con tu propia carta.
+              Cuéntenos cómo trabaja su local hoy y le mostramos RestaurantSmart funcionando con su propia carta.
             </p>
             <p className="mt-4 text-[#a59a8f]">
-              ¿Quieres ver todo lo que incluye?{" "}
+              ¿Quiere ver todo lo que incluye?{" "}
               <a href="/software/restaurantsmart" className="text-[#f2ebe1] underline decoration-white/30 underline-offset-4 hover:text-white">
-                Mira la ficha
+                Vea la ficha
               </a>
             </p>
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#c4532a] px-7 py-3.5 font-medium text-white hover:bg-[#d25e33]">
-              Escríbenos por WhatsApp <Flecha />
+              Escríbanos por WhatsApp <Flecha />
             </a>
           </div>
         </section>

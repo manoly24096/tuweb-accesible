@@ -188,7 +188,7 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
                   </a>
                 ) : (
                   <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={boton}>
-                    Escríbenos por WhatsApp <Flecha />
+                    Escríbanos por WhatsApp <Flecha />
                   </a>
                 )}
                 <a href={fichaUrl} className="text-[#c4c8d2] underline decoration-white/30 underline-offset-4 hover:text-white">
@@ -347,7 +347,7 @@ export default async function DemoPrograma({ params }: { params: Promise<{ slug:
               </a>
             </p>
             <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={`mt-8 ${boton}`}>
-              Escríbenos por WhatsApp <Flecha />
+              Escríbanos por WhatsApp <Flecha />
             </a>
           </div>
         </section>

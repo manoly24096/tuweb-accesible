@@ -214,4 +214,30 @@ export const textosDemo: Record<string, TextoDemo> = {
       { q: "¿Puedo verlo antes de cambiar mi cuaderno?", a: "Sí. Escríbanos por WhatsApp, cuéntenos cómo cobra hoy y le mostramos BodegaSmart funcionando. No tiene que dejar el cuaderno de golpe." },
     ],
   },
+  restaurantsmart: {
+    descripcion:
+      "Mire RestaurantSmart con datos de ejemplo: un almuerzo con salón lleno, el bot de WhatsApp tomando un delivery, la cocina y el cierre de caja.",
+    dia: {
+      titulo: "Un almuerzo con el salón lleno y el WhatsApp sonando",
+      intro: "Un caso de ejemplo, con clientes y montos inventados.",
+      momentos: [
+        { hora: "12:50", titulo: "La mesa 6 pide por separado", texto: "Son cuatro compañeros de oficina y quieren dos cuentas. El mesero abre dos sub-cuentas en la misma mesa, toca «Enviar a cocina» y la comanda sale en la impresora térmica." },
+        { hora: "13:05", titulo: "Entra un delivery", texto: "Rosa escribe por WhatsApp. El bot la reconoce, confirma su dirección, arma el combo de S/ 12 y le pregunta cómo va a pagar. La comanda llega a la misma cocina, sin que nadie deje el salón para contestar." },
+        { hora: "13:25", titulo: "Sale el motorizado", texto: "Hay tres entregas listas. El sistema las ordena por cercanía, se asigna al repartidor y se sigue el pedido hasta que llega." },
+        { hora: "14:30", titulo: "Una empresa come a crédito", texto: "Un grupo de una empresa con línea de crédito pide cargarlo a su cuenta. El consumo se suma a lo acumulado del mes y no a un Excel aparte." },
+        { hora: "16:30", titulo: "Se cierra el turno", texto: "Cada cobro ya entró con su método de pago. Se hace el arqueo y quedan a la vista las ventas de salón y de delivery." },
+      ],
+    },
+    mirar: [
+      { titulo: "La conversación del bot", texto: "Lea el chat de arriba como si fuera su cliente. Fíjese en que ofrece el menú del día y da el total antes de confirmar." },
+      { titulo: "La comanda", texto: "Salón y delivery llegan a la misma cocina, impresos. Es donde más errores se evitan, porque nadie copia pedidos a mano." },
+      { titulo: "Las sub-cuentas", texto: "Pida que le mostremos una mesa que paga por separado. Es lo que más demora cuando se saca la cuenta en papel." },
+      { titulo: "Las ventas por canal", texto: "Cuánto entró por salón y cuánto por delivery, y qué platos se mueven más. Sirve para decidir la carta de la semana." },
+    ],
+    preguntas: [
+      { q: "¿La conversación con Rosa es real?", a: "No. Es un ejemplo de cómo atiende el bot. El nombre, la dirección, los pedidos y los montos de esta página son inventados." },
+      { q: "¿Tengo que usar el salón, el delivery y el bot a la vez?", a: "No. Puede trabajar solo con salón, solo con delivery o con ambos. Lo configuramos según cómo opera su restaurante." },
+      { q: "¿Puedo ver la demo con mi carta?", a: "Sí. Escríbanos por WhatsApp con su menú del día y sus combos, y le mostramos cómo se vería en su restaurante." },
+    ],
+  },
 };
