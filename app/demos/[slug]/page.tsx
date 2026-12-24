@@ -28,6 +28,8 @@ const DEMOS: Record<string, string> = {
   avisapago: "avisapago",
   bodegasmart: "bodegasmart",
   qolque: "qolque",
+  comandachat: "comandachat",
+  "tienda-online": "tienda-online",
 };
 
 const serif = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-demo-serif" });

@@ -56,6 +56,20 @@ const ESQUEMA = [
     { name: "RestaurantSmart", path: "/software/restaurantsmart" },
     { name: "En vivo", path: "/demos/restaurantsmart" },
   ]),
+  ...(rs?.video
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "VideoObject",
+          name: rs.video.titulo,
+          description: rs.video.descripcion,
+          thumbnailUrl: `https://www.tuweb-accesible.com${rs.video.poster}`,
+          contentUrl: `https://www.tuweb-accesible.com${rs.video.src}`,
+          uploadDate: rs.video.subido,
+          duration: rs.video.duracion,
+        },
+      ]
+    : []),
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -170,6 +184,19 @@ export default function DemoRestaurantSmart() {
               Así se ve RestaurantSmart en el día a día.
             </h2>
             <p className="mt-4 text-sm opacity-70">Pantallas reales del programa, con datos de ejemplo.</p>
+            {rs?.video && (
+              <video
+                src={rs.video.src}
+                poster={rs.video.poster}
+                controls
+                playsInline
+                preload="none"
+                width={rs.video.ancho ?? 720}
+                height={rs.video.alto ?? 1280}
+                aria-label={rs.video.titulo}
+                className="mx-auto mt-12 h-auto w-full max-w-xs rounded-2xl border border-white/10 bg-black"
+              />
+            )}
             <div className="mt-12 grid gap-4 md:grid-cols-3">
               {CAPTURAS.map((c) =>
                 c.src ? (

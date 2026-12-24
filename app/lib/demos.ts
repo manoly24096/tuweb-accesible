@@ -188,6 +188,56 @@ export const textosDemo: Record<string, TextoDemo> = {
       { q: "¿El ejemplo es con certificado digital propio o sin él?", a: "Los pasos que usted ve son los mismos. Con su certificado, el envío va directo a SUNAT; sin certificado, lo enviamos por un proveedor autorizado por SUNAT." },
     ],
   },
+  comandachat: {
+    descripcion:
+      "Mire a ComandaChat atender un pedido por WhatsApp, en video y con pantallas reales: la carta, el total, la captura del Yape y la comanda a cocina.",
+    dia: {
+      titulo: "Una hora punta con un solo WhatsApp",
+      intro: "Un caso inventado, a la hora en que todos escriben a la vez.",
+      momentos: [
+        { hora: "12:40", titulo: "«Hola, ¿hacen delivery?»", texto: "Rosa escribe mientras su equipo sirve mesas. El chat le contesta en el momento, sin que nadie suelte la bandeja." },
+        { hora: "12:42", titulo: "Rosa elige", texto: "Le llega la carta de hoy, con precios. Responde «1 y 5 por favor» y pide el lomo sin ají." },
+        { hora: "12:44", titulo: "Paga con Yape", texto: "El chat le dice el total, S/ 28, y Rosa manda la captura en la misma conversación." },
+        { hora: "12:45", titulo: "Cocina ya lo tiene", texto: "La comanda llega con el detalle del pedido. Usted abre el panel, revisa la captura y da el pago por bueno antes de despachar." },
+      ],
+    },
+    mirar: [
+      { titulo: "Cómo pregunta", texto: "Pide un dato a la vez, como lo haría una persona de su equipo. El cliente no llena ningún formulario." },
+      { titulo: "Las observaciones", texto: "«Sin ají» queda escrito en el pedido. Es el detalle que más se pierde cuando se copia del celular al cuaderno." },
+      { titulo: "La captura junto al pedido", texto: "No hay que buscarla entre cien chats: está en el panel, al lado del nombre del cliente y del monto." },
+      { titulo: "La conversación completa", texto: "Usted puede leer lo que el chat le dijo a cada cliente, mensaje por mensaje. Así sabe cómo se está atendiendo a su nombre." },
+    ],
+    preguntas: [
+      { q: "¿La conversación de la demo es de un cliente real?", a: "No. Las pantallas son del programa, pero la conversación, los platos, los precios y el restaurante son inventados." },
+      { q: "¿Qué muestra el video?", a: "Un pedido completo en 40 segundos, con subtítulos: desde el primer mensaje del cliente hasta que usted ve la captura del pago en el panel." },
+      { q: "¿Puedo verlo con la carta de mi restaurante?", a: "Sí. Escríbanos por WhatsApp, envíenos su carta y le mostramos cómo atendería a sus clientes." },
+    ],
+  },
+  "tienda-online": {
+    descripcion:
+      "Mire una venta completa en Tienda Online, en video y con pantallas reales: el código del live, el pago con Yape o Plin y el pedido listo para empacar.",
+    dia: {
+      titulo: "Una noche de live, sin anotar pedidos a mano",
+      intro: "Un caso inventado, con una joyería que no existe.",
+      momentos: [
+        { hora: "19:00", titulo: "Empieza el live", texto: "La dueña muestra un charm y dice su código. Lucía abre el link, lo escribe y ahí está, con su foto y su precio." },
+        { hora: "19:02", titulo: "Lucía arma su pedido", texto: "Agrega dos piezas por S/ 60, elige su distrito y ve cuánto le cuesta el envío antes de confirmar." },
+        { hora: "19:04", titulo: "El pago entra solo", texto: "Paga con Yape y su pedido cambia a pagado. La dueña sigue en el live, sin mirar el celular." },
+        { hora: "21:30", titulo: "A empacar", texto: "Terminado el live, abre el panel: cada pedido pagado tiene sus productos, su dirección y su teléfono. Los empaca uno por uno." },
+      ],
+    },
+    mirar: [
+      { titulo: "La búsqueda por código", texto: "Mírela en el video: es el paso donde se pierde la venta cuando la clienta tiene que preguntar «¿cuál era el de la estrella?»." },
+      { titulo: "Los céntimos del monto", texto: "El total termina en unos céntimos distintos, como S/ 70.01. Así la tienda sabe de quién es cada pago." },
+      { titulo: "El tiempo para pagar", texto: "La clienta ve cuánto le queda antes de que sus piezas vuelvan a la venta. Usted no tiene que perseguir a nadie." },
+      { titulo: "Los tres números de arriba", texto: "Por empacar, por enviar y esperando pago. Con eso sabe qué le falta hacer hoy." },
+    ],
+    preguntas: [
+      { q: "¿La tienda de la demo existe?", a: "No. «Tienda Demo», sus productos, sus clientas y sus precios son inventados. Las pantallas sí son del programa." },
+      { q: "¿Solo sirve para joyería?", a: "No. Sirve para cualquier negocio que venda productos por redes sociales. En su tienda irían su marca, sus fotos y sus códigos." },
+      { q: "¿Qué muestra el video?", a: "Una venta completa en 47 segundos, con subtítulos: primero lo que ve la clienta en su celular y después lo que ve usted en su panel." },
+    ],
+  },
   bodegasmart: {
     descripcion:
       "Cómo se usa BodegaSmart en un día de ejemplo: cobrar con la cámara, recibir al proveedor, anotar un fiado y cerrar el turno con la ganancia real.",
