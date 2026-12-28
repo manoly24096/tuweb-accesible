@@ -291,7 +291,9 @@ export default function ServiciosPage() {
             </h2>
             <div className="space-y-5 text-lg text-text-soft dark:text-text-dark-soft leading-relaxed">
               <p>
-                No solo hacemos webs para terceros: varios de los sistemas que construimos a medida para negocios reales hoy son productos propios que usan restaurantes, talleres, car wash y bodegas en el Perú. Eso significa que cuando le proponemos una solución, ya la probamos en operación real.
+                No solo hacemos webs para terceros: varios de los sistemas que construimos a medida para negocios reales hoy son productos propios que usan restaurantes, talleres,{" "}
+                <Link href="/software/controlwash" className="text-primary font-semibold hover:underline">car wash</Link>{" "}
+                y bodegas en el Perú. Eso significa que cuando le proponemos una solución, ya la probamos en operación real.
               </p>
               <p>
                 Usamos la misma tecnología que empresas grandes de todo el mundo, no plantillas que se vuelven lentas con el tiempo. Lo explicamos en{" "}

@@ -570,6 +570,11 @@ export const posts: Post[] = [
       "Es lo ideal, para que cada uno vea su agenda, pero se puede empezar con un solo dispositivo en el local.",
       "Si quiere ver si a su barbería le conviene dar el paso, escríbanos por WhatsApp y lo conversamos según cómo trabaja hoy.",
     ],
+    cta: {
+      label: "Ver BarberiaSmart",
+      href: "/software/barberiasmart",
+      nota: "El sistema para barberías: agenda por barbero, comisiones y liquidaciones.",
+    },
   },
   {
     slug: "glosario-web-para-duenos-de-negocio",
@@ -830,7 +835,7 @@ export const posts: Post[] = [
       "## El cierre de caja por turno, no por día",
       "Un error común de las herramientas genéricas es calcular la caja desde la medianoche, como si un car wash cerrara solo una vez al día. En la práctica, un negocio puede cerrar turno varias veces en un mismo día, y cada cierre debe calcularse desde el turno anterior, no desde cero, para no duplicar ni perder ventas entre un cierre y el siguiente. Solo los gastos pagados realmente en efectivo deberían afectar ese cálculo: uno pagado por Yape, Plin o tarjeta nunca tocó el cajón, y mezclarlo en la cuenta rompe el cuadre.",
       "## Cómo lo resolvimos con ControlWash",
-      "Esto es exactamente lo que construimos con ControlWash: un tablero único con ingreso y monitor de vehículos, comisiones que se calculan solas según el esquema de cada colaborador, ventas de mostrador vinculadas a la orden de lavado activa, inventario y mantenimiento de equipos, cierre de caja por turno, y un programa de fidelidad donde la sexta lavada del mes se calcula automáticamente. Nació como el sistema a medida de un car wash real que llevaba todo esto en un cuaderno, y hoy está disponible como producto para cualquier negocio del rubro. Todos los módulos están en la ficha de nuestro [software para car wash](/software/controlwash). Puede seguir [un turno de ejemplo en ControlWash](/demos/controlwash), del primer auto al cierre de caja.",
+      "Esto es exactamente lo que construimos con ControlWash: un tablero único con ingreso y monitor de vehículos, comisiones que se calculan solas según el esquema de cada colaborador, ventas de mostrador vinculadas a la orden de lavado activa, inventario y mantenimiento de equipos, cierre de caja por turno, y un programa de fidelidad donde la sexta lavada del mes se calcula automáticamente. Nació como el sistema a medida de un car wash real que llevaba todo esto en un cuaderno, y hoy está disponible como producto para cualquier negocio del rubro. Todos los módulos están en la ficha de nuestro [software para car wash y autolavado](/software/controlwash). Puede seguir [un turno de ejemplo en ControlWash](/demos/controlwash), del primer auto al cierre de caja.",
       "## Pensado para manos mojadas y turnos de noche",
       "A diferencia de un software de oficina, ControlWash se diseñó para operarse bajo sol directo en el patio y en la penumbra de un turno nocturno, desde un celular sostenido con una sola mano mientras la otra sujeta una manguera. Cada acción que se guarda muestra su resultado al instante, sin que nadie tenga que adivinar si un registro se guardó o no.",
       "## Preguntas frecuentes",
@@ -842,6 +847,11 @@ export const posts: Post[] = [
       "No. Un sistema pensado para car wash debe funcionar desde el celular del encargado. ControlWash, por ejemplo, se instala como app desde el navegador, sin pasar por una tienda de apps.",
       "Si su car wash todavía cierra caja con calculadora y cuaderno, escríbanos por WhatsApp y le mostramos cómo se vería ControlWash aplicado a su operación real.",
     ],
+    cta: {
+      label: "Ver ControlWash",
+      href: "/software/controlwash",
+      nota: "El sistema para car wash y autolavado: patio, comisiones y caja por turno.",
+    },
   },
   {
     slug: "agentes-ia-whatsapp",
@@ -958,6 +968,11 @@ export const posts: Post[] = [
       "Sí. En la página de BarberiaSmart está el enlace a la demo en vivo, y por WhatsApp le mostramos cómo se vería con sus barberos y servicios.",
       "Si quiere ver cómo se vería esto aplicado a la operación real de su barbería, escríbanos por WhatsApp y se lo mostramos con un ejemplo concreto.",
     ],
+    cta: {
+      label: "Ver BarberiaSmart",
+      href: "/software/barberiasmart",
+      nota: "El sistema para barberías: agenda por barbero, comisiones y liquidaciones.",
+    },
   },
   {
     slug: "app-para-conductores-transporte",

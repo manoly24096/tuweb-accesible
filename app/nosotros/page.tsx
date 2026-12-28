@@ -70,7 +70,8 @@ export default function NosotrosPage() {
               De proyectos a medida a productos propios
             </h2>
             <p className="text-text-soft dark:text-text-dark-soft text-lg leading-relaxed">
-              Nuestro equipo empezó construyendo webs y sistemas a medida para negocios peruanos: un restaurante que manejaba pedidos con cuadernos, un taller de autogas que necesitaba ordenar sus servicios, una barbería que coordinaba citas por grupos de WhatsApp.
+              Nuestro equipo empezó construyendo webs y sistemas a medida para negocios peruanos: un restaurante que manejaba pedidos con cuadernos, un taller de autogas que necesitaba ordenar sus servicios,{" "}
+              <Link href="/software/barberiasmart" className="text-primary font-semibold hover:underline">una barbería que coordinaba citas por grupos de WhatsApp</Link>.
             </p>
             <p className="text-text-soft dark:text-text-dark-soft text-lg leading-relaxed">
               Cada uno de esos proyectos resolvió un problema real y específico. Con el tiempo, notamos que los mismos problemas se repetían en otros negocios del mismo rubro, así que convertimos varios de esos sistemas a medida en productos propios, disponibles para cualquier negocio de Perú que los necesite.
